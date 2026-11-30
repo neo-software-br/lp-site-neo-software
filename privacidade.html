@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · Neo Software</title>
+<meta name="description" content="Como a Neo Software trata os dados de quem visita o site e conversa pelo WhatsApp, e como pedir acesso ou exclusão.">
+<link rel="canonical" href="https://www.neosoftware.com.br/privacidade">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#050706">
+
+<!-- os ícones: quadrados, em PNG e ICO (o Google não lê SVG como favicon), nas URLs que o site no ar já usa -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+
+<!-- a prévia do link: WhatsApp, LinkedIn, Facebook e X (a imagem é a da home: a página não tem foto própria) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neo Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.neosoftware.com.br/privacidade">
+<meta property="og:title" content="Política de Privacidade · Neo Software">
+<meta property="og:description" content="Como a Neo Software trata os dados de quem visita o site e conversa pelo WhatsApp, e como pedir acesso ou exclusão.">
+<meta property="og:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corredor de servidores em verde, com dados correndo pelo chão e pelo teto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de Privacidade · Neo Software">
+<meta name="twitter:description" content="Como a Neo Software trata os dados de quem visita o site e conversa pelo WhatsApp, e como pedir acesso ou exclusão.">
+<meta name="twitter:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<!-- as letras: as mesmas da home, servidas pelo site (Archivo no display, Manrope no texto, JetBrains Mono nos rótulos) -->
+<link rel="preload" href="/assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("/assets/fontes/archivo.woff2") format("woff2");font-weight:400 700;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/fontes/manrope.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/assets/fontes/jetbrains-mono.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+</style>
+<style>
+/* ───────── da home (home.src.html, copiado sem mudança): os tokens, a base, o chassi, o rótulo, o rodapé e a ilha ───────── */
+:root{
+  --neo-breu:#050706; --neo-grafite:#0b0f0c; --neo-grafite-2:#141a16;
+  --neo-osso:#edefec; --neo-nevoa:#b0b7b2; --neo-cinza:#7f8981; --neo-cinza-linha:#6b746d;
+  --neo-esmeralda:#00c46a; --neo-esmeralda-funda:#04220f;
+  --fio:rgb(237 239 236 / .08);
+  --fio-forte:rgb(237 239 236 / .16);
+  --apagado:#646c66;            /* 2ª linha do título: 3,6:1 sobre o breu (display grande) */
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-texto:"Manrope",system-ui,sans-serif;
+  --topo:88px;
+  /* a partitura de fundos (PARTITURA-FUNDOS.md): o papel, o degrau quase invisível da faixa de console, a sala na cor da casa e o grão do F02 */
+  --fundo-papel:var(--neo-breu);
+  --fundo-faixa:#080b09;          /* o degrau da faixa de console: ΔOKLab < 0,02, a calha não conta como troca */
+  --fundo-sala:var(--neo-esmeralda-funda);
+  --fundo-fecho:var(--neo-grafite);
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); --trilho:64px; --mod-h:236px;
+  --hero-h:clamp(600px, calc(100svh - var(--mod-h)), 820px);
+  --sai:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--neo-breu);color:var(--neo-nevoa);font-family:var(--f-texto);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{ /* a grade fixa do chassi, quase invisível (a bg-grid a 3% da Axion) */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgb(237 239 236 / .022) 1px,transparent 1px),linear-gradient(90deg,rgb(237 239 236 / .022) 1px,transparent 1px);
+  background-size:64px 64px}
+::selection{background:var(--neo-esmeralda);color:var(--neo-breu)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pula:focus{position:fixed;z-index:60;left:16px;top:16px;width:auto;height:auto;clip:auto;overflow:visible;display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--neo-osso);color:var(--neo-breu);font:600 14px/1 var(--f-texto);outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+/* ───────── o chassi ───────── */
+.chassi{position:relative;z-index:1;display:flex}
+.trilho{width:var(--trilho);flex:none;border-right:1px solid var(--fio);background:var(--neo-breu);display:flex;flex-direction:column;align-items:center;padding:128px 0 48px;gap:40px}
+.trilho span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-cinza);white-space:nowrap}
+.trilho span b{font-weight:400;color:var(--neo-esmeralda)}
+.trilho i{width:1px;height:96px;background:var(--fio-forte)}
+.conteudo{flex:1;min-width:0;display:flex;flex-direction:column}
+.rotulo{margin:0;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-esmeralda)}
+/* ───────── o rodapé (o da Axion, sem o que não temos) ─────────
+   Fora do <main> (é o contentinfo da página), com o trilho de 64 px desenhado à esquerda para a linha do chassi continuar. */
+.rodape{position:relative;z-index:1;padding-left:var(--trilho);background:var(--grao) 0 0/240px 240px,var(--fundo-fecho);font-family:var(--f-texto)}
+.rodape::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--trilho);border-right:1px solid var(--fio);pointer-events:none}
+.rodape-grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.6fr)}
+.rodape-prod ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.rodape-grade > *{min-width:0;padding:36px 32px 40px;border-right:1px solid var(--fio)}
+.rodape-grade > :last-child{border-right:0}
+.rodape-marca .logo{display:inline-flex;align-items:center;min-height:44px;margin-bottom:24px}
+.rodape-marca .logo svg{height:26px;width:auto;display:block}
+.rodape-status{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px 20px;background:var(--neo-breu);border:1px solid var(--fio-forte);transition:border-color .2s var(--sai)}
+.rodape-status::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--neo-esmeralda)}
+.rodape-status .r{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-status .v{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--f-mono);color:var(--neo-osso)}
+.rodape-status .v i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.rodape-linhas{list-style:none;margin:24px 0 0;padding:0}
+.rodape-linhas li{padding:10px 0;border-bottom:1px solid var(--fio);font:500 15px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.rodape-linhas li:last-child{border-bottom:0;padding-bottom:0}
+.rodape-linhas a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--neo-osso)}
+.rodape-tit{margin:0 0 16px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-col ul{list-style:none;margin:0;padding:0;display:grid;row-gap:8px}
+.rodape-col a{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-nevoa);transition:color .2s var(--sai),transform .25s var(--sai)}
+.rodape-nome{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-cinza)}
+.rodape-nome::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-col a::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 32px;background:var(--neo-breu);border-top:1px solid var(--fio);font:500 15px/1.5 var(--f-texto);color:var(--neo-cinza)}
+.rodape-base p{margin:0}
+.rodape-base .nw{white-space:nowrap;font-family:var(--f-mono);font-size:.93em;font-variant-numeric:slashed-zero}
+.fecho a,.rodape a{scroll-margin-top:calc(var(--topo) + 16px);scroll-margin-bottom:16px}
+.rodape-base nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.rodape-base a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--neo-nevoa);transition:color .2s var(--sai)}
+@media (hover:hover){
+  .rodape-status:hover{border-color:var(--neo-cinza-linha)}
+  .rodape-col a:hover,.rodape-linhas a:hover,.rodape-base a:hover{color:var(--neo-osso)}
+  .rodape-col a:hover{transform:translateX(4px)}
+}
+/* até 1199: o rodapé em 2 × 2 */
+@media (max-width:1199px){
+  .rodape-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodape-prod{grid-column:1/-1}
+  .rodape-grade > :nth-child(2n){border-right:0}
+  .rodape-grade > :nth-child(-n+2){border-bottom:1px solid var(--fio)}
+}
+@media (max-width:767px){
+  .rodape{padding-left:0}
+  .rodape::before{display:none}
+  .rodape-grade{grid-template-columns:minmax(0,1fr)}
+  .rodape-grade > *{padding:20px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .rodape-tit{margin-bottom:6px}
+  .rodape-marca .logo{margin-bottom:12px}
+  .rodape-linhas{margin-top:12px}
+  .rodape-grade > :last-child{border-bottom:0}
+  .rodape-col ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .rodape-base{flex-direction:column;align-items:flex-start;padding:12px 16px 20px}
+}
+/* ───────── a ilha flutuante (a da LP da UNE, A189: pílula, vidro, descolada) ───────── */
+.ilha{--h:64px;position:fixed;z-index:50;top:16px;left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);
+  display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-height:var(--h);padding:8px 8px 8px 24px;border-radius:999px;
+  background:rgb(5 7 6 / .84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgb(237 239 236 / .1);box-shadow:inset 0 1px 0 rgb(237 239 236 / .06),0 20px 50px -20px rgb(0 0 0 / .7);
+  transition:background-color .5s var(--sai)}
+.ilha.descido{--h:56px;top:12px;padding:6px 6px 6px 20px;background:rgb(5 7 6 / .9)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.ilha,.ilha.descido{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--neo-grafite)}}
+/* o fio de leitura: quanto da página já foi lido, na parte reta da borda de baixo */
+.ilha::after{content:"";position:absolute;left:calc(var(--h) / 2);right:calc(var(--h) / 2);bottom:-1px;height:2px;pointer-events:none;
+  background:var(--neo-esmeralda);transform-origin:left;transform:scaleX(var(--lido,0));opacity:.9}
+.ilha-marca{display:flex;align-items:center;flex:none;min-height:44px}
+.ilha-marca svg{display:block;height:26px;width:auto;transition:opacity .3s var(--sai)}
+.ilha.descido .ilha-marca svg{height:23px}
+.ilha-nav{position:relative;display:flex;align-items:center;gap:2px}
+.ilha-nav a{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font:500 14px/1 var(--f-texto);color:var(--neo-nevoa);white-space:nowrap;transition:color .3s var(--sai)}
+.ilha-nav a:hover,.ilha-nav a[aria-current="true"]{color:var(--neo-osso)}
+.ilha-nav a:focus-visible,.ilha-cta:focus-visible,.ilha-menu:focus-visible,.ilha-gaveta a:focus-visible,.ilha-marca:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+/* a luz de vidro que corre até a seção da vez (e segue o mouse) */
+.ilha-luz{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:999px;background:rgb(237 239 236 / .08);box-shadow:inset 0 1px 0 rgb(237 239 236 / .06);
+  opacity:0;transition:translate .5s var(--sai),opacity .3s var(--sai)}
+.ilha-fio{flex:none;width:1px;height:22px;background:rgb(237 239 236 / .14)}
+.ilha-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 6px 0 20px;border-radius:999px;background:var(--neo-osso);color:var(--neo-breu);
+  font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:transform .3s var(--sai)}
+.ilha.descido .ilha-cta{min-height:44px}
+.ilha-cta i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--neo-breu);color:var(--neo-esmeralda);transition:transform .4s var(--sai)}
+.ilha.descido .ilha-cta i{width:30px;height:30px}
+.ilha-cta svg{width:18px;height:18px}
+.ilha-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%);translate:-120% 0;transition:translate .7s var(--sai)}
+.ilha-cta > *{position:relative}
+@media (hover:hover){.ilha-cta:hover{transform:translateY(-1px)}.ilha-cta:hover::before{translate:120% 0}.ilha-cta:hover i{transform:scale(1.1)}}
+/* o menu do estreito: 2 traços que viram um ×, e a gaveta de vidro embaixo da ilha */
+.ilha-menu{display:none;position:relative;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgb(237 239 236 / .1);background:rgb(237 239 236 / .06);cursor:pointer}
+.ilha-menu i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--neo-osso);transition:transform .4s var(--sai)}
+.ilha-menu i:first-child{top:18px}.ilha-menu i:last-child{top:26px}
+.ilha-menu[aria-expanded="true"] i:first-child{top:22px;transform:rotate(45deg)}
+.ilha-menu[aria-expanded="true"] i:last-child{top:22px;transform:rotate(-45deg)}
+.ilha-gaveta{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;padding:10px;border-radius:28px;
+  background:var(--neo-grafite);border:1px solid rgb(237 239 236 / .12);box-shadow:0 30px 60px -20px rgb(0 0 0 / .8)} /* opaca: dentro do vidro da ilha o desfoque não pega */
+.ilha-gaveta[hidden]{display:none}
+.ilha-gaveta a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:18px;font:560 18px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--neo-osso)}
+.ilha-gaveta a:hover,.ilha-gaveta a:focus-visible{background:rgb(237 239 236 / .07)}
+.ilha-gaveta-zap{justify-content:space-between;margin-top:6px;border-top:1px solid rgb(237 239 236 / .08);border-radius:0 0 18px 18px!important;color:var(--neo-esmeralda)!important;font:600 16px/1.2 var(--f-texto)!important}
+.ilha-gaveta-zap svg{width:22px;height:22px}
+@media (max-width:1100px){
+  .ilha{width:calc(100% - 24px);justify-content:space-between;padding:7px 7px 7px 18px}
+  .ilha-nav,.ilha-fio{display:none}
+  .ilha-menu{display:block}
+  .ilha-cta{margin-left:auto}
+}
+@media (max-width:767px){.ilha{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(5 7 6 / .92)}}
+@media (max-width:520px){
+  .ilha{top:10px;--h:58px}
+  .ilha-marca svg{height:22px}
+  .cta-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ilha-cta{min-height:44px;padding:0 5px 0 14px;gap:8px}
+  .ilha-cta i{width:30px;height:30px}
+}
+/* a entrada: a ilha nasce do centro e os itens chegam em fila */
+@media (prefers-reduced-motion:no-preference){
+  .js .ilha{animation:ilha-abre .8s var(--sai) .1s backwards}
+  .js .ilha-marca,.js .ilha-nav a,.js .ilha-fio,.js .ilha-cta{animation:ilha-item .7s var(--sai) backwards}
+  .js .ilha-marca{animation-delay:.55s}
+  .js .ilha-nav a:nth-of-type(1){animation-delay:.62s}.js .ilha-nav a:nth-of-type(2){animation-delay:.68s}.js .ilha-nav a:nth-of-type(3){animation-delay:.74s}.js .ilha-nav a:nth-of-type(4){animation-delay:.8s}
+  .js .ilha-fio{animation-delay:.86s}.js .ilha-cta{animation-delay:.92s}
+  .ilha-gaveta:not([hidden]){animation:ilha-gaveta .4s var(--sai) both;transform-origin:top center}
+}
+@keyframes ilha-abre{from{clip-path:inset(0 calc(50% - 32px) round 999px);opacity:0}40%{opacity:1}}
+@keyframes ilha-item{from{opacity:0;translate:0 8px}}
+@keyframes ilha-gaveta{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.ilha,.ilha-luz,.ilha-cta,.ilha-cta i,.ilha-menu i{transition:none}}
+html{scroll-padding-top:calc(var(--topo) + 8px);scroll-padding-bottom:16px}
+.rotulo::before{content:"// "}
+.rodape{content-visibility:auto;contain-intrinsic-size:auto 440px}
+/* ───────── a página de leitura (as legais: a Privacidade e a Acessibilidade) ─────────
+   O mesmo chassi da home (o trilho de 64 px e o conteúdo), sem cena, sem fundo vivo e sem a sala:
+   no alto, a faixa de console da home (o rótulo, o título em 2 tons e a ficha à direita, como o cartão da hero);
+   embaixo, o papel com o grão, com o índice parado à esquerda e o texto numa coluna de leitura de ~68 caracteres. */
+.mira{position:absolute;width:16px;height:16px;pointer-events:none}
+.mira.tl{top:32px;left:32px;border-left:1px solid var(--neo-cinza-linha);border-top:1px solid var(--neo-cinza-linha)}
+.mira.br{bottom:32px;right:32px;border-right:1px solid var(--neo-cinza-linha);border-bottom:1px solid var(--neo-cinza-linha)}
+.faixa{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);align-items:end;gap:48px 64px;padding:128px 48px 64px;border-bottom:1px solid var(--fio);background:var(--grao) 0 0/240px 240px,var(--fundo-faixa)}
+.faixa-txt{min-width:0}
+/* a trilha: Início · a página */
+.trilha{margin:0 0 16px}
+.trilha ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--neo-cinza)}
+.trilha li{display:flex;align-items:center;min-height:44px}
+.trilha li+li::before{content:"·";margin-right:10px;color:var(--neo-cinza)}
+.trilha a{display:inline-flex;align-items:center;min-height:44px;color:var(--neo-nevoa);text-decoration:underline;text-decoration-color:var(--fio-forte);text-underline-offset:5px;transition:color .2s var(--sai),text-decoration-color .2s var(--sai)}
+.trilha a:hover{color:var(--neo-osso);text-decoration-color:var(--neo-esmeralda)}
+.trilha [aria-current="page"]{color:var(--neo-osso)}
+.faixa .rotulo{margin-bottom:24px}
+.faixa h1{margin:0 0 32px;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:-.026em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.faixa h1 span{display:block}
+.faixa h1 .l2{color:var(--apagado)}
+.lede{margin:0;max-width:34rem;padding-left:16px;border-left:2px solid var(--neo-esmeralda);font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+/* a ficha: o cartão da hero (o "TalkerHub · no ar"), com o essencial da página em linhas de console */
+.ficha{min-width:0;background:var(--neo-breu);border:1px solid var(--fio-forte);padding:16px 18px 10px;box-shadow:0 1px 2px rgb(0 0 0 / .5),0 18px 48px -12px rgb(0 0 0 / .8)}
+.ficha-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--fio)}
+.ficha-cab span{font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;color:var(--neo-osso)}
+.ficha-cab i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.ficha dl{margin:0}
+.ficha dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--fio)}
+.ficha dl div:last-child{border-bottom:0}
+.ficha dt{font:500 12px/1.35 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--neo-cinza)}
+.ficha dd{margin:0;text-align:right;font:500 13px/1.35 var(--f-mono);color:var(--neo-osso)}
+.ficha dd.ok{color:var(--neo-esmeralda)}
+/* o [falta]: à vista do Matheus, em qualquer lugar do texto */
+.falta{font-family:var(--f-mono);font-size:max(12px,.84em);font-weight:500;color:var(--neo-osso);background:color-mix(in srgb,var(--neo-esmeralda) 10%,var(--neo-breu));border:1px dashed color-mix(in srgb,var(--neo-esmeralda) 55%,transparent);padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* a leitura: o índice à esquerda (parado enquanto rola) e o texto */
+.leitura{position:relative;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);column-gap:clamp(48px,6vw,104px);padding:88px 48px 128px;background:var(--grao) 0 0/240px 240px,var(--fundo-papel)}
+.indice{position:sticky;top:calc(var(--topo) + 24px);align-self:start;min-width:0}
+.indice-tit{margin:0 0 12px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.indice ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--fio-forte)}
+.indice li{padding:4px 0} /* 8 px entre um alvo e o outro (o A36) */
+.indice a{position:relative;display:block;min-height:44px;padding:12px 0 12px 16px;font:500 13px/20px var(--f-mono);color:var(--neo-nevoa);transition:color .2s var(--sai)}
+.indice a .n{display:inline-block;min-width:2.4em;color:var(--neo-cinza);font-variant-numeric:tabular-nums;transition:color .2s var(--sai)} /* o espaço depois do número fica no HTML: o leitor de tela diz "01 Quem somos" */
+.indice a::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:2px;background:var(--neo-esmeralda);transform:scaleY(0);transform-origin:top;transition:transform .3s var(--sai)}
+.indice a:hover{color:var(--neo-osso)}
+.indice a[aria-current="true"]{color:var(--neo-osso)}
+.indice a[aria-current="true"] .n{color:var(--neo-esmeralda)}
+.indice a[aria-current="true"]::before{transform:scaleY(1)}
+.indice a:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.indice-pe{margin-top:28px;padding-top:20px;border-top:1px solid var(--fio)}
+.indice-pe p{margin:0 0 4px;font:500 14px/1.5 var(--f-texto);color:var(--neo-nevoa)}
+.indice-pe a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 13px/1.3 var(--f-mono);color:var(--neo-esmeralda);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;overflow-wrap:anywhere;transition:color .2s var(--sai)}
+.indice-pe a:hover{color:var(--neo-osso)}
+.indice-pe svg{width:16px;height:16px;flex:none}
+
+.doc{min-width:0;max-width:37rem}
+.doc .abre{margin:0 0 18px;font:500 19px/1.65 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.doc section{margin-top:48px;padding-top:44px;border-top:1px solid var(--fio)}
+.doc h2{margin:0 0 20px;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(22px,1.9vw,26px);line-height:1.12;letter-spacing:-.016em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.doc h2 .n{display:block;margin-bottom:14px;font:500 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--neo-esmeralda)}
+.doc p{margin:0 0 18px;font:400 17px/1.75 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.doc p:last-child{margin-bottom:0}
+.doc strong{font-weight:600;color:var(--neo-osso)}
+.cod{font-family:var(--f-mono);font-size:.9em;font-variant-numeric:slashed-zero;white-space:nowrap} /* o CNPJ: a mono com o zero cortado (o FC-10) */
+.doc a:not([class]){color:var(--neo-osso);text-decoration:underline;text-decoration-color:var(--neo-cinza-linha);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s var(--sai),text-decoration-color .2s var(--sai)}
+.doc a:not([class]):hover{color:var(--neo-esmeralda);text-decoration-color:var(--neo-esmeralda)}
+.doc ul:not([class]){list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px}
+.doc ul:last-child{margin-bottom:0}
+.doc ul:not([class]) > li{position:relative;padding-left:24px;font:400 17px/1.7 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.doc ul:not([class]) > li::before{content:"";position:absolute;left:2px;top:.74em;width:6px;height:6px;background:var(--neo-esmeralda)}
+/* uma lista de pares (o fornecedor e o papel, a data e a versão): a régua de console do rodapé */
+.pares{margin:8px 0 24px;border-top:1px solid var(--fio-forte)}
+.pares:last-child{margin-bottom:0}
+.pares div{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--fio)}
+.pares dt{padding-top:3px;font:560 14px/1.35 var(--f-display);font-stretch:104%;letter-spacing:.04em;text-transform:uppercase;color:var(--neo-osso)}
+.pares dd{margin:0;font:400 16px/1.65 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.pares dt .falta{text-transform:none;letter-spacing:0}
+.indice-tit::before{content:"// "}
+/* o canal do titular: a caixa do status do rodapé (o filete Esmeralda à esquerda), com o e-mail grande */
+.canal{position:relative;margin:8px 0 24px;padding:22px 24px 20px 28px;background:var(--neo-grafite);border:1px solid var(--fio-forte)}
+.canal::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--neo-esmeralda)}
+.doc .canal .rotulo{margin:0 0 10px;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-esmeralda)}
+.canal-mail{display:inline-flex;align-items:center;min-height:44px;font:560 clamp(18px,2vw,24px)/1.2 var(--f-display);font-stretch:100%;letter-spacing:-.005em;color:var(--neo-osso);text-decoration:underline;text-decoration-color:var(--neo-esmeralda);text-decoration-thickness:1px;text-underline-offset:6px;overflow-wrap:anywhere;transition:color .2s var(--sai)}
+.canal-mail:hover{color:var(--neo-esmeralda)}
+.canal-nota{margin:8px 0 0!important;font:500 13px/1.5 var(--f-mono)!important;color:var(--neo-nevoa)!important}
+@media (max-width:767px){.canal{padding:18px 16px 16px 20px}.canal-mail{font-size:18px}}
+/* ───────── a entrada discreta da casa (só a faixa; a leitura entra parada) ───────── */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--sai),transform .7s var(--sai)}
+  .rv.d1{transition-delay:100ms}.rv.d2{transition-delay:200ms}.rv.d3{transition-delay:300ms}
+  .js .rv-r{opacity:0;transform:translateX(20px);transition:opacity .7s var(--sai) .45s,transform .7s var(--sai) .45s}
+  .on .rv,.on .rv-r{opacity:1;transform:none}
+}
+
+/* ───────── tablet: o índice sobe para o alto, em 2 colunas ───────── */
+@media (max-width:1023px){
+  .faixa{grid-template-columns:minmax(0,1fr);padding:120px 32px 48px;gap:40px}
+  .ficha{max-width:30rem}
+  .leitura{grid-template-columns:minmax(0,1fr);row-gap:48px;padding:56px 32px 96px}
+  .indice{position:static}
+  .indice ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-left:0;border-top:1px solid var(--fio-forte)}
+  .indice li{border-bottom:1px solid var(--fio)}
+  .indice a{padding-left:0}
+  .indice a::before{display:none}
+  .indice-pe{display:none}
+  .indice li{padding:4px 0}
+  .doc{max-width:40rem}
+}
+/* ───────── celular ───────── */
+@media (max-width:767px){
+  .trilho{display:none}
+  .mira.tl{top:16px;left:16px}.mira.br{bottom:16px;right:16px}
+  .faixa{padding:100px 16px 40px;gap:32px}
+  .trilha{margin-bottom:8px}
+  .faixa .rotulo{margin-bottom:20px}
+  .faixa h1{margin-bottom:24px;font-size:clamp(30px,9.4vw,40px);line-height:.98}
+  .lede{font-size:16px}
+  .ficha{max-width:none}
+  .leitura{row-gap:40px;padding:40px 16px 72px}
+  .indice ol{column-gap:16px}
+  .indice a,.ficha dd{font-size:14px} /* o T12: o texto de leitura a 14 px no celular; só os rótulos ficam em 12 */
+  .doc .abre{font-size:17px;line-height:1.65}
+  .doc section{margin-top:40px;padding-top:36px}
+  .doc h2{font-size:21px}
+  .doc p,.doc ul:not([class]) > li{font-size:16px}
+  .pares div{grid-template-columns:minmax(0,1fr);padding:16px 0}
+  .pares dd{font-size:15px}
+}
+/* o notebook baixo: o índice parado cabe na janela sem o pé */
+@media (min-width:1024px) and (max-height:820px){.indice-pe{display:none}}
+/* sem JavaScript a gaveta não abre: o botão do menu sai, e os mesmos links ficam no rodapé */
+.no-js .ilha-menu{display:none}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.neosoftware.com.br/privacidade#webpage",
+  "url": "https://www.neosoftware.com.br/privacidade",
+  "name": "Política de Privacidade · Neo Software",
+  "description": "Como a Neo Software trata os dados de quem visita o site e conversa pelo WhatsApp, e como pedir acesso ou exclusão.",
+  "inLanguage": "pt-BR",
+  "isPartOf": {
+    "@id": "https://www.neosoftware.com.br/#website"
+  }
+}
+</script>
+</head>
+<body>
+<a class="sr pula" href="#titulo">Pular para o conteúdo</a>
+
+<header class="ilha" data-ilha>
+  <a class="ilha-marca" href="/" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+  <nav class="ilha-nav" aria-label="Principal">
+    <span class="ilha-luz" aria-hidden="true"></span>
+    <a href="/#o-que-construimos">O que construímos</a>
+    <a href="/#ja-roda">Produtos no ar</a>
+    <a href="/#como-funciona">Como funciona</a>
+    <a href="/#duvidas">Dúvidas</a>
+  </nav>
+  <span class="ilha-fio" aria-hidden="true"></span>
+  <a class="ilha-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs." ><span><span class="cta-l">Chamar a Neo no </span>WhatsApp</span><i><svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></i></a>
+  <button class="ilha-menu" type="button" aria-expanded="false" aria-controls="ilha-gaveta" aria-label="Abrir o menu"><i></i><i></i></button>
+  <nav class="ilha-gaveta" id="ilha-gaveta" aria-label="Menu" hidden>
+    <a href="/#o-que-construimos">O que construímos</a>
+    <a href="/#ja-roda">Produtos no ar</a>
+    <a href="/#como-funciona">Como funciona</a>
+    <a href="/#duvidas">Dúvidas</a>
+    <a href="/automacao-de-processos">Agente de IA no WhatsApp</a>
+    <a class="ilha-gaveta-zap" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs.">Chamar a Neo no WhatsApp<svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></a>
+  </nav>
+</header>
+
+<main class="chassi" id="topo">
+  <aside class="trilho" aria-hidden="true">
+    <span>Documento: <b>LGPD</b></span>
+    <i></i>
+    <span>Montes Claros · MG</span>
+  </aside>
+
+  <div class="conteudo">
+    <header class="faixa">
+      <span class="mira tl" aria-hidden="true"></span><span class="mira br" aria-hidden="true"></span>
+      <div class="faixa-txt">
+        <nav class="trilha rv" aria-label="Trilha">
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><span aria-current="page">Política de Privacidade</span></li>
+          </ol>
+        </nav>
+        <p class="rotulo rv d1">Documento legal</p>
+        <h1 id="titulo"><span class="l1">Política de</span> <span class="l2">Privacidade.</span></h1>
+        <p class="lede rv d2">Como a Neo trata os dados de quem visita este site ou chama a Neo no WhatsApp a partir dele, e como pedir acesso ou exclusão.</p>
+      </div>
+      <div class="ficha rv-r">
+        <p class="ficha-cab"><span>Em resumo</span><i aria-hidden="true"></i></p>
+        <dl>
+          <div><dt>Cookies</dt><dd class="ok">Nenhum</dd></div>
+          <div><dt>Formulário e chat</dt><dd>Não há</dd></div>
+          <div><dt>Medição de audiência</dt><dd>Não há</dd></div>
+          <div><dt>A conversa</dt><dd>Pelo WhatsApp</dd></div>
+          <div><dt>Última atualização</dt><dd><span class="falta">[falta: a data da publicação]</span></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="leitura">
+      <nav class="indice" aria-label="Nesta página">
+        <p class="indice-tit" aria-hidden="true">Nesta página</p>
+        <ol>
+          <li><a href="#quem-somos"><span class="n">01</span> Quem somos</a></li>
+          <li><a href="#os-dados"><span class="n">02</span> Os dados</a></li>
+          <li><a href="#para-que"><span class="n">03</span> Para que usamos</a></li>
+          <li><a href="#com-quem"><span class="n">04</span> Com quem</a></li>
+          <li><a href="#cookies"><span class="n">05</span> Cookies</a></li>
+          <li><a href="#guarda"><span class="n">06</span> Por quanto tempo</a></li>
+          <li><a href="#direitos"><span class="n">07</span> Seus direitos</a></li>
+          <li><a href="#como-pedir"><span class="n">08</span> Como pedir</a></li>
+          <li><a href="#seguranca"><span class="n">09</span> Segurança</a></li>
+          <li><a href="#criancas"><span class="n">10</span> Crianças</a></li>
+          <li><a href="#alteracoes"><span class="n">11</span> Alterações</a></li>
+        </ol>
+        <div class="indice-pe">
+          <p>Dúvida sobre os seus dados?</p>
+          <a href="mailto:contato@neosoftware.com.br">contato@neosoftware.com.br</a>
+        </div>
+      </nav>
+
+      <article class="doc" aria-labelledby="titulo">
+        <p class="abre">Esta política explica como tratamos os dados pessoais de quem visita o site <strong>www.neosoftware.com.br</strong> ou fala com a Neo a partir dele. Ela segue a Lei Geral de Proteção de Dados Pessoais (<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709/2018</a>, a LGPD).</p>
+        <p>Ela substitui a versão de 30 de setembro de 2026, que descrevia o site anterior.</p>
+
+        <section>
+          <h2 id="quem-somos"><span class="n">01</span> Quem somos</h2>
+          <p>A <strong>Neo Software</strong> é uma marca gerida pela <strong>Gestão Veloz GV Gestão Financeira LTDA</strong>, inscrita no CNPJ sob o nº <strong class="cod">63.141.646/0001-09</strong>, de Montes Claros, MG.</p>
+          <p>Para a LGPD, a Gestão Veloz GV Gestão Financeira LTDA é a <strong>controladora</strong>: é ela quem decide como os dados pessoais deste site são tratados.</p>
+          <p>Encarregado pelo tratamento de dados (DPO): <span class="falta">[falta: o encarregado nomeado e o contato dele]</span>. O canal para falar dos seus dados está na seção 08.</p>
+        </section>
+
+        <section>
+          <h2 id="os-dados"><span class="n">02</span> Os dados que tratamos</h2>
+          <p>Este site não tem formulário, chat nem ferramenta de medição de audiência. Os dados chegam à Neo só destes jeitos:</p>
+          <ul>
+            <li><strong>Quando você chama a Neo no WhatsApp.</strong> Os botões do site abrem o WhatsApp com uma mensagem pronta, que você pode mudar antes de enviar. Quem responde é a equipe da Neo, e a conversa não tem custo. A Neo recebe o seu número, o nome do seu perfil e o que você escrever na conversa.</li>
+            <li><strong>Quando você escreve para o nosso e-mail.</strong> O seu endereço de e-mail e o conteúdo da mensagem.</li>
+            <li><strong>Os registros técnicos de acesso.</strong> Como em todo site, a hospedagem guarda dados técnicos de cada visita, como o endereço IP, a data e a hora, para manter o site no ar e seguro.</li>
+            <li><strong>A cena 3D da página inicial, só no computador.</strong> Para desenhar a cena, a página baixa a biblioteca three.js da cdnjs, da Cloudflare. Esse pedido leva à Cloudflare o seu endereço IP e os dados técnicos que o navegador envia em todo pedido. No celular, com a preferência de menos movimento ou com a economia de dados ligada, a cena não carrega, e esse pedido não acontece.</li>
+          </ul>
+          <p>As fontes de letra são servidas pelo próprio site, e não por um serviço de fora. Não pedimos, neste site, dados sensíveis, informações financeiras nem documentos pessoais.</p>
+        </section>
+
+        <section>
+          <h2 id="para-que"><span class="n">03</span> Para que usamos os dados</h2>
+          <ul>
+            <li><strong>Para responder ao seu contato</strong> e conduzir a conversa sobre o seu projeto, com o envio da proposta, quando for o caso. Base legal: os procedimentos preliminares a um contrato, a pedido do titular (art. 7º, V, da LGPD).</li>
+            <li><strong>Para manter o site no ar e seguro,</strong> com os registros de acesso e a entrega dos arquivos da página. Bases legais: o legítimo interesse e o cumprimento de obrigação legal (art. 7º, II e IX).</li>
+          </ul>
+          <p>Não vendemos, não alugamos e não cedemos os seus dados para o marketing de terceiros. Não mandamos mensagem promocional que você não pediu.</p>
+        </section>
+
+        <section>
+          <h2 id="com-quem"><span class="n">04</span> Com quem compartilhamos</h2>
+          <p>Para operar o site e conversar com você, a Neo conta com estes fornecedores. Cada um trata os dados só para a sua parte:</p>
+          <dl class="pares">
+            <div><dt>WhatsApp (Meta)</dt><dd>Leva a conversa entre você e a Neo. A mensagem passa pelo WhatsApp e segue a <a href="https://www.whatsapp.com/legal/privacy-policy">política de privacidade do WhatsApp</a>, da Meta.</dd></div>
+            <div><dt>Vercel</dt><dd>Hospeda o site e guarda os registros técnicos de acesso.</dd></div>
+            <div><dt>Cloudflare (cdnjs)</dt><dd>Entrega a biblioteca da cena 3D da página inicial, só no computador.</dd></div>
+            <div><dt>Locaweb</dt><dd>Hospeda a nossa caixa de e-mail.</dd></div>
+          </dl>
+          <p><span class="falta">[falta: se as conversas do WhatsApp da Neo passam por alguma ferramenta de atendimento, como o TalkerHub, e onde elas ficam guardadas]</span></p>
+          <p>Alguns desses fornecedores mantêm servidores fora do Brasil. Nesses casos, a transferência internacional segue o art. 33 da LGPD, com fornecedores que adotam padrões de proteção de dados compatíveis. Também podemos compartilhar dados quando a lei ou uma ordem de autoridade competente exigir.</p>
+        </section>
+
+        <section>
+          <h2 id="cookies"><span class="n">05</span> Cookies</h2>
+          <p><strong>Este site não grava cookie no seu navegador.</strong> Não há cookie de medição nem de publicidade, e a página também não guarda nada no armazenamento do navegador. Por isso não há aviso de cookies.</p>
+          <p>Ao tocar num botão do WhatsApp, você vai para o WhatsApp (o endereço wa.me), que é da Meta e segue as regras dela. Os sites dos produtos da Neo, como o SelectFotos, o NeoForms e o Academy, são outros sites: esta política não vale para eles.</p>
+        </section>
+
+        <section>
+          <h2 id="guarda"><span class="n">06</span> Por quanto tempo guardamos</h2>
+          <ul>
+            <li><strong>As conversas pelo WhatsApp e pelo e-mail:</strong> enquanto durar a conversa comercial e até 2 anos depois do último contato, salvo se você pedir a exclusão antes. Se você passar a ser nosso cliente, os dados seguem os prazos do contrato e da lei.</li>
+            <li><strong>Os registros técnicos de acesso:</strong> <span class="falta">[falta: o prazo de guarda dos registros na Vercel]</span></li>
+            <li><strong>As mensagens nos servidores do WhatsApp:</strong> seguem as regras da Meta. <span class="falta">[falta: o tempo que a Meta guarda as mensagens]</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="direitos"><span class="n">07</span> Seus direitos</h2>
+          <p>Pela LGPD (art. 18), você pode, a qualquer momento e sem custo:</p>
+          <ul>
+            <li>confirmar se tratamos os seus dados e ter acesso a eles;</li>
+            <li>corrigir dados incompletos, errados ou desatualizados;</li>
+            <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados fora do que a lei permite;</li>
+            <li>pedir a portabilidade dos dados;</li>
+            <li>pedir a eliminação dos dados tratados com o seu consentimento, e revogar esse consentimento;</li>
+            <li>saber com quem compartilhamos os seus dados;</li>
+            <li>se opor a um tratamento feito com base no legítimo interesse.</li>
+          </ul>
+          <p>Você também pode reclamar à <a href="https://www.gov.br/anpd/pt-br">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
+        </section>
+
+        <section>
+          <h2 id="como-pedir"><span class="n">08</span> Como pedir</h2>
+          <p>Para exercer os seus direitos ou tirar uma dúvida sobre esta política, escreva para:</p>
+          <div class="canal">
+            <p class="rotulo">O canal</p>
+            <a class="canal-mail" href="mailto:contato@neosoftware.com.br">contato@neosoftware.com.br</a>
+            <p class="canal-nota">Respondemos em até 15 dias.</p>
+          </div>
+          <p><span class="falta">[falta: quem na Neo atende o pedido e como confirma que ele é de quem diz ser, antes de entregar ou apagar os dados]</span></p>
+        </section>
+
+        <section>
+          <h2 id="seguranca"><span class="n">09</span> Segurança</h2>
+          <p>Adotamos medidas técnicas e de organização razoáveis para proteger os dados contra acesso não autorizado, perda ou uso indevido, como a conexão criptografada (HTTPS) e o acesso restrito às mensagens recebidas.</p>
+          <p>Nenhum sistema é totalmente imune a incidentes. Se algum acontecer e puder trazer risco relevante a você, avisamos você e a ANPD, como a lei pede.</p>
+        </section>
+
+        <section>
+          <h2 id="criancas"><span class="n">10</span> Crianças e adolescentes</h2>
+          <p>Este site é feito para empresas e profissionais. Não coletamos de propósito dados de menores de 18 anos.</p>
+        </section>
+
+        <section>
+          <h2 id="alteracoes"><span class="n">11</span> Alterações</h2>
+          <p>Esta política muda quando o site ou a lei mudarem. A data da última atualização fica sempre no alto desta página.</p>
+          <dl class="pares">
+            <div><dt><span class="falta">[falta: a data da publicação]</span></dt><dd>Esta versão, para o site novo. Saíram o formulário, o chat e o Google Analytics, que o site não usa mais. Entraram a conversa só pelo WhatsApp, as fontes servidas pelo próprio site e a cena 3D, que usa a Cloudflare.</dd></div>
+            <div><dt>30/09/2026</dt><dd>A versão do site anterior.</dd></div>
+          </dl>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape" data-fundo="F02">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="logo" href="/" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+      <a class="rodape-status" href="/#ja-roda"><span class="r">Status</span><span class="v"><i aria-hidden="true"></i>7 produtos no ar</span></a>
+      <ul class="rodape-linhas">
+        <li>Neo Software · estúdio de software e IA do Grupo Vision · Montes Claros, MG</li>
+        <li><a href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs.">WhatsApp (38) 99895-7142</a></li>
+      </ul>
+    </div>
+    <nav class="rodape-col" aria-label="A página">
+      <p class="rodape-tit">// A página</p>
+      <ul>
+        <li><a href="/#o-que-construimos">O que construímos</a></li>
+        <li><a href="/#ja-roda">Produtos no ar</a></li>
+        <li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/#duvidas">Dúvidas</a></li>
+        <li><a href="/automacao-de-processos">Agente de IA no WhatsApp</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col rodape-prod" aria-label="Produtos no ar">
+      <p class="rodape-tit">// Produtos no ar</p>
+      <ul>
+            <li><span class="rodape-nome">TalkerHub</span></li>
+            <li><span class="rodape-nome">Libralex</span></li>
+            <li><span class="rodape-nome">MoovLeads</span></li>
+            <li><a href="https://selectfotos.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">SelectFotos</a></li>
+            <li><span class="rodape-nome">VisionSign</span></li>
+            <li><a href="https://forms.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">NeoForms</a></li>
+            <li><a href="https://academy.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">Academy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Neo Software é uma marca gerida pela Gestão Veloz GV Gestão Financeira LTDA · <span class="nw">CNPJ 63.141.646/0001-09</span></p>
+    <nav aria-label="Rodapé"><a href="/privacidade" aria-current="page">Política de Privacidade</a><a href="/acessibilidade"><svg class="simb-a11y" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.3" fill="currentColor" stroke="none"/><path d="M7 9.5l5 1.2 5-1.2M12 10.7v3.3M12 14l-2.6 4.2M12 14l2.6 4.2"/></svg>Acessibilidade</a></nav>
+    <p>Design: Matheus Tolentino</p>
+  </div>
+</footer>
+<span id="aviso-nova-aba" hidden>Abre em nova aba</span>
+
+<script>
+(function(){
+"use strict";
+/* a entrada: a faixa acende na carga (o .rv só esconde com JS e sem pedido de menos movimento) */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){
+  document.querySelectorAll('.faixa').forEach(function(e){ e.classList.add('on'); });
+}); });
+
+/* a ilha: o descido, o fio de leitura (quanto do texto já foi lido), a luz no link do mouse ou do foco e a gaveta do estreito */
+(function ilha(){
+  var I = document.querySelector('[data-ilha]'); if (!I) return;
+  var nav = I.querySelector('.ilha-nav'), luz = I.querySelector('.ilha-luz'), links = [].slice.call(nav.querySelectorAll('a'));
+  var bt = I.querySelector('.ilha-menu'), gav = document.getElementById('ilha-gaveta');
+  var pedido = false;
+  function rola(){
+    pedido = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    I.classList.toggle('descido', y > 40);
+    I.style.setProperty('--lido', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
+  }
+  addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(rola); } }, {passive:true});
+  rola();
+  function poe(a){
+    if (!a){ luz.style.opacity = 0; return; }
+    luz.style.width = a.offsetWidth + 'px'; luz.style.translate = a.offsetLeft + 'px 0'; luz.style.opacity = 1;
+  }
+  links.forEach(function(a){
+    a.addEventListener('mouseenter', function(){ poe(a); });
+    a.addEventListener('focus', function(){ poe(a); });
+    a.addEventListener('blur', function(){ poe(null); });
+  });
+  nav.addEventListener('mouseleave', function(){ poe(null); });
+  function fecha(){ gav.hidden = true; bt.setAttribute('aria-expanded','false'); bt.setAttribute('aria-label','Abrir o menu'); }
+  bt.addEventListener('click', function(){
+    var abre = gav.hidden; gav.hidden = !abre; bt.setAttribute('aria-expanded', String(abre)); bt.setAttribute('aria-label', abre ? 'Fechar o menu' : 'Abrir o menu');
+    if (abre){ var p = gav.querySelector('a'); if (p) p.focus(); }
+  });
+  gav.addEventListener('click', function(e){ if (e.target.closest('a')) fecha(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !gav.hidden){ fecha(); bt.focus(); } });
+  document.addEventListener('click', function(e){ if (!gav.hidden && !I.contains(e.target)) fecha(); });
+})();
+
+/* o índice: marca a seção que está sendo lida (no computador, onde ele fica parado ao lado do texto) */
+(function indice(){
+  var links = [].slice.call(document.querySelectorAll('.indice ol a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var alvos = links.map(function(a){ var t = document.getElementById(a.getAttribute('href').slice(1)); return t && t.closest('section'); });
+  function marca(k){ links.forEach(function(l, i){ if (i === k) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ var k = alvos.indexOf(e.target); if (k > -1) marca(k); } });
+  }, {rootMargin: '-35% 0px -60% 0px'});
+  alvos.forEach(function(t){ if (t) io.observe(t); });
+})();
+})();
+</script>
+</body>
+</html>

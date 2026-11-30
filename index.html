@@ -1,0 +1,2075 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas sob medida em Montes Claros · Neo Software</title>
+<meta name="description" content="Sistemas sob medida em Montes Claros, MG. A Neo já roda 7 produtos próprios, como o TalkerHub e o Libralex, e constrói o da sua empresa, no seu nome.">
+<link rel="canonical" href="https://www.neosoftware.com.br/">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#050706">
+
+<!-- os ícones: quadrados, em PNG e ICO (o Google não lê SVG como favicon), nas URLs que o site no ar já usa -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+
+<!-- a prévia do link: WhatsApp, LinkedIn, Facebook e X -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neo Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.neosoftware.com.br/">
+<meta property="og:title" content="Sistemas sob medida em Montes Claros · Neo Software">
+<meta property="og:description" content="Sistemas sob medida em Montes Claros, MG. A Neo já roda 7 produtos próprios, como o TalkerHub e o Libralex, e constrói o da sua empresa, no seu nome.">
+<meta property="og:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corredor de servidores em verde, com dados correndo pelo chão e pelo teto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sistemas sob medida em Montes Claros · Neo Software">
+<meta name="twitter:description" content="Sistemas sob medida em Montes Claros, MG. A Neo já roda 7 produtos próprios, como o TalkerHub e o Libralex, e constrói o da sua empresa, no seu nome.">
+<meta name="twitter:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<!--
+  As letras.
+  Display: Archivo (eixos de largura 62–125 e peso 100–900). O display da Axion é uma grotesca neo-grotesca
+  (a voz Helvetica/Arial em peso médio, caixa-alta, entreletra apertada). Das grotescas do Google Fonts, a Archivo
+  é a que tem o mesmo desenho de "R", "S" e "C" fechados e as proporções largas da Helvetica, e o eixo de largura
+  deixa abrir a letra para 106% (a postura larga e pesada que o dono pediu) sem perder o peso 560 no corpo de 64 px.
+  A Inter Tight foi descartada: é estreita demais para a postura da Axion e fica com cara de interface.
+  Mono: JetBrains Mono nos rótulos (o papel da mono na Axion). Apoio: Manrope.
+-->
+<link rel="preload" href="/assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("/assets/fontes/archivo.woff2") format("woff2");font-weight:400 700;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/fontes/manrope.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/assets/fontes/jetbrains-mono.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+.no-js .ilha-menu{display:none}
+</style>
+<style>
+:root{
+  --neo-breu:#050706; --neo-grafite:#0b0f0c; --neo-grafite-2:#141a16;
+  --neo-osso:#edefec; --neo-nevoa:#b0b7b2; --neo-cinza:#7f8981; --neo-cinza-linha:#6b746d;
+  --neo-esmeralda:#00c46a; --neo-esmeralda-funda:#04220f;
+  --fio:rgb(237 239 236 / .08);
+  --fio-forte:rgb(237 239 236 / .16);
+  --apagado:#646c66;            /* 2ª linha do título: 3,6:1 sobre o breu (display grande) */
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-texto:"Manrope",system-ui,sans-serif;
+  --topo:88px;
+  /* a partitura de fundos (PARTITURA-FUNDOS.md): o papel, o degrau quase invisível da faixa de console, a sala na cor da casa e o grão do F02 */
+  --fundo-papel:var(--neo-breu);
+  --fundo-faixa:#080b09;          /* o degrau da faixa de console: ΔOKLab < 0,02, a calha não conta como troca */
+  --fundo-sala:var(--neo-esmeralda-funda);
+  --fundo-fecho:var(--neo-grafite);
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); --trilho:64px; --mod-h:236px;
+  --hero-h:clamp(600px, calc(100svh - var(--mod-h)), 820px);
+  --sai:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--neo-breu);color:var(--neo-nevoa);font-family:var(--f-texto);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{ /* a grade fixa do chassi, quase invisível (a bg-grid a 3% da Axion) */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgb(237 239 236 / .022) 1px,transparent 1px),linear-gradient(90deg,rgb(237 239 236 / .022) 1px,transparent 1px);
+  background-size:64px 64px}
+::selection{background:var(--neo-esmeralda);color:var(--neo-breu)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pula:focus{position:fixed;z-index:60;left:16px;top:16px;width:auto;height:auto;clip:auto;overflow:visible;display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--neo-osso);color:var(--neo-breu);font:600 14px/1 var(--f-texto);outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+
+/* ───────── a barra de 64 px ───────── */
+.topo{position:sticky;top:0;z-index:40;height:var(--topo);display:flex;align-items:stretch;background:var(--neo-breu);border-bottom:1px solid var(--fio)}
+.logo-cel{width:256px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-right:1px solid var(--fio)}
+.logo-cel .logo{display:flex;align-items:center;height:100%}
+.logo-cel .logo svg{height:25px;width:auto;display:block}
+.quad{width:6px;height:6px;background:var(--neo-esmeralda)}
+.nav{display:flex;align-items:stretch}
+.nav a{display:flex;align-items:center;padding:0 32px;border-right:1px solid var(--fio);font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-nevoa);transition:background-color .2s var(--sai),color .2s var(--sai)}
+.nav a .i{color:var(--neo-cinza);margin-right:8px}
+.nav a[aria-current] .i{color:var(--neo-esmeralda)}
+.nav a:hover{background:var(--neo-grafite);color:var(--neo-osso)}
+.util{margin-left:auto;display:flex;align-items:stretch;border-left:1px solid var(--fio)}
+.wa-ico{width:64px;display:flex;align-items:center;justify-content:center;color:var(--neo-osso);transition:background-color .2s var(--sai),color .2s var(--sai)}
+.wa-ico:hover{background:var(--neo-esmeralda);color:var(--neo-breu)}
+.wa-ico svg{width:19px;height:19px}
+.menu-btn{display:none}
+
+/* ───────── o chassi ───────── */
+.chassi{position:relative;z-index:1;display:flex}
+.trilho{width:var(--trilho);flex:none;border-right:1px solid var(--fio);background:var(--neo-breu);display:flex;flex-direction:column;align-items:center;padding:128px 0 48px;gap:40px}
+.trilho span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-cinza);white-space:nowrap}
+.trilho span b{font-weight:400;color:var(--neo-esmeralda)}
+.trilho i{width:1px;height:96px;background:var(--fio-forte)}
+.conteudo{flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* ───────── a hero: a cena por trás de tudo (a D) ─────────
+   A cena ocupa a hero inteira, do trilho à borda direita; o texto fica na faixa 7 e a
+   sobreposição (CAM_01, legenda, cartão) na faixa 5, no mesmo lugar da C. A faixa 5 é a
+   "janela" da C: o ponto de fuga do corredor fica no centro dela (o JS lê o retângulo do .hud). */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:7fr 5fr;grid-template-rows:minmax(var(--hero-h),auto);min-height:var(--hero-h);border-bottom:1px solid var(--fio);background:var(--neo-breu)}
+.hero-txt{grid-area:1/1;position:relative;z-index:1;background:transparent;padding:120px 64px 64px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.mira{position:absolute;width:16px;height:16px;pointer-events:none}
+.mira.tl{top:32px;left:32px;border-left:1px solid var(--neo-cinza-linha);border-top:1px solid var(--neo-cinza-linha)}
+.mira.br{bottom:32px;right:32px;border-right:1px solid var(--neo-cinza-linha);border-bottom:1px solid var(--neo-cinza-linha)}
+.rotulo{margin:0;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-esmeralda)}
+.bloco{display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(40px,calc(10.4vw - 75px),80px);line-height:.95;letter-spacing:-.026em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+h1 span{display:block}
+h1 .l2{color:var(--apagado)}
+@media (min-width:1024px){.hero h1{width:11.5em}}
+.apoio{margin:0;max-width:30rem;padding-left:16px;border-left:2px solid var(--neo-esmeralda);font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.acao{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;padding:18px 32px;background:var(--neo-osso);color:var(--neo-breu);font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s var(--sai),color .25s var(--sai)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:hover,.btn:focus-visible{background:var(--neo-esmeralda);color:var(--neo-breu)}
+.btn:focus-visible{outline-offset:10px}
+.btn .c{position:absolute;width:8px;height:8px;opacity:0;pointer-events:none;transition:opacity .2s var(--sai)}
+.btn .c1{top:-7px;left:-7px;border-top:1px solid var(--neo-esmeralda);border-left:1px solid var(--neo-esmeralda)}
+.btn .c2{top:-7px;right:-7px;border-top:1px solid var(--neo-esmeralda);border-right:1px solid var(--neo-esmeralda)}
+.btn .c3{bottom:-7px;left:-7px;border-bottom:1px solid var(--neo-esmeralda);border-left:1px solid var(--neo-esmeralda)}
+.btn .c4{bottom:-7px;right:-7px;border-bottom:1px solid var(--neo-esmeralda);border-right:1px solid var(--neo-esmeralda)}
+.btn:hover .c,.btn:focus-visible .c{opacity:1}
+.nota{margin:0;font:500 13px/1.4 var(--f-texto);color:var(--neo-cinza)}
+.prova-cel{display:none} /* a prova pequena do celular (o cartão "TalkerHub · no ar" fica fora da 1ª tela abaixo de 768) */
+
+/* ───────── a cena ───────── */
+.cena{grid-area:1/1/2/3;position:relative;z-index:0;overflow:hidden;min-width:0;
+  background:radial-gradient(34% 45% at 79% 48%,#0b3a22 0%,#04140b 45%,#020604 100%)} /* o fundo sem WebGL: a luz no fim do corredor, na faixa da direita */
+.cena canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cena.sem-gl canvas,.so-poster canvas{display:none}
+.no-js .cena canvas{display:none} /* sem JS o three.js não carrega: o pôster é a cena */
+@media (max-width:767px){.cena canvas{display:none}} /* abaixo de 768 o carregador nem baixa o three.js (carregaCena) */
+/* o pôster: a mesma cena parada, por baixo do canvas; é o que o celular, o reduzido e quem não tem WebGL veem */
+.cena-poster{position:absolute;inset:0;z-index:0}
+.cena-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* a pausa do fundo vivo (FV2): no canto de baixo, à esquerda do cartão */
+.cena-pausa[hidden]{display:none}
+.cena-pausa{font-family:var(--f-texto);position:absolute;z-index:3;right:16px;top:16px;display:grid;grid-auto-flow:column;place-content:center;gap:4px;width:44px;height:44px;border:1px solid var(--fio-forte);background:rgb(5 7 6 / .6);color:var(--neo-osso);cursor:pointer;transition:border-color .2s var(--sai)}
+.cena-pausa i{width:3px;height:12px;background:currentColor}
+.cena-pausa[aria-pressed="true"] i:first-of-type{width:0;height:0;background:none;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.cena-pausa[aria-pressed="true"] i:last-of-type{display:none}
+.cena-pausa:hover{border-color:var(--neo-esmeralda)}
+.cena-pausa:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+/* o véu: vem do Breu na esquerda (forte atrás do texto) e se abre para a direita */
+.cena .veu{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(52% 62% at 28% 50%,rgb(5 7 6 / .85) 0%,rgb(5 7 6 / .85) 55%,rgb(5 7 6 / 0) 100%),   /* o reforço atrás do título, do apoio e do botão */
+    radial-gradient(16% 32% at 58% 50%,rgb(5 7 6 / .82) 0%,rgb(5 7 6 / .82) 55%,rgb(5 7 6 / 0) 100%),   /* o reforço do fim da 3ª linha do h1 maior (antes do ponto de fuga) */
+    linear-gradient(90deg,rgb(5 7 6 / .78) 0%,rgb(5 7 6 / .72) 40%,rgb(5 7 6 / .64) 50%,rgb(5 7 6 / .4) 58%,rgb(5 7 6 / .14) 66%,rgb(5 7 6 / 0) 74%)}
+.cena .scan{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(rgb(18 16 16 / 0) 50%,rgb(0 0 0 / .22) 50%),linear-gradient(90deg,rgb(255 0 0 / .05),rgb(0 255 0 / .02),rgb(0 0 255 / .05));
+  background-size:100% 2px,3px 100%}
+/* a vinheta leve, centrada no fim do corredor */
+.cena .vinheta{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(70% 95% at 79% 50%,transparent 50%,rgb(0 0 0 / .5) 100%)}
+.cena .grao{position:absolute;inset:-50%;pointer-events:none;z-index:2;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hud{grid-area:1/2;position:relative;z-index:2;min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.cam{align-self:flex-start;padding:7px 9px;background:rgb(5 7 6 / .62);border:1px solid rgb(237 239 236 / .22);font:500 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--neo-osso)}
+.cam b{font-weight:500;color:var(--neo-esmeralda)}
+.hud-pe{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.legenda{margin:0;max-width:236px;padding:10px 12px;background:rgb(5 7 6 / .86);font:500 15px/1.45 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.tele{pointer-events:auto;width:288px;flex:none;background:var(--neo-breu);border:1px solid rgb(237 239 236 / .16);padding:16px;
+  box-shadow:0 1px 2px rgb(0 0 0 / .5),0 18px 48px -12px rgb(0 0 0 / .8)}
+.tele-cab{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--fio)}
+.tele-cab span{font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;color:var(--neo-osso)}
+.tele-cab i{width:6px;height:6px;background:var(--neo-esmeralda)}
+.tele-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 12px/1.3 var(--f-mono);color:var(--neo-cinza);text-transform:uppercase;letter-spacing:.02em}
+.tele-l + .tele-l{margin-top:10px}
+.tele-l b{font-weight:500;color:var(--neo-osso);white-space:nowrap}
+.tele a{position:relative;display:block;width:max-content;margin:16px 0 0 auto;font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--neo-esmeralda);text-decoration:underline;text-underline-offset:4px;transition:color .2s var(--sai)}
+.tele a:hover{color:var(--neo-osso)}
+
+/* ───────── os 4 módulos ───────── */
+.modulos{display:grid;grid-template-columns:repeat(4,1fr);background:var(--grao) 0 0/240px 240px,var(--fundo-papel)}
+.mod{position:relative;height:var(--mod-h);padding:32px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--fio);transition:background-color .3s var(--sai);min-width:0}
+.mod:last-child{border-right:0}
+.mod:hover,.col:hover{background:rgb(11 15 12 / .7)}
+.etq{align-self:flex-start;padding:5px 8px;border:1px solid var(--fio-forte);font:400 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--neo-cinza)}
+.mod h2,.col h3{margin:0 0 8px;font:560 20px/1.15 var(--f-display);font-stretch:106%;letter-spacing:-.014em;color:var(--neo-osso)}
+.mod p,.col p{margin:0;font:500 14px/1.5 var(--f-texto);color:var(--neo-nevoa)}
+.mod-link{display:table;margin-top:10px;font:500 12px/1.4 var(--f-mono,"JetBrains Mono",monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--neo-esmeralda);text-decoration:none;border-bottom:1px solid currentColor;padding-block:2px}
+.mod-link:hover{color:var(--neo-osso)}
+.col-link{margin:14px 0 0}
+.col-link a{position:relative;font:600 15px/1.5 var(--f-texto);color:var(--neo-esmeralda);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.col-link a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+.col-link a:hover{color:var(--neo-osso)}
+.col .quando::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--neo-esmeralda);transform-origin:top}
+.mod .fio,.col .fio{height:1px;background:var(--fio-forte);transform-origin:left;transition:background-color .5s var(--sai)}
+.mod:hover .fio,.col:hover .fio{background:var(--neo-esmeralda)}
+/* cada módulo é uma âncora para a sua coluna da 2ª dobra (o link do título cobre o módulo; o "Ver os 7" fica por cima) */
+/* A4: a área de toque de 44 px nos links pequenos, pelo ::after com folga (o desenho não muda) */
+.tele a::after,.mod .mod-link::after,.cab-link::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+.cab-link{position:relative}
+.mod-a::after{content:"";position:absolute;inset:0;z-index:1}
+.mod-a:focus-visible{outline:0}
+.mod-a:focus-visible::after{outline:2px solid var(--neo-esmeralda);outline-offset:-2px}
+.mod:has(.mod-a:focus-visible){outline:2px solid var(--neo-esmeralda);outline-offset:-2px}
+.mod-a:focus-visible{text-decoration:underline;text-decoration-color:var(--neo-esmeralda);text-underline-offset:5px}
+.mod .mod-link{position:relative;z-index:2}
+
+/* ───────── a faixa "Quem já trabalha com a Neo": a prova logo depois da 1ª dobra ─────────
+   O banco: a griffin (♥), "os logos que guardam o depoimento" (fichas/griffin.md:15; o HTML vivo, index.html:80, e o CSS
+   trustedBySection_*): a grade de fio, a altura ótica por logo, o logo apagado que se acende e o rótulo em mono que aparece.
+   Torcido: o fio liso da casa no lugar do tracejado; o peso igual pela área (o --w do site no ar, todos com ≈ 12.070 px² na
+   base: a média geométrica de largura e altura igual); o rótulo que aparece é o endereço do site (o destino do clique), e
+   não o popover de citação (não há depoimento assinado); no celular, a fileira passa devagar. A faixa é um degrau Grafite de
+   ponta a ponta, por cima do trilho (como o rodapé), e o trilho continua desenhado nela. */
+.clientes{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,5fr);margin-left:calc(-1 * var(--trilho));padding-left:var(--trilho);
+  background:var(--grao) 0 0/240px 240px,var(--fundo-fecho);border-top:1px solid var(--fio)}
+.clientes::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--trilho);border-right:1px solid var(--fio);pointer-events:none}
+.clientes-cab{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0;padding:36px 32px 36px 48px;border-right:1px solid var(--fio)}
+.clientes-cab .rotulo{margin:0}
+.clientes h2{margin:0;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(22px,1.75vw,26px);line-height:1.04;letter-spacing:-.02em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.clientes-nota{margin:0;font:500 14px/1.5 var(--f-texto);color:var(--neo-cinza);text-wrap:pretty}
+.clientes-trilho{display:flex;min-width:0}
+.clientes-fita{display:flex;flex:1;min-width:0}
+.clientes-lista{list-style:none;margin:0;padding:0;display:flex;flex:1;min-width:0}
+.clientes-lista[aria-hidden]{display:none} /* a cópia do laço (o JS a cria) só aparece enquanto a fileira passa */
+.clientes-lista li{--k:.64;flex:1 1 0;display:flex;min-width:0;border-left:1px solid var(--fio)}
+.clientes-lista li:first-child{border-left:0}
+.cli{position:relative;flex:1;display:grid;place-items:center;min-height:160px;margin:4px;padding:24px 16px} /* a folga de 4 px: 8 px entre 2 alvos (o A36) */
+.cli img{display:block;width:calc(var(--w) * var(--k) * 1px);max-width:100%;height:auto;opacity:.6;transition:opacity .3s var(--sai)}
+.cli-url{position:absolute;left:8px;right:8px;bottom:14px;display:flex;justify-content:center;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;font:500 12px/1 var(--f-mono);letter-spacing:.02em;color:var(--neo-esmeralda);opacity:0;transition:opacity .3s var(--sai)}
+.cli-url svg{width:10px;height:10px;flex:none}
+a.cli:hover img,a.cli:focus-visible img,a.cli:hover .cli-url,a.cli:focus-visible .cli-url{opacity:1} /* o logo ACENDE (a assinatura da marca) */
+a.cli:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:-6px}
+.clientes-pausa{display:none;font-family:var(--f-texto);place-content:center;grid-auto-flow:column;gap:4px;width:44px;height:44px;border:1px solid var(--fio-forte);background:rgb(5 7 6 / .6);color:var(--neo-osso);cursor:pointer;transition:border-color .2s var(--sai)}
+.clientes-pausa i{width:3px;height:12px;background:currentColor}
+.clientes-pausa[aria-pressed="true"] i:first-of-type{width:0;height:0;background:none;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.clientes-pausa[aria-pressed="true"] i:last-of-type{display:none}
+.clientes-pausa:hover{border-color:var(--neo-esmeralda)}
+.clientes-pausa:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+@media (min-width:1280px) and (max-width:1439px){.clientes-lista li{--k:.56}}
+/* até 1279: o título em cima e os 5 numa fileira de células */
+@media (max-width:1279px){
+  .clientes{grid-template-columns:minmax(0,1fr)}
+  .clientes-cab{padding:32px 32px 24px;border-right:0;border-bottom:1px solid var(--fio)}
+  .clientes-lista li{--k:.56}
+}
+@media (max-width:1023px){.clientes-lista li{--k:.42}.cli{min-height:136px;padding:24px 14px}}
+/* celular: parado, os logos em grade de 2 (sem JS, no reduzido, com o foco dentro ou pausado pelo botão) */
+@media (max-width:767px){
+  .clientes{margin-left:0;padding-left:0}
+  .clientes::before{display:none}
+  .clientes-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:10px;padding:32px 16px 20px}
+  .clientes-cab > :not(.clientes-pausa){grid-column:1}
+  .clientes-pausa{grid-column:2;grid-row:1/3;align-self:start}
+  .clientes h2{font-size:22px}
+  .clientes-fita{display:block}
+  .clientes-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clientes-lista li{--k:.5;border-left:0;border-bottom:1px solid var(--fio)}
+  .clientes-lista li:nth-child(odd){border-right:1px solid var(--fio)}
+  .clientes-lista li:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+  .clientes-lista li:last-child{border-bottom:0}
+  .cli{min-height:104px;padding:16px 12px}
+  .cli-url{display:none}
+}
+/* celular com movimento: a fileira passa devagar, só por transform, com a cópia (aria-hidden e inert) colada atrás; para com o
+   dedo em cima, com o foco dentro (e vira grade, para o Tab achar cada logo), com o botão (FV2: o que anda sozinho tem pausa) e no reduzido */
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){
+  .js .clientes-pausa{display:grid}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within){overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within) .clientes-fita{display:flex;width:max-content;animation:clientes-passa 15s linear infinite var(--passa,running)}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within) .clientes-lista{display:flex;flex:none}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within) .clientes-lista li{flex:none;border:0;border-left:1px solid var(--fio)}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within) .cli{min-height:96px;padding:16px 24px}
+  .js .clientes:not(.parado) .clientes-trilho:not(:focus-within) .cli img{max-width:none} /* a célula do laço mede pelo logo (sem o % que vira círculo) */
+  @keyframes clientes-passa{to{transform:translateX(-50%)}}
+  @media (hover:hover){.clientes-trilho:hover{--passa:paused}}
+  .clientes.fora{--passa:paused} /* fora da tela, parada (como os anéis da 4ª dobra: o M7) */
+}
+
+/* ───────── a 2ª dobra: o que a Neo constrói (a "Deployment Scenarios" da Axion) ───────── */
+.oferta{position:relative;isolation:isolate;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio)}
+.oferta-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:48px;border-top:1px solid var(--fio);
+  background:var(--grao) 0 0/240px 240px,var(--fundo-faixa)}
+.oferta-cab .rotulo{margin-bottom:24px}
+.oferta h2,.roda h2,.fluxo h2,.duvidas h2{margin:0 0 16px;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(28px,2.7vw,40px);line-height:1;letter-spacing:-.022em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.oferta h2 span,.roda h2 span,.fluxo h2 span,.duvidas h2 span{display:block}
+.oferta h2 .l2,.roda h2 .l2,.fluxo h2 .l2,.duvidas h2 .l2{color:inherit} /* os 2 tons ficam no h1 e no fecho (o começo e o fim) */
+.oferta-apoio{margin:0;max-width:40rem;font:400 16px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.oferta-apoio strong{font-weight:600;color:var(--neo-osso)}
+.cab-link{flex:none;display:inline-flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--fio-forte);font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.14em;text-transform:uppercase;color:var(--neo-nevoa);transition:color .2s var(--sai),border-color .2s var(--sai)}
+.cab-link:hover{color:var(--neo-osso);border-color:var(--neo-esmeralda)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fio)}
+.col{position:relative;min-width:0;min-height:380px;padding:32px;display:flex;flex-direction:column;border-right:1px solid var(--fio);transition:background-color .3s var(--sai);scroll-margin-top:calc(var(--topo) + 16px)}
+.col:last-child{border-right:0}
+.col-topo{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.col-ico{width:20px;height:20px;flex:none;color:var(--neo-cinza);transition:color .3s var(--sai)}
+.col:hover .col-ico{color:var(--neo-esmeralda)}
+.col h3{margin-bottom:14px}
+.col p{text-wrap:pretty}
+@media (min-width:1024px){.col h3{min-height:2.3em}} /* os títulos em 2 linhas, como na Axion: o "Quando…" alinha nas 4 colunas */
+.col .quando{position:relative;margin:0 0 14px;padding-left:12px;font:500 15px/1.55 var(--f-texto);color:var(--neo-osso)}
+.col-pe{margin-top:auto;padding-top:32px}
+.col-pe .fio{display:block;margin-bottom:16px}
+/* o pé de cada cartão: a prova (o rótulo miúdo e o valor grande, como a métrica da Axion) e a seta para o WhatsApp daquela frente */
+.prova{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.prova-r{display:block;margin-bottom:8px;font:500 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--neo-cinza)}
+.prova-v{display:block;font:560 26px/1 var(--f-display);font-stretch:104%;letter-spacing:-.02em;color:var(--neo-osso)}
+.col-seta{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 -12px -12px 0;color:var(--neo-cinza);transition:color .2s var(--sai)}
+.col-seta svg{width:16px;height:16px}
+.col-seta:hover,.col-seta:focus-visible{color:var(--neo-esmeralda)}
+.col-seta:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:-6px}
+/* ao passar o mouse, o fio do alto acende da esquerda para a direita */
+.col::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--neo-esmeralda);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--sai)}
+.col:hover::before,.col:focus-within::before{transform:scaleX(1)}
+.col:hover .prova-v{color:#fff}
+
+/* ───────── a 3ª dobra: os produtos no ar (a "Validation Console" da Axion) ─────────
+   O cabeçalho é a mesma faixa da 2ª dobra (.oferta-cab). Embaixo, as 2 colunas da Axion, com a página real
+   de cada produto: o TalkerHub e os outros 4 à esquerda; o Libralex, o MoovLeads e quem já roda à direita. */
+.roda{position:relative;isolation:isolate;background:var(--fundo-sala);--neo-cinza:#a3aea6;--apagado:#7d8a80;--fio:rgb(237 239 236 / .1);--fio-forte:rgb(237 239 236 / .2);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.roda .oferta-cab{border-top:0;background:transparent}
+/* a "Já roda" abre pelo nome grande do TalkerHub (o 59, §5, item 6): o cabeçalho vira uma faixa fina, com o rótulo, o título numa linha só e o status */
+.roda .oferta-cab{padding-top:26px;padding-bottom:26px}
+@media (min-width:1024px){.roda .oferta-cab{align-items:center}}
+.roda .oferta-cab > div{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px}
+.roda .oferta-cab .rotulo{margin:0}
+.roda .oferta-cab h2{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.15;letter-spacing:-.005em}
+.roda .oferta-cab h2 span{display:inline}
+/* a costura da sala: o verde chega antes e se desfaz depois, como a luz de uma sala acesa no corredor */
+.oferta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(4 34 15 / 0) 0%,rgb(4 34 15 / .18) 35%,rgb(4 34 15 / .5) 75%,rgb(4 34 15 / .7) 100%)}
+/* a saída da sala: a faixa de console da 4ª dobra recebe o verde que se desfaz (a faixa cobre o papel por trás) */
+.fluxo .oferta-cab{background:linear-gradient(180deg,rgb(4 34 15 / .62) 0%,rgb(4 34 15 / .32) 30%,rgb(4 34 15 / .1) 62%,rgb(4 34 15 / 0) 92%),var(--grao) 0 0/240px 240px,var(--fundo-faixa)}
+/* a luz da sala: a mancha de canto do F06, no Esmeralda, de cima e da esquerda (de onde vem a cena) */
+.roda::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62% 46% at 50% 0%,rgb(0 196 106 / .13),transparent 72%),var(--grao) 0 0/240px 240px} /* a luz e o grão numa camada só, atrás do conteúdo: o fundo da sala segue cor lisa */
+/* o "AUDIT SESSION / STATUS" da Axion */
+.roda-meta{flex:none;display:flex;align-items:flex-end;gap:32px;margin:0}
+.roda-meta div{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.roda-meta dt{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-cinza)}
+.roda-meta dd{margin:0;display:flex;align-items:center;gap:8px;min-height:28px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.roda-meta .caixa{padding:7px 9px;background:var(--neo-grafite);border:1px solid var(--fio-forte);color:var(--neo-osso);letter-spacing:.04em}
+.roda-meta .ok{color:var(--neo-esmeralda)}
+.roda-meta .ok i{width:6px;height:6px;flex:none;background:currentColor}
+
+/* a grade: o TalkerHub na largura inteira (a prova grande, a sala que acende) e, embaixo, a prateleira dos outros 6 por setor */
+.roda-grade{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--fio)}
+.rb{position:relative;min-width:0;padding:32px;display:flex;flex-direction:column;transition:background-color .3s var(--sai)}
+.rb-th{padding:48px;isolation:isolate;border-bottom:1px solid var(--fio)}
+/* a grade fraca do bloco grande: 1 px na cor do fio, a 48 px, sumindo nas bordas */
+.rb-th::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--fio) 1px,transparent 1px),linear-gradient(90deg,var(--fio) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(70% 70% at 30% 35%,rgb(0 0 0 / .6) 20%,transparent 100%);mask-image:radial-gradient(70% 70% at 30% 35%,rgb(0 0 0 / .6) 20%,transparent 100%)}
+/* o fio do alto acende ao passar o mouse, como nas colunas da 2ª dobra */
+.rb-p::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--neo-esmeralda);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--sai)}
+.rb-p:focus-within::after{transform:scaleX(1)}
+.rb .etq{text-transform:uppercase}
+
+/* o TalkerHub: o nome e o texto à esquerda, colados no alto; à direita a página dele numa moldura de navegador,
+   com a conversa aberta sobre o canto de baixo, como o chat do site */
+.th-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);column-gap:40px;align-items:start}
+.th-txt{min-width:0}
+.th-nome{margin:0 0 24px;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(44px,4.4vw,68px);line-height:.9;letter-spacing:-.026em;text-transform:uppercase;color:var(--neo-osso)}
+.th-nome .l1,.th-nome .l2{display:block}
+.th-nome .l2{color:var(--apagado)}
+.lead{margin:0;padding-left:12px;border-left:2px solid var(--neo-esmeralda);font:500 15px/1.55 var(--f-texto);color:var(--neo-osso);text-wrap:pretty}
+.rb-th .lead{font-size:17px}
+.linhas{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.linhas li{position:relative;padding-left:20px;font:500 14px/1.5 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.linhas li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--neo-cinza-linha)}
+.th-num{display:flex;flex-wrap:wrap;column-gap:32px;row-gap:16px;margin-top:28px}
+.th-num .prova-r{font-size:12px;letter-spacing:.08em}
+.th-num .prova-v{font-size:30px;font-variant-numeric:tabular-nums}
+.th-nota{flex-basis:100%;margin:-6px 0 0;font:500 15px/1.45 var(--f-texto);color:var(--neo-cinza)}
+.th-vis{display:flex;flex-direction:column;min-width:0}
+.moldura{min-width:0;background:var(--neo-grafite);border:1px solid var(--fio-forte)}
+.moldura-barra{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--fio-forte)}
+.moldura-barra i{width:6px;height:6px;flex:none;background:var(--fio-forte)}
+.moldura-barra span{min-width:0;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1 var(--f-mono);letter-spacing:.02em;color:var(--neo-cinza)}
+.moldura img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.moldura-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.moldura-img::after,.tela.clara::after{content:"";position:absolute;inset:0;background:var(--neo-breu);opacity:.32;pointer-events:none;transition:opacity .4s var(--sai)}
+.rb-p:focus-within .moldura-img::after,.rb-p:focus-within .tela.clara::after{opacity:0}
+.th-vis .chat{position:relative;z-index:1;align-self:flex-end;width:min(100%,320px);margin:-92px -24px 0 0}
+.th-vis .chat .chat-log{gap:10px;padding:14px 12px 16px}
+.th-vis .chat .msg p{font-size:12.5px;padding:7px 10px}
+
+/* a conversa gravada: uma janela discreta, do tamanho de um cartão (a ".tele" da 1ª dobra) */
+.chat{min-width:0;background:var(--neo-breu);border:1px solid var(--fio-forte)}
+.chat-cab{margin:0;display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--fio);font:500 12px/1.35 var(--f-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--neo-cinza)}
+.chat-log{display:flex;flex-direction:column;gap:12px;padding:16px 14px 18px}
+.msg{position:relative;max-width:88%;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.msg .quem{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--neo-cinza)}
+.msg p{margin:0;padding:8px 11px;background:var(--neo-grafite-2);border:1px solid var(--fio);font:500 13px/1.45 var(--f-texto);color:var(--neo-osso)}
+.msg.ia{align-self:flex-end;align-items:flex-end}
+.msg.ia p{background:var(--neo-esmeralda-funda);border-color:color-mix(in srgb,var(--neo-esmeralda) 28%,transparent)}
+.msg.sis{align-self:center;max-width:none;margin-top:4px}
+.msg.sis span{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--neo-esmeralda) 28%,transparent);background:color-mix(in srgb,var(--neo-esmeralda) 6%,transparent);font:500 12px/1.25 var(--f-mono);letter-spacing:0;color:var(--neo-esmeralda);text-align:center}
+.dig{position:absolute;right:0;bottom:0;display:flex;gap:4px;padding:12px 11px;border:1px solid color-mix(in srgb,var(--neo-esmeralda) 28%,transparent);visibility:hidden;opacity:0;pointer-events:none}
+.dig i{width:4px;height:4px;background:var(--neo-esmeralda)}
+
+/* o pé de cada produto: o site em mono e a conversa no WhatsApp */
+.rb-pe{margin-top:auto;padding-top:28px}
+.rb-pe .fio{display:block;height:1px;margin-bottom:8px;background:var(--fio-forte);transition:background-color .5s var(--sai)}
+.pe-l{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.rb-cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.14em;text-transform:uppercase;color:var(--neo-osso);transition:color .2s var(--sai)}
+.rb-cta svg{width:16px;height:16px;flex:none}
+.rb-pe .col-seta{margin:0 -12px 0 0}
+
+/* o Libralex e o MoovLeads: a página no alto, em 16:10, um pouco apagada até o mouse chegar */
+.tela{position:relative;margin:0 0 24px;aspect-ratio:16/10;background:var(--neo-grafite);border:1px solid var(--fio-forte);overflow:hidden}
+.tela img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.tela::after{content:"";position:absolute;inset:0;background:var(--neo-breu);opacity:.15;pointer-events:none;transition:opacity .4s var(--sai)}
+.rb-p:focus-within .tela::after{opacity:0}
+
+/* a prateleira por setor (o pedido do sócio: "separar os produtos por … jurídico aí tem a solução lá do Libralex"):
+   o setor é o rótulo em mono, o produto é o cartão com a borda da casa e as cantoneiras, e todo cartão tem as mesmas linhas
+   de ficha (a drone, ♥: a página, o nome, a linha, o destino). A grade tem 4 colunas que não esticam: o Gestão ocupa 2, e a
+   célula que sobra fica para o setor novo (o Dr. PJ, Contabilidade, quando o fato chegar). O gesto é o da dobra: a página do
+   produto rola na moldura e o fio do alto acende; as cantoneiras só trocam de cor. */
+.prat{list-style:none;margin:0;padding:40px 48px 48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;align-items:stretch}
+.setor{grid-column:span var(--n,1);display:flex;flex-direction:column;gap:14px;min-width:0}
+.setor-nome{margin:0;padding-bottom:10px;border-bottom:1px solid var(--fio);font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.setor-nome::before{content:"// ";color:var(--neo-esmeralda)}
+.setor-itens{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:20px}
+.setor-itens > li{display:flex;min-width:0}
+.pc{--canto:var(--neo-cinza-linha);position:relative;flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 14px 18px;border:1px solid var(--fio);transition:background-color .3s var(--sai)}
+/* as cantoneiras: a borda inteira por cima, recortada por máscara nos 4 cantos de 12 px (sem imagem de fundo atrás do texto) */
+.pc::before{content:"";position:absolute;inset:-1px;border:1px solid var(--canto);pointer-events:none;
+  -webkit-mask:conic-gradient(at 12px 12px,#0000 75%,#000 0) 0 0/calc(100% - 12px) calc(100% - 12px);mask:conic-gradient(at 12px 12px,#0000 75%,#000 0) 0 0/calc(100% - 12px) calc(100% - 12px)}
+.pc:hover,.pc:focus-within{--canto:var(--neo-esmeralda)}
+.pc .tela{margin:0 0 18px}
+.pc-nome{margin:0 0 8px;display:flex;align-items:center;gap:8px;font:560 22px/1.1 var(--f-display);font-stretch:104%;letter-spacing:-.016em;color:var(--neo-osso)}
+.pc-nome svg{width:11px;height:11px;flex:none;color:var(--neo-cinza);transition:color .2s var(--sai),transform .25s var(--sai)}
+.pc-a::after{content:"";position:absolute;inset:0;z-index:1}
+.pc-a:focus-visible{outline:0;text-decoration:underline;text-decoration-color:var(--neo-esmeralda);text-underline-offset:5px}
+.pc-a:focus-visible::after{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.pc-linha{margin:0;font:500 15px/1.5 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.pc .linhas{margin-top:12px}
+.pc-pe{margin-top:auto;padding-top:14px;display:flex;justify-content:flex-end}
+.pc-pe .col-seta{margin:0 -10px -10px 0}
+/* o cartão do sob medida: no lugar da página, a planta do sistema (o ícone da coluna 1 sobre a grade fraca da casa) */
+.tela-planta{display:grid;place-items:center;color:var(--neo-cinza)}
+.tela-planta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--fio) 1px,transparent 1px),linear-gradient(90deg,var(--fio) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.tela-planta svg{position:relative;width:44px;height:44px}
+/* o mouse: o bloco escurece um pouco, o fio do alto e o do pé acendem, a página aparece inteira */
+@media (hover:hover){
+  .rb:hover{background:color-mix(in srgb,var(--neo-grafite) 70%,transparent)}
+  .rb-p:hover::after{transform:scaleX(1)}
+  .rb-p:hover .rb-pe .fio{background:var(--neo-esmeralda)}
+  .rb-p:hover .tela::after,.rb-p:hover .moldura-img::after{opacity:0}
+  .rb-cta:hover{color:var(--neo-esmeralda)}
+  .pc:hover{background-color:color-mix(in srgb,var(--neo-grafite) 55%,transparent)}
+  .pc:hover .pc-nome svg{color:var(--neo-esmeralda)}
+}
+
+/* até 1279: a prateleira em 2 colunas (o Gestão segue com 2 cartões lado a lado) */
+@media (max-width:1279px){
+  .rb-th{padding:40px 32px}
+  .th-vis .chat{margin-right:-12px}
+  .prat{grid-template-columns:repeat(2,minmax(0,1fr));padding:36px 32px 40px}
+}
+@media (max-width:1023px){
+  .roda-meta div{align-items:flex-start}
+}
+/* celular: 1 coluna, na ordem da leitura, e mais justa */
+@media (max-width:767px){
+  .roda-meta{gap:28px}
+  .roda .oferta-cab{padding:32px 16px;gap:20px}
+  .roda .oferta-cab .rotulo{margin-bottom:16px}
+  /* a prateleira no celular: uma coluna por setor; o cartão vira linha, com a página à direita (112 px) */
+  .prat{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 16px 32px}
+  .setor{grid-column:auto}
+  .setor-itens{grid-template-columns:minmax(0,1fr);gap:12px}
+  .pc{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:16px;align-content:start;padding:14px 14px 16px}
+  .pc>*{grid-column:1/-1}
+  .pc .pc-nome{grid-column:1;grid-row:1;align-self:start;font-size:20px}
+  .pc .pc-linha{grid-column:1;grid-row:2;align-self:start}
+  .pc .tela{grid-column:2;grid-row:1/3;align-self:start;margin:2px 0 0}
+  .tela-planta svg{width:32px;height:32px}
+  .rb,.rb-th{padding:24px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .rb-th::before{-webkit-mask-image:radial-gradient(90% 50% at 50% 25%,rgb(0 0 0 / .6) 20%,transparent 100%);mask-image:radial-gradient(90% 50% at 50% 25%,rgb(0 0 0 / .6) 20%,transparent 100%)}
+  .th-corpo{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .th-nome{font-size:44px;margin-bottom:18px}
+  .linhas{margin-top:12px;gap:5px}
+  .th-num{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:16px;row-gap:8px;margin-top:18px}
+  .th-num .prova-r{letter-spacing:.06em}
+  .th-num .prova-v{font-size:26px}
+  .th-nota{grid-column:1/-1;margin:0}
+  .th-vis .moldura{display:none}
+  .th-vis .chat{width:100%;margin:0}
+  .rb-pe{padding-top:16px}
+}
+
+/* ───────── a 4ª dobra: como funciona (a "System Flow" da Axion) ─────────
+   O cabeçalho é a faixa das outras dobras. Embaixo, a grade de 3 colunas da Axion (3 · 6 · 3): à esquerda a conversa,
+   no centro a proposta (o símbolo da Neo no lugar do motor), à direita a construção em cima e o "no seu nome" embaixo.
+   Os 4 passos são uma <ol> (a ordem certa para o leitor de tela); a etiqueta de canto é só desenho. */
+.fluxo{position:relative;isolation:isolate;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.fluxo .oferta-cab{border-top:0}
+/* o "● PIPELINE ACTIVE" da Axion */
+.fluxo-meta{flex:none;display:flex;align-items:center;gap:10px;margin:0;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-nevoa)}
+.fluxo-meta i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);
+  grid-template-areas:"p1 p2 p3" "p1 p2 p4";grid-template-rows:auto 1fr;min-height:600px;border-top:1px solid var(--fio);overflow:hidden}
+.passo{position:relative;min-width:0;display:flex;flex-direction:column;padding:72px 32px 32px;transition:background-color .3s var(--sai)}
+.passo-1{grid-area:p1;border-right:1px solid var(--fio)}
+.passo-2{grid-area:p2;padding:0;border-right:1px solid var(--fio);background:var(--neo-grafite);overflow:hidden;isolation:isolate}
+.passo-3{grid-area:p3;border-bottom:1px solid var(--fio);justify-content:flex-start}
+.passo-4{grid-area:p4;justify-content:center}
+/* a etiqueta de canto, colada no alto (a 02 à direita e em Esmeralda, como o "02_DEPLOY [CORE]") */
+.etq.canto{position:absolute;top:0;left:0;z-index:2;padding:7px 10px;background:var(--neo-breu);border-width:0 1px 1px 0;text-transform:uppercase}
+.passo-2 .etq.canto{left:auto;right:0;border-width:0 0 1px 1px;color:var(--neo-esmeralda)}
+/* o fio de luz: um traço que corre pela borda de cima de cada passo (o JS liga uma vez, quando a dobra entra) */
+.passo::before{content:"";position:absolute;top:0;left:0;z-index:3;width:45%;height:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,var(--neo-esmeralda) 75%,var(--neo-osso))}
+.passo h3{margin:0 0 12px;font:560 19px/1.15 var(--f-display);font-stretch:106%;letter-spacing:-.01em;text-transform:uppercase;color:var(--neo-osso)}
+.passo-txt{margin:0;font:500 15px/1.55 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+
+/* 01: o que o visitante traz para a conversa (as 3 caixas da Axion, sem status) */
+.traz-r{margin:28px 0 10px;font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--neo-cinza)}
+.traz{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.passo-1 .passo-pe{margin-top:0}
+.traz li{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 14px;background:var(--neo-breu);border:1px solid var(--fio-forte);font:500 13px/1.35 var(--f-mono);letter-spacing:.01em;color:var(--neo-osso)}
+.traz i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda);transition:background-color .4s var(--sai)}
+.passo-pe{margin-top:auto;padding-top:28px}
+.passo-pe .fio{display:block;height:1px;margin-bottom:8px;background:var(--fio-forte)}
+
+/* 02: o motor (os 2 anéis, o ponto que orbita e o símbolo da Neo), o texto e os 4 caminhos */
+.passo-2::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 176 176'%3E%3Cg transform='translate(28 28)' fill='%23edefec' fill-opacity='.05'%3E%3Cpath d='M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z'/%3E%3Cpath d='M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z'/%3E%3C/g%3E%3C/svg%3E");background-size:88px 88px;background-position:center;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,rgb(0 0 0 / .6) 30%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,rgb(0 0 0 / .6) 30%,transparent 70%)}
+.proposta{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 48px 48px;text-align:center}
+.motor{position:relative;flex:none;width:256px;height:256px;margin-bottom:40px}
+.anel{position:absolute;inset:0;border:1px solid var(--fio-forte);border-radius:50%}
+.anel-1{border-top-color:color-mix(in srgb,var(--neo-esmeralda) 55%,transparent)}
+.anel-2{inset:20px;border-color:var(--fio)}
+.orbita{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--neo-osso)}
+.anel-2 .orbita{top:50%;left:auto;right:-3px;width:6px;height:6px;margin:-3px 0 0;background:var(--neo-cinza)}
+.nucleo{position:absolute;inset:64px;display:grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,var(--neo-esmeralda) 25%,transparent);background:color-mix(in srgb,var(--neo-esmeralda) 6%,var(--neo-grafite))}
+.nucleo svg{width:80px;height:80px;color:var(--neo-esmeralda);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neo-esmeralda) 35%,transparent))}
+.proposta h3{margin-bottom:12px;font-size:24px}
+.proposta .passo-txt{max-width:30rem}
+.caminhos{position:relative;padding:0;border-top:1px solid var(--fio);background:color-mix(in srgb,var(--neo-breu) 70%,transparent)}
+.caminhos .selo{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--neo-esmeralda) 6%,var(--neo-grafite))}
+.caminhos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.caminhos li+li{border-left:1px solid var(--fio)}
+.caminhos a{display:flex;align-items:center;min-height:64px;padding:12px 20px;font:500 13px/1.35 var(--f-mono);letter-spacing:.01em;color:var(--neo-nevoa);transition:color .2s var(--sai),background-color .2s var(--sai)}
+.caminhos a:hover,.caminhos a:focus-visible{color:var(--neo-osso);background:color-mix(in srgb,var(--neo-esmeralda) 6%,transparent)}
+.caminhos a:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:-2px}
+.caminhos a span{color:var(--neo-esmeralda);margin-right:10px;transition:transform .25s var(--sai)}
+.caminhos a:hover span{transform:translateX(3px)}
+
+/* 04: as 3 linhas do "no seu nome", cada uma com a barra fina cheia (um feito, não uma porcentagem) */
+.dono{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}
+.dono li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;row-gap:8px;font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--neo-nevoa)}
+.dono .ok{color:var(--neo-esmeralda);font-size:15px;letter-spacing:0}
+.dono .barra{grid-column:1/-1;display:block;height:2px;background:var(--fio)}
+.dono .barra::after{content:"";display:block;height:100%;background:var(--neo-osso);transform-origin:left}
+@media (hover:hover){
+  .passo-1:hover,.passo-3:hover,.passo-4:hover{background:color-mix(in srgb,var(--neo-grafite) 70%,transparent)}
+}
+
+/* até 1199: 2 × 2 (o 01 e o 02 lado a lado; embaixo, o 03 e o 04) */
+@media (max-width:1199px){
+  .passos{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"p1 p1 p1 p1 p2 p2 p2 p2 p2 p2" "p3 p3 p3 p3 p3 p4 p4 p4 p4 p4";grid-template-rows:auto auto;min-height:0}
+  .passo-1{border-bottom:1px solid var(--fio)}
+  .passo-2{border-right:0;border-bottom:1px solid var(--fio)}
+  .passo-3{border-bottom:0;border-right:1px solid var(--fio);justify-content:flex-start}
+  .passo-4{justify-content:flex-start}
+  .proposta{padding:64px 32px 40px}
+  .motor{width:208px;height:208px;margin-bottom:32px}
+  .anel-2{inset:16px}
+  .nucleo{inset:52px}
+  .nucleo svg{width:68px;height:68px}
+}
+/* celular: 1 coluna, de 01 a 04, mais justa; o círculo com 160 px */
+@media (max-width:767px){
+  .fluxo .oferta-cab{padding:32px 16px;gap:20px}
+  .fluxo .oferta-cab .rotulo{margin-bottom:16px}
+  .passos{grid-template-columns:minmax(0,1fr);grid-template-areas:"p1" "p2" "p3" "p4"}
+  .passo{padding:56px 16px 24px;border-right:0}
+  .passo-1,.passo-2,.passo-3{border-right:0;border-bottom:1px solid var(--fio)}
+  .passo-2{padding:0}
+  .traz-r{margin-top:20px}
+  .traz{gap:8px}
+  .traz li{min-height:44px}
+  .passo-pe{padding-top:16px}
+  .proposta{padding:56px 16px 28px}
+  .motor{width:160px;height:160px;margin-bottom:24px}
+  .anel-2{inset:12px}
+  .nucleo{inset:40px}
+  .nucleo svg{width:52px;height:52px}
+  .proposta h3{font-size:20px}
+  .caminhos ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .caminhos li:nth-child(3){border-left:0}
+  .caminhos li:nth-child(n+3){border-top:1px solid var(--fio)}
+  .caminhos a{min-height:52px;padding:10px 16px}
+  .caminhos{padding:32px 16px 20px}
+  .caminhos ul{gap:8px}
+  .dono{margin-top:16px;gap:14px}
+}
+
+/* ───────── a 5ª dobra: dúvidas (a estrutura do FAQ do Forma AI, no banco; o estilo é o da casa) ─────────
+   2 colunas (1fr · 1,5fr): à esquerda o rótulo e o título em 2 tons, parados enquanto a lista rola (só no computador);
+   à direita as 7 perguntas em <details>/<summary> nativos; a resposta entra por opacity e transform ao abrir. */
+.duvidas{position:relative;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:72px;padding:96px 48px 112px}
+.duvidas-cab{align-self:start;position:sticky;top:calc(var(--topo) + 48px)}
+.duvidas-cab .rotulo{margin-bottom:24px}
+.duvidas-cab h2{font-size:clamp(34px,3.6vw,54px);line-height:.94;letter-spacing:-.026em}
+.duv-cta{max-width:22rem;margin-top:40px}
+.duv-cta p{margin:0 0 20px;font:500 15px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.duv-cta .fio{display:block;height:1px;margin-bottom:8px;background:var(--fio-forte)}
+.duv-r a{color:var(--neo-osso);text-decoration:underline;text-decoration-color:var(--fio-forte);text-underline-offset:4px;transition:color .2s var(--sai),text-decoration-color .2s var(--sai)}
+.duv-r a:hover,.duv-r a:focus-visible{color:var(--neo-esmeralda);text-decoration-color:var(--neo-esmeralda)}
+.duv-r a:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.duv{padding:4px 0;border-bottom:1px solid var(--fio-forte)}
+.duv:first-child{border-top:1px solid var(--fio-forte)}
+.duv summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:18px 0;scroll-margin-top:calc(var(--topo) + 16px);scroll-margin-bottom:16px;cursor:pointer;list-style:none;font:600 17px/1.4 var(--f-texto);color:var(--neo-osso);text-wrap:pretty}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:4px}
+/* o "+" em traço reto; ao abrir, o traço de pé some e fica o "−" */
+.duv-mais{position:relative;flex:none;width:14px;height:14px;color:var(--neo-cinza);transition:color .2s var(--sai)}
+.duv-mais::before,.duv-mais::after{content:"";position:absolute;background:currentColor}
+.duv-mais::before{left:0;right:0;top:6px;height:2px}
+.duv-mais::after{top:0;bottom:0;left:6px;width:2px}
+.duv[open] .duv-mais{color:var(--neo-esmeralda)}
+.duv[open] .duv-mais::after{transform:scaleY(0)}
+.duv-r{max-width:60ch;padding:0 56px 22px 0}
+.duv-r p{margin:0;font:500 15px/1.65 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+@media (hover:hover){.duv summary:hover .duv-mais{color:var(--neo-esmeralda)}.duv summary{transition:color .2s var(--sai)}.duv summary:hover{color:var(--neo-esmeralda)}}
+/* a abertura suave sem animar a altura (o M1 do portão: altura animada recalcula a página a cada quadro):
+   a altura muda na hora e a resposta entra por opacity e transform; com menos movimento, abre na hora */
+@media (prefers-reduced-motion:no-preference){
+  .duv[open] .duv-r{transition:opacity .3s var(--sai),transform .3s var(--sai)}
+  @starting-style{.duv[open] .duv-r{opacity:0;transform:translateY(-8px)}}
+  .duv-mais::after{transition:transform .3s var(--sai)}
+}
+@media (max-width:1023px){
+  .duvidas-grade{column-gap:40px;padding:72px 32px 88px}
+  .duvidas-cab{position:static}
+}
+/* celular: 1 coluna, o título em cima e a lista embaixo */
+@media (max-width:767px){
+  .duvidas-grade{grid-template-columns:minmax(0,1fr);row-gap:28px;padding:48px 16px 56px}
+  .duvidas-cab .rotulo{margin-bottom:16px}
+  .duvidas-grade{row-gap:0}
+  .duvidas-cab{display:contents}
+  .duvidas-lista{order:1;margin-top:12px}
+  .duv-cta{order:2;max-width:none;margin-top:32px}
+  .duv summary{gap:16px;padding:14px 0}
+  .duv-r{padding:0 0 18px}
+}
+
+/* ───────── a 6ª dobra: o fecho (a "System Ready" da Axion) ─────────
+   O halo de pontos em Esmeralda atrás do título (CSS puro: o anel de gradiente com a máscara de pontos), o selo,
+   o título enorme em 2 tons, a linha em mono, o botão grande da casa e as 3 colunas miúdas. */
+.fecho{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:128px 32px 112px;text-align:center;background:var(--neo-breu);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+/* a cena da 1ª dobra, parada e escurecida: a página fecha como abriu (o ponto de fuga atrás do título) */
+.fecho-halo{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fecho-halo img{position:absolute;left:0;top:0;display:block;width:100%;height:142%;object-fit:cover;object-position:50% 50%;opacity:.62} /* o ponto de luz desce para trás do botão */
+.fecho-halo::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 40% at 50% 34%,rgb(5 7 6 / .86) 0%,rgb(5 7 6 / .55) 62%,rgb(5 7 6 / .2) 100%),
+  linear-gradient(180deg,var(--neo-breu) 0%,rgb(5 7 6 / 0) 18%,rgb(5 7 6 / 0) 72%,var(--neo-breu) 100%)}
+.fecho-cont{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.fecho-selo{display:flex;align-items:center;gap:16px;margin:0 0 44px}
+.fecho-selo .ln{width:48px;height:1px;background:var(--fio-forte)}
+.fecho-selo .cx{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:color-mix(in srgb,var(--neo-grafite) 85%,transparent);border:1px solid var(--fio-forte);font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-nevoa)}
+.fecho-selo .cx i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.fecho h2{margin:0 0 32px;font-family:var(--f-display);font-weight:560;font-stretch:96%;font-size:clamp(44px,5.6vw,84px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.fecho h2 span{display:block}
+.fecho h2 .l2{color:var(--neo-cinza)} /* sobre a cena, o apagado sobe um tom para passar de 3:1 */
+.fecho-txt{margin:0 0 56px;max-width:34rem;font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:balance}
+.fecho-txt span{font-family:var(--f-mono);color:var(--neo-esmeralda)}
+/* o botão grande: o .btn da casa, com o rótulo miúdo em cima (o "COMMAND_EXECUTE") e um halo Esmeralda leve */
+.btn-halo{position:relative;display:inline-flex}
+.btn-halo::before{content:"";position:absolute;inset:-36px -48px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--neo-esmeralda) 28%,transparent),transparent)}
+.btn.btn-grande{flex-direction:column;gap:12px;padding:22px 44px}
+.btn-grande .btn-rot{font:500 15px/1.2 var(--f-texto);letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--neo-breu) 72%,var(--neo-osso))}
+.btn-grande .btn-txt{display:inline-flex;align-items:center;gap:14px;font:600 20px/1 var(--f-display);font-stretch:106%;letter-spacing:.1em}
+.btn-grande .btn-txt svg{width:20px;height:20px}
+.btn-grande:focus-visible .btn-rot{color:var(--neo-breu)}
+@media (hover:hover){.btn-grande:hover .btn-rot{color:var(--neo-breu)}}
+/* as 3 colunas miúdas (o "SECURITY / LATENCY / NODE") */
+.fecho-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:46rem;margin:72px 0 0;padding-top:28px;border-top:1px solid var(--fio)}
+.fecho-info div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.fecho-info div + div{border-left:1px solid var(--fio)}
+.fecho-info dt{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-cinza)}
+.fecho-info dd{margin:0;font:500 13px/1.4 var(--f-mono);color:var(--neo-osso)}
+.fecho-info a{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;color:var(--neo-esmeralda);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--neo-esmeralda) 40%,transparent);text-underline-offset:5px}
+
+/* ───────── o rodapé (o da Axion, sem o que não temos) ─────────
+   Fora do <main> (é o contentinfo da página), com o trilho de 64 px desenhado à esquerda para a linha do chassi continuar. */
+.rodape{position:relative;z-index:1;padding-left:var(--trilho);background:var(--grao) 0 0/240px 240px,var(--fundo-fecho);font-family:var(--f-texto)}
+.rodape::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--trilho);border-right:1px solid var(--fio);pointer-events:none}
+.rodape-grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.6fr)}
+.rodape-prod ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.rodape-grade > *{min-width:0;padding:36px 32px 40px;border-right:1px solid var(--fio)}
+.rodape-grade > :last-child{border-right:0}
+.rodape-marca .logo{display:inline-flex;align-items:center;min-height:44px;margin-bottom:24px}
+.rodape-marca .logo svg{height:26px;width:auto;display:block}
+.rodape-status{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px 20px;background:var(--neo-breu);border:1px solid var(--fio-forte);transition:border-color .2s var(--sai)}
+.rodape-status::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--neo-esmeralda)}
+.rodape-status .r{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-status .v{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--f-mono);color:var(--neo-osso)}
+.rodape-status .v i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.rodape-linhas{list-style:none;margin:24px 0 0;padding:0}
+.rodape-linhas li{padding:10px 0;border-bottom:1px solid var(--fio);font:500 15px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.rodape-linhas li:last-child{border-bottom:0;padding-bottom:0}
+.rodape-linhas a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--neo-osso)}
+.rodape-tit{margin:0 0 16px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-col ul{list-style:none;margin:0;padding:0;display:grid;row-gap:8px}
+.rodape-col a{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-nevoa);transition:color .2s var(--sai),transform .25s var(--sai)}
+.rodape-nome{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-cinza)}
+.rodape-nome::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-col a::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 32px;background:var(--neo-breu);border-top:1px solid var(--fio);font:500 15px/1.5 var(--f-texto);color:var(--neo-cinza)}
+.rodape-base p{margin:0}
+.rodape-base .nw{white-space:nowrap;font-family:var(--f-mono);font-size:.93em;font-variant-numeric:slashed-zero}
+.fecho a,.rodape a{scroll-margin-top:calc(var(--topo) + 16px);scroll-margin-bottom:16px}
+.rodape-base nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.rodape-base a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--neo-nevoa);transition:color .2s var(--sai)}
+@media (hover:hover){
+  .rodape-status:hover{border-color:var(--neo-cinza-linha)}
+  .rodape-col a:hover,.rodape-linhas a:hover,.rodape-base a:hover{color:var(--neo-osso)}
+  .rodape-col a:hover{transform:translateX(4px)}
+  .fecho-info a:hover{text-decoration-color:currentColor}
+}
+
+/* até 1199: o rodapé em 2 × 2 */
+@media (max-width:1199px){
+  .rodape-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodape-prod{grid-column:1/-1}
+  .rodape-grade > :nth-child(2n){border-right:0}
+  .rodape-grade > :nth-child(-n+2){border-bottom:1px solid var(--fio)}
+}
+@media (max-width:767px){
+  .fecho{padding:56px 16px 48px}
+  .fecho-halo img{height:150%}
+  .fecho-selo{margin-bottom:24px}
+  .fecho-selo .ln{width:24px}
+  .fecho h2{margin-bottom:24px}
+  .fecho-txt{margin-bottom:32px}
+  .btn-halo{width:100%}
+  .btn.btn-grande{width:100%;justify-content:center;padding:20px 16px}
+  .btn-grande .btn-txt{font-size:clamp(14px,3.9vw,15px);letter-spacing:.06em;gap:10px}
+  .btn-grande .btn-txt svg{width:16px;height:16px}
+  .btn-grande .btn-rot{letter-spacing:0}
+  /* as 3 colunas miúdas em linhas: o rótulo à esquerda, o valor à direita */
+  .fecho-info{grid-template-columns:minmax(0,1fr);margin-top:36px;padding-top:4px}
+  .fecho-info div{flex-direction:row;justify-content:space-between;gap:16px;padding:12px 0;text-align:left}
+  .fecho-info div + div{border-left:0;border-top:1px solid var(--fio)}
+  .fecho-info dd{text-align:right}
+  .rodape{padding-left:0}
+  .rodape::before{display:none}
+  .rodape-grade{grid-template-columns:minmax(0,1fr)}
+  .rodape-grade > *{padding:20px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .rodape-tit{margin-bottom:6px}
+  .rodape-marca .logo{margin-bottom:12px}
+  .rodape-linhas{margin-top:12px}
+  .rodape-grade > :last-child{border-bottom:0}
+  .rodape-col ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .rodape-base{flex-direction:column;align-items:flex-start;padding:12px 16px 20px}
+}
+
+/* ───────── o surgimento (o da Axion, mais curto) ───────── */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--sai),transform .7s var(--sai)}
+  .rv.d1{transition-delay:100ms}.rv.d2{transition-delay:200ms}.rv.d3{transition-delay:300ms}.rv.d4{transition-delay:400ms}.rv.d5{transition-delay:500ms}.rv.d6{transition-delay:600ms}.rv.d7{transition-delay:700ms}
+  .js .rv-r{opacity:0;transform:translateX(20px);transition:opacity .7s var(--sai) .5s,transform .7s var(--sai) .5s}
+  .on .rv,.on .rv-r,.rv.on{opacity:1;transform:none}
+  @keyframes acende{0%{opacity:.08}20%{opacity:1}40%{opacity:.2}60%{opacity:1}100%{opacity:1}}
+  .cam{opacity:0}
+  .on .cam{animation:acende .6s linear .35s both}
+  .btn .c{transition:opacity .2s var(--sai),transform .25s var(--sai)}
+  .btn .c1{transform:translate(-4px,-4px)}.btn .c2{transform:translate(4px,-4px)}.btn .c3{transform:translate(-4px,4px)}.btn .c4{transform:translate(4px,4px)}
+  .btn:hover .c,.btn:focus-visible .c{transform:none}
+  .btn svg{transition:transform .25s var(--sai)}
+  .btn:hover svg{transform:translateX(4px)}
+  /* a 2ª dobra: a mesma cascata quando entra na tela (o .on vem do IntersectionObserver), a etiqueta que acende uma vez */
+  html{scroll-behavior:smooth}
+  .js .col .etq{opacity:0}
+  .col.on .etq{animation:acende .6s linear .45s both}
+  .col.on.d2 .etq{animation-delay:.55s}.col.on.d3 .etq{animation-delay:.65s}.col.on.d4 .etq{animation-delay:.75s}
+  .col-seta svg{transition:transform .25s var(--sai)}
+  .col:hover .col-seta svg{transform:translateX(4px)}
+  /* a 3ª dobra: as etiquetas acendem uma vez; a conversa do TalkerHub toca uma vez (o .arma e o .toca vêm do JS) */
+  .js .rb .etq,.js .setor .setor-nome{opacity:0}
+  .rb.on .etq,.setor.on .setor-nome{animation:acende .6s linear .45s both}
+  .rb-cta svg{transition:transform .25s var(--sai)}
+  @media (hover:hover){.rb:hover .col-seta svg,.pc:hover .col-seta svg,.rb-cta:hover svg{transform:translateX(4px)}.pc:hover .pc-nome svg{transform:translate(2px,-2px)}}
+  @keyframes bolha{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes digita{0%{opacity:0;visibility:visible}12%{opacity:1}88%{opacity:1}100%{opacity:0;visibility:hidden}}
+  @keyframes ponto{0%,100%{opacity:.3}50%{opacity:1}}
+  .dig i:nth-child(2){--k:.13s}.dig i:nth-child(3){--k:.26s}
+  @keyframes acende-0{0%{opacity:0}20%{opacity:1}40%{opacity:.2}60%{opacity:1}100%{opacity:1}}
+  .chat.arma .msg p,.chat.arma .msg .quem,.chat.arma .msg.sis span{opacity:0}
+  .chat.toca .msg p,.chat.toca .msg .quem{animation:bolha .5s var(--sai) both}
+  .chat.toca .msg:nth-child(1) p,.chat.toca .msg:nth-child(1) .quem{animation-delay:.3s}
+  .chat.toca .msg:nth-child(2) p,.chat.toca .msg:nth-child(2) .quem{animation-delay:1.45s}
+  .chat.toca .msg:nth-child(3) p,.chat.toca .msg:nth-child(3) .quem{animation-delay:2.4s}
+  .chat.toca .msg:nth-child(4) p,.chat.toca .msg:nth-child(4) .quem{animation-delay:3.5s}
+  .chat.toca .msg:nth-child(2) .dig{--t0:.7s;animation:digita .8s linear var(--t0) forwards}
+  .chat.toca .msg:nth-child(4) .dig{--t0:2.75s;animation:digita .8s linear var(--t0) forwards}
+  .chat.toca .dig i{animation:ponto .4s linear calc(var(--t0) + var(--k,0s)) 2}
+  .chat.toca .msg.sis span{animation:acende-0 .6s linear 4.2s both}
+}
+
+/* a 4ª dobra em movimento: o fio de luz passa uma vez (01 → 02 → 03 → 04, em uns 3 s) e cada etiqueta acende quando ele chega;
+   os anéis giram devagar e param fora da tela (o .arma, o .passa e o .fora vêm do JS). Com menos movimento, tudo parado e aceso. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes corre{0%{transform:translateX(-100%);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(230%);opacity:0}}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .anel-1{animation:gira 14s linear infinite}
+  .anel-2{animation:gira 15s linear infinite reverse}
+  .fluxo.fora .anel{animation-play-state:paused}
+  .fluxo.arma .etq.canto{opacity:0}
+  .fluxo.arma .traz i{background:var(--neo-cinza-linha)}
+  .fluxo.arma .dono .barra::after{transform:scaleX(0)}
+  .fluxo.passa .passo::before{animation:corre .8s linear both}
+  .fluxo.passa .passo-2::before{animation-delay:.7s}
+  .fluxo.passa .passo-3::before{animation-delay:1.45s}
+  .fluxo.passa .passo-4::before{animation-delay:2.2s}
+  .fluxo.passa .etq.canto{animation:acende-0 .6s linear .3s both}
+  .fluxo.passa .passo-2 .etq.canto{animation-delay:1s}
+  .fluxo.passa .passo-3 .etq.canto{animation-delay:1.75s}
+  .fluxo.passa .passo-4 .etq.canto{animation-delay:2.5s}
+  .fluxo.passa .traz i{background:var(--neo-esmeralda);transition-delay:.35s}
+  .fluxo.passa .traz li:nth-child(2) i{transition-delay:.45s}
+  .fluxo.passa .traz li:nth-child(3) i{transition-delay:.55s}
+  .fluxo.passa .dono .barra::after{animation:enche .6s var(--sai) 2.55s both}
+  .fluxo.passa .dono li:nth-child(2) .barra::after{animation-delay:2.65s}
+  .fluxo.passa .dono li:nth-child(3) .barra::after{animation-delay:2.75s}
+}
+
+/* o fecho em movimento: o halo respira devagar (14 s o ciclo) e para fora da tela; com menos movimento, fica parado */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes respira{from{opacity:.6}to{opacity:1}}
+  .fecho.fora .fecho-halo{animation-play-state:paused}
+}
+/* ───────── tablet ───────── */
+@media (max-width:1023px){
+  .logo-cel{width:192px}
+  .nav a{padding:0 20px}
+  /* empilhada: a cena por trás das duas linhas; o véu desce do texto e se abre perto do cartão */
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .cena{grid-area:1/1/3/2;background:radial-gradient(70% 30% at 50% 78%,#0b3a22 0%,#04140b 45%,#020604 100%)}
+  .cena .veu{background:none}
+  .cena .vinheta{background:radial-gradient(110% 60% at 50% 78%,transparent 50%,rgb(0 0 0 / .5) 100%)}
+  .hero-txt{grid-area:1/1;min-height:600px;background:linear-gradient(180deg,rgb(5 7 6 / .95) 0%,rgb(5 7 6 / .93) 80%,rgb(5 7 6 / .9) 100%)}
+  .hud{grid-area:2/1;height:520px;background:linear-gradient(180deg,rgb(5 7 6 / .9) 0%,rgb(5 7 6 / .55) 14%,rgb(5 7 6 / .15) 32%,rgb(5 7 6 / 0) 46%)}
+  .modulos{grid-template-columns:repeat(2,1fr)}
+  .mod{border-bottom:1px solid var(--fio)}
+  .mod:nth-child(2n){border-right:0}
+  .oferta-cab{flex-direction:column;align-items:flex-start;padding:40px 32px}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .col{min-height:0;border-bottom:1px solid var(--fio)}
+  .col:nth-child(2n){border-right:0}
+  .col:nth-last-child(-n+2){border-bottom:0}
+}
+/* ───────── celular ───────── */
+@media (max-width:767px){
+  .logo-cel{width:100%;border-right:0;padding:0 8px 0 16px}
+  .logo-cel .logo svg{height:22px}
+  .quad{display:none}
+  .nav,.util,.trilho{display:none}
+  .menu-btn{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;background:none;border:1px solid var(--fio-forte);color:var(--neo-osso);font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .menu-btn i{position:relative;width:14px;height:1px;background:currentColor}
+  .menu-btn i::before{content:"";position:absolute;left:0;top:-4px;width:14px;height:1px;background:currentColor}
+  .menu-btn[aria-expanded="true"] i{background:transparent}
+  .menu-btn[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
+  .menu-btn[aria-expanded="true"] i::after{content:"";position:absolute;left:0;top:0;width:14px;height:1px;background:currentColor;transform:rotate(-45deg)}
+  .menu{position:fixed;top:var(--topo);left:0;right:0;z-index:39;background:var(--neo-breu);border-bottom:1px solid var(--fio)}
+  .menu a{display:flex;align-items:center;min-height:56px;padding:0 16px;border-top:1px solid var(--fio);font:500 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-osso)}
+  .menu a .i{color:var(--neo-cinza);margin-right:10px}
+  .menu a[aria-current] .i{color:var(--neo-esmeralda)}
+  .menu a.zap{color:var(--neo-esmeralda)}
+  .hero-txt{padding:104px 16px 40px;min-height:0;gap:36px}
+  .mira.tl{top:16px;left:16px}.mira.br{bottom:16px;right:16px}
+  .rotulo{font-size:12px;letter-spacing:.12em}
+  h1{font-size:44px;line-height:.98;overflow-wrap:break-word;hyphens:auto} /* o FA-12 (WCAG 1.4.12): com o espaçamento do usuário, "CONSTRUÍMOS" quebra em vez de ser cortado */
+  .bloco{gap:22px}
+  .apoio{font-size:16px}
+  .btn{width:100%;justify-content:space-between;padding:18px 20px}
+  /* o corredor atrás do título (o banco: a drone, o vídeo atrás do título a 390). O pôster sobe: o ponto de fuga (76,85% da altura dele)
+     fica atrás das primeiras linhas do h1; a costura do pôster fica acima da tela e o pé dele some pela máscara. O véu desce de cima:
+     forte na ilha e no rótulo, aberto no h1, fechado de novo na 2ª linha do título, no apoio e no botão (o contraste no pior pixel). */
+  .hero{--fuga-cel:212px}
+  .cena{background:var(--neo-breu)}
+  .cena-poster img{position:absolute;left:50%;top:var(--fuga-cel);width:max(100%,500px);height:auto;max-width:none;aspect-ratio:780/2186;object-fit:fill;transform:translate(-50%,-76.85%);
+    -webkit-mask-image:linear-gradient(180deg,#000 79%,transparent 93%);mask-image:linear-gradient(180deg,#000 79%,transparent 93%)}
+  .cena .vinheta{background:radial-gradient(130% 30% at 50% var(--fuga-cel),transparent 45%,rgb(0 0 0 / .5) 100%)}
+  .hero-txt{background:radial-gradient(150px 46px at 50% var(--fuga-cel),rgb(5 7 6 / .3) 0%,rgb(5 7 6 / .3) 45%,rgb(5 7 6 / 0) 100%),linear-gradient(180deg,rgb(5 7 6 / .92) 0,rgb(5 7 6 / .9) 92px,rgb(5 7 6 / .74) 128px,rgb(5 7 6 / .38) 168px,rgb(5 7 6 / .38) 236px,rgb(5 7 6 / .86) 286px,rgb(5 7 6 / .92) 400px,rgb(5 7 6 / .94) 100%)}
+  .hud{height:auto;min-height:0;padding:4px 16px 32px;gap:20px;background:none}
+  .prova-cel{display:flex;align-items:center;gap:10px;margin:0;font:500 12px/1.4 var(--f-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--neo-nevoa)}
+  .prova-cel i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+  .prova-cel b{font-weight:500;color:var(--neo-osso)}
+  .hud-pe{flex-direction:column;align-items:stretch;gap:12px}
+  .legenda{max-width:none}
+  .tele{width:auto}
+  .mod{height:auto;min-height:176px;padding:16px;gap:20px}
+  .mod h2{font-size:17px}
+  .mod p{font-size:14px}
+  .col .quando{font-size:15px}
+  .th-vis .chat .msg p{font-size:14px}
+  .oferta-cab{padding:40px 16px;gap:28px}
+  .oferta-cab .rotulo{margin-bottom:20px}
+  .oferta h2,.roda h2,.fluxo h2,.duvidas h2{font-size:28px}
+  .cols{grid-template-columns:1fr}
+  .col{padding:32px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .col:nth-last-child(-n+2){border-bottom:1px solid var(--fio)}
+  .col:last-child{border-bottom:0}
+  .col-topo{margin-bottom:24px}
+  .prova-v{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.col::before{transition:none}.rb-p::after,.tela::after,.cli img,.cli-url{transition:none}}
+@media (min-width:768px){.menu{display:none!important}}
+
+/* ───────── a ilha flutuante (a da LP da UNE, A189: pílula, vidro, descolada) ───────── */
+.ilha{--h:64px;position:fixed;z-index:50;top:16px;left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);
+  display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-height:var(--h);padding:8px 8px 8px 24px;border-radius:999px;
+  background:rgb(5 7 6 / .84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgb(237 239 236 / .1);box-shadow:inset 0 1px 0 rgb(237 239 236 / .06),0 20px 50px -20px rgb(0 0 0 / .7);
+  transition:background-color .5s var(--sai)}
+.ilha.descido{--h:56px;top:12px;padding:6px 6px 6px 20px;background:rgb(5 7 6 / .9)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.ilha,.ilha.descido{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--neo-grafite)}}
+/* o fio de leitura: quanto da página já foi lido, na parte reta da borda de baixo */
+.ilha::after{content:"";position:absolute;left:calc(var(--h) / 2);right:calc(var(--h) / 2);bottom:-1px;height:2px;pointer-events:none;
+  background:var(--neo-esmeralda);transform-origin:left;transform:scaleX(var(--lido,0));opacity:.9}
+.ilha-marca{display:flex;align-items:center;flex:none;min-height:44px}
+.ilha-marca svg{display:block;height:26px;width:auto;transition:opacity .3s var(--sai)}
+.ilha.descido .ilha-marca svg{height:23px}
+.ilha-nav{position:relative;display:flex;align-items:center;gap:2px}
+.ilha-nav a{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font:500 14px/1 var(--f-texto);color:var(--neo-nevoa);white-space:nowrap;transition:color .3s var(--sai)}
+.ilha-nav a:hover,.ilha-nav a[aria-current="true"]{color:var(--neo-osso)}
+.ilha-nav a:focus-visible,.ilha-cta:focus-visible,.ilha-menu:focus-visible,.ilha-gaveta a:focus-visible,.ilha-marca:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+/* a luz de vidro que corre até a seção da vez (e segue o mouse) */
+.ilha-luz{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:999px;background:rgb(237 239 236 / .08);box-shadow:inset 0 1px 0 rgb(237 239 236 / .06);
+  opacity:0;transition:translate .5s var(--sai),opacity .3s var(--sai)}
+.ilha-fio{flex:none;width:1px;height:22px;background:rgb(237 239 236 / .14)}
+.ilha-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 6px 0 20px;border-radius:999px;background:var(--neo-osso);color:var(--neo-breu);
+  font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:transform .3s var(--sai)}
+.ilha.descido .ilha-cta{min-height:44px}
+.ilha-cta i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--neo-breu);color:var(--neo-esmeralda);transition:transform .4s var(--sai)}
+.ilha.descido .ilha-cta i{width:30px;height:30px}
+.ilha-cta svg{width:18px;height:18px}
+.ilha-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(255 255 255 / .55) 50%,transparent 70%);translate:-120% 0;transition:translate .7s var(--sai)}
+.ilha-cta > *{position:relative}
+@media (hover:hover){.ilha-cta:hover{transform:translateY(-1px)}.ilha-cta:hover::before{translate:120% 0}.ilha-cta:hover i{transform:scale(1.1)}}
+/* o menu do estreito: 2 traços que viram um ×, e a gaveta de vidro embaixo da ilha */
+.ilha-menu{display:none;position:relative;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgb(237 239 236 / .1);background:rgb(237 239 236 / .06);cursor:pointer}
+.ilha-menu i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--neo-osso);transition:transform .4s var(--sai)}
+.ilha-menu i:first-child{top:18px}.ilha-menu i:last-child{top:26px}
+.ilha-menu[aria-expanded="true"] i:first-child{top:22px;transform:rotate(45deg)}
+.ilha-menu[aria-expanded="true"] i:last-child{top:22px;transform:rotate(-45deg)}
+.ilha-gaveta{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;padding:10px;border-radius:28px;
+  background:var(--neo-grafite);border:1px solid rgb(237 239 236 / .12);box-shadow:0 30px 60px -20px rgb(0 0 0 / .8)} /* opaca: dentro do vidro da ilha o desfoque não pega */
+.ilha-gaveta[hidden]{display:none}
+.ilha-gaveta a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:18px;font:560 18px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--neo-osso)}
+.ilha-gaveta a:hover,.ilha-gaveta a:focus-visible{background:rgb(237 239 236 / .07)}
+.ilha-gaveta-zap{justify-content:space-between;margin-top:6px;border-top:1px solid rgb(237 239 236 / .08);border-radius:0 0 18px 18px!important;color:var(--neo-esmeralda)!important;font:600 16px/1.2 var(--f-texto)!important}
+.ilha-gaveta-zap svg{width:22px;height:22px}
+@media (max-width:1100px){
+  .ilha{width:calc(100% - 24px);justify-content:space-between;padding:7px 7px 7px 18px}
+  .ilha-nav,.ilha-fio{display:none}
+  .ilha-menu{display:block}
+  .ilha-cta{margin-left:auto}
+}
+@media (max-width:767px){.ilha{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(5 7 6 / .92)}}
+@media (max-width:520px){
+  .ilha{top:10px;--h:58px}
+  .ilha-marca svg{height:22px}
+  .cta-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ilha-cta{min-height:44px;padding:0 5px 0 14px;gap:8px}
+  .ilha-cta i{width:30px;height:30px}
+}
+/* a entrada: a ilha nasce do centro e os itens chegam em fila */
+@media (prefers-reduced-motion:no-preference){
+  .js .ilha{animation:ilha-abre .8s var(--sai) .1s backwards}
+  .js .ilha-marca,.js .ilha-nav a,.js .ilha-fio,.js .ilha-cta{animation:ilha-item .7s var(--sai) backwards}
+  .js .ilha-marca{animation-delay:.55s}
+  .js .ilha-nav a:nth-of-type(1){animation-delay:.62s}.js .ilha-nav a:nth-of-type(2){animation-delay:.68s}.js .ilha-nav a:nth-of-type(3){animation-delay:.74s}.js .ilha-nav a:nth-of-type(4){animation-delay:.8s}
+  .js .ilha-fio{animation-delay:.86s}.js .ilha-cta{animation-delay:.92s}
+  .ilha-gaveta:not([hidden]){animation:ilha-gaveta .4s var(--sai) both;transform-origin:top center}
+}
+@keyframes ilha-abre{from{clip-path:inset(0 calc(50% - 32px) round 999px);opacity:0}40%{opacity:1}}
+@keyframes ilha-item{from{opacity:0;translate:0 8px}}
+@keyframes ilha-gaveta{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.ilha,.ilha-luz,.ilha-cta,.ilha-cta i,.ilha-menu i{transition:none}}
+html{scroll-padding-top:calc(var(--topo) + 8px);scroll-padding-bottom:16px}
+.rotulo::before{content:"// "}
+/* a fluidez: as dobras de baixo só se desenham perto da tela (a altura reservada evita o salto da barra de rolagem) */
+.fluxo,.duvidas{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.rodape{content-visibility:auto;contain-intrinsic-size:auto 440px}
+
+/* ───────── o motion da marca (MOTION.md): a assinatura ACENDE, a sala que liga, o número que chega, a câmera do fecho ───────── */
+@media (prefers-reduced-motion:no-preference){
+  /* (1) a sala acende: o véu de Breu sobre o verde (atrás do conteúdo) pisca e sai, uma vez, quando a prova entra */
+  .js .roda::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fundo-papel);opacity:1}
+  .js .roda.acesa::after{animation:sala-liga .6s linear both}
+
+  /* (4) a lâmpada de cima liga junto: a luz pisca ao contrário do escuro, e firma */
+  .js .roda::before{opacity:0}
+  .js .roda.acesa::before{animation:sala-luz .6s linear both}
+  @keyframes sala-luz{0%{opacity:0}18%{opacity:.8}30%{opacity:.2}46%{opacity:.95}62%{opacity:.5}100%{opacity:1}}
+
+  /* (1) o site rola na moldura: a foto inteira, presa no alto; ao passar o mouse (ou focar), desce até o fim devagar, e volta rápido */
+  .rola img{position:absolute;left:0;top:0;width:100%;height:auto;object-fit:fill;transform:translateY(0);transition:transform .8s var(--sai)}
+  .rb-p:hover .rola img,.rb-p:focus-within .rola img{will-change:transform;transform:translateY(var(--pan,0px));transition:transform var(--pan-dur,6s) var(--sai)}
+
+  /* (2a) a 2ª dobra: as colunas só esmaecem, e o filete do "Quando…" se desenha de cima para baixo */
+  .js .oferta .col.rv{transform:none}
+  .js .oferta .col .quando::before{transform:scaleY(0)}
+  .js .oferta .col.on .quando::before{transform:scaleY(1);transition:transform .5s var(--sai) .35s}
+  /* (2b) a 1ª dobra: o fio do pé de cada módulo se desenha da esquerda para a direita, um depois do outro */
+  .js .modulos .mod .fio{transform:scaleX(0)}
+  .js .modulos.on .mod .fio{transform:scaleX(1);transition:transform .6s var(--sai) .6s,background-color .5s var(--sai)}
+  .js .modulos.on .mod.d5 .fio{transition-delay:.7s}.js .modulos.on .mod.d6 .fio{transition-delay:.8s}.js .modulos.on .mod.d7 .fio{transition-delay:.9s}
+  /* (2c) as Dúvidas: a parte de leitura entra sem animação (o silêncio valoriza o resto) */
+  .js .duvidas .rv{opacity:1;transform:none;transition:none}
+
+  /* (3) a luz do corredor atravessa "Construímos o seu." uma vez, depois da abertura */
+  @media (forced-colors:none){
+    .js h1 .l2{background:linear-gradient(100deg,var(--apagado) 0 40%,#8dffc8 50%,var(--apagado) 60% 100%) 100% 0/260% 100% no-repeat;
+      -webkit-background-clip:text;background-clip:text;color:transparent;animation:h1-luz .8s var(--sai) 1.3s both}
+    @keyframes h1-luz{from{background-position:100% 0}to{background-position:0 0}}
+  }
+  @keyframes sala-liga{0%{opacity:1}18%{opacity:.25}30%{opacity:.85}46%{opacity:.1}62%{opacity:.55}100%{opacity:0}}
+  /* (3) o fecho: a câmera avança pela cena enquanto a dobra entra (o scrub pela rolagem; sem suporte, fica parada) */
+  @supports (animation-timeline:view()){
+    .fecho-halo img{transform-origin:50% 35%;animation:fecho-avanca linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    @keyframes fecho-avanca{from{transform:scale(1.16)}to{transform:scale(1)}}
+  }
+}
+.prova-v{font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.neosoftware.com.br/#organization",
+      "name": "Neo Software",
+      "url": "https://www.neosoftware.com.br/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.neosoftware.com.br/assets/logo-neo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Estúdio de software e IA do Grupo Vision, em Montes Claros, MG: sistema sob medida, produtos prontos, agente de IA no WhatsApp, sites e landing pages.",
+      "legalName": "Gestão Veloz GV Gestão Financeira LTDA",
+      "taxID": "63.141.646/0001-09",
+      "telephone": "+55-38-99895-7142",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Montes Claros",
+        "addressRegion": "MG",
+        "addressCountry": "BR"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Grupo Vision"
+      },
+      "knowsAbout": [
+        "Sistema sob medida",
+        "Agente de IA no WhatsApp",
+        "Automação",
+        "Sites e landing pages"
+      ],
+      "brand": [
+        { "@type": "Brand", "name": "TalkerHub" },
+        { "@type": "Brand", "name": "Libralex" },
+        { "@type": "Brand", "name": "MoovLeads" },
+        { "@type": "Brand", "name": "SelectFotos", "url": "https://selectfotos.com.br" },
+        { "@type": "Brand", "name": "VisionSign" },
+        { "@type": "Brand", "name": "NeoForms", "url": "https://forms.neosoftware.com.br" },
+        { "@type": "Brand", "name": "Academy", "url": "https://academy.neosoftware.com.br" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.neosoftware.com.br/#website",
+      "url": "https://www.neosoftware.com.br/",
+      "name": "Neo Software",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://www.neosoftware.com.br/#organization" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr pula" href="#titulo">Pular para o conteúdo</a>
+
+<header class="ilha" data-ilha>
+  <a class="ilha-marca" href="#topo" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+  <nav class="ilha-nav" aria-label="Principal">
+    <span class="ilha-luz" aria-hidden="true"></span>
+    <a href="#o-que-construimos">O que construímos</a>
+    <a href="#ja-roda">Produtos no ar</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <span class="ilha-fio" aria-hidden="true"></span>
+  <a class="ilha-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs." ><span><span class="cta-l">Chamar a Neo no </span>WhatsApp</span><i><svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></i></a>
+  <button class="ilha-menu" type="button" aria-expanded="false" aria-controls="ilha-gaveta" aria-label="Abrir o menu"><i></i><i></i></button>
+  <nav class="ilha-gaveta" id="ilha-gaveta" aria-label="Menu" hidden>
+    <a href="#o-que-construimos">O que construímos</a>
+    <a href="#ja-roda">Produtos no ar</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="/automacao-de-processos">Agente de IA no WhatsApp</a>
+    <a class="ilha-gaveta-zap" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs.">Chamar a Neo no WhatsApp<svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></a>
+  </nav>
+</header>
+
+<main class="chassi" id="topo">
+  <aside class="trilho" aria-hidden="true">
+    <span>Sistema: <b>no ar</b></span>
+    <i></i>
+    <span>Montes Claros · MG</span>
+  </aside>
+
+  <div class="conteudo">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-txt">
+        <span class="mira tl" aria-hidden="true"></span><span class="mira br" aria-hidden="true"></span>
+        <p class="rotulo rv">Sistemas sob medida em Montes Claros</p>
+        <div class="bloco">
+          <h1 id="titulo"><span class="l1">Rodamos os nossos sistemas.</span> <span class="l2">Construímos o seu.</span></h1>
+          <p class="apoio rv d2">Para empresas que vivem em planilha e WhatsApp.</p>
+        </div>
+        <div class="acao" id="contato">
+          <a class="btn rv d3" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20empresa.">
+            Chamar a Neo no WhatsApp
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            <i class="c c1" aria-hidden="true"></i><i class="c c2" aria-hidden="true"></i><i class="c c3" aria-hidden="true"></i><i class="c c4" aria-hidden="true"></i>
+          </a>
+          <p class="nota rv d4">Quem responde é a equipe da Neo. A conversa não tem custo.</p>
+          <p class="prova-cel rv d5"><i aria-hidden="true"></i>TalkerHub · <b>≈ 1.400</b> respostas da IA em um dia</p>
+        </div>
+      </div>
+
+      <div class="cena" id="cena" role="img" aria-label="Corredor de servidores em verde, com dados correndo pelo chão e pelo teto" data-fundo-vivo="o corredor de servidores: o que roda por trás da empresa">
+        <picture class="cena-poster" aria-hidden="true"><source media="(max-width:767px)" srcset="img/cena-poster-cel.jpg"><img src="img/cena-poster-pc.jpg" width="1376" height="663" alt="" fetchpriority="high" decoding="async"></picture>
+        <canvas class="gl" aria-hidden="true"></canvas>
+        <div class="veu" aria-hidden="true"></div>
+        <div class="scan" aria-hidden="true"></div>
+        <div class="vinheta" aria-hidden="true"></div>
+        <div class="grao" aria-hidden="true"></div>
+      </div>
+      <button class="cena-pausa" type="button" data-pausa aria-controls="cena" aria-pressed="false" hidden><span class="sr">Pausar a cena</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+
+      <div class="hud" id="hud">
+        <span class="cam">CAM_01 <b>[AO VIVO]</b></span>
+        <div class="hud-pe">
+          <p class="legenda rv d5">Vemos a solução por trás do seu negócio.</p>
+          <div class="tele rv-r">
+            <div class="tele-cab"><span>TalkerHub · no ar</span><i aria-hidden="true"></i></div>
+            <div class="tele-l"><span>Respostas da IA em um dia</span><b>≈ 1.400</b></div>
+            <div class="tele-l"><span>Pico em uma hora</span><b>397</b></div>
+            <a href="#ja-roda" aria-label="Dados de 13/09/2026: ver os produtos da Neo">13/09/2026 -&gt;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="modulos" aria-label="O que a Neo faz">
+      <article class="mod rv d4" id="sistemas">
+        <span class="etq">FIG. 01</span>
+        <div><h2><a class="mod-a" href="#col-sob-medida">Sistema sob medida</a></h2><p>O processo da sua empresa num sistema.</p></div>
+        <span class="fio" aria-hidden="true"></span>
+      </article>
+      <article class="mod rv d5" id="produtos">
+        <span class="etq">FIG. 02</span>
+        <div><h2><a class="mod-a" href="#col-produtos">Produtos prontos</a></h2><p>7 produtos da Neo no ar. <a class="mod-link" href="#ja-roda">Ver os 7&nbsp;-&gt;</a></p></div>
+        <span class="fio" aria-hidden="true"></span>
+      </article>
+      <article class="mod rv d6">
+        <span class="etq">FIG. 03</span>
+        <div><h2><a class="mod-a" href="#col-automacao">Agente de IA no WhatsApp</a></h2><p>Atende o seu cliente no WhatsApp da empresa.</p></div>
+        <span class="fio" aria-hidden="true"></span>
+      </article>
+      <article class="mod rv d7">
+        <span class="etq">FIG. 04</span>
+        <div><h2><a class="mod-a" href="#col-sites">Sites e landing pages</a></h2><p>A página que leva até a conversa.</p></div>
+        <span class="fio" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    <section class="clientes" id="clientes" data-fundo="F02" aria-labelledby="clientes-titulo">
+      <div class="clientes-cab">
+        <p class="rotulo">Clientes</p>
+        <h2 id="clientes-titulo">Quem já trabalha com a Neo</h2>
+        <p class="clientes-nota">New Som e Sim! Formaturas são do Grupo Vision, do qual a Neo faz parte.</p>
+        <button class="clientes-pausa" type="button" aria-pressed="false" aria-controls="clientes-trilho"><span class="sr">Pausar os logos dos clientes</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
+      </div>
+      <div class="clientes-trilho" id="clientes-trilho">
+        <div class="clientes-fita">
+        <ul class="clientes-lista">
+          <li style="--w:265"><a class="cli" href="https://www.controlticket.com.br/" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba"><img src="img/clientes/site-no-ar/control-ticket.png" width="530" height="91" alt="Control Ticket" loading="lazy" decoding="async"><span class="cli-url" aria-hidden="true">controlticket.com.br<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></li>
+          <li style="--w:224"><a class="cli" href="https://rigmedical.com.br/" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba"><img src="img/clientes/site-no-ar/rig-medical.png" width="448" height="108" alt="Rig Medical" loading="lazy" decoding="async"><span class="cli-url" aria-hidden="true">rigmedical.com.br<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></li>
+          <li style="--w:110"><a class="cli" href="https://newsom.com.br/" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba"><img src="img/clientes/site-no-ar/new-som.png" width="221" height="219" alt="New Som" loading="lazy" decoding="async"><span class="cli-url" aria-hidden="true">newsom.com.br<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></li>
+          <li style="--w:148"><span class="cli"><img src="img/clientes/site-no-ar/sim.png" width="296" height="163" alt="Sim! Formaturas" loading="lazy" decoding="async"></span></li>
+          <li style="--w:182"><a class="cli" href="https://grupovision.com.br/" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba"><img src="img/clientes/site-no-ar/grupo-vision.png" width="364" height="133" alt="Grupo Vision" loading="lazy" decoding="async"><span class="cli-url" aria-hidden="true">grupovision.com.br<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="oferta" data-fundo="F02" id="o-que-construimos" aria-labelledby="oferta-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Onde a Neo entra</p>
+          <h2 id="oferta-titulo" class="rv d1"><span class="l1">O que a Neo constrói</span> <span class="l2">por trás da sua empresa.</span></h2>
+          <p class="oferta-apoio rv d2">A proposta chega por escrito, com o prazo e o valor. <strong>No que construímos para você, o código, o domínio e as contas ficam no seu nome.</strong></p>
+        </div>
+        <a class="cab-link rv d3" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20a%20minha%20empresa.">Chamar a Neo no WhatsApp</a>
+      </div>
+
+      <div class="cols">
+        <article class="col rv d1" id="col-sob-medida">
+          <div class="col-topo">
+            <span class="etq">01_SOB_MEDIDA</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 9.5h17M9.5 9.5v10M9.5 14.5h11"/></svg>
+          </div>
+          <h3>Sistema sob medida</h3>
+          <p class="quando">Quando a operação não cabe no sistema pronto e vive em planilha.</p>
+          <p>Construímos o sistema da sua empresa sobre o jeito que ela já trabalha.</p>
+          <div class="col-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <div class="prova"><div><span class="prova-r">O código</span><span class="prova-v">No seu nome</span></div><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20sistema%20sob%20medida." aria-label="Chamar a Neo no WhatsApp, sobre um sistema sob medida"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+        <article class="col rv d2" id="col-produtos">
+          <div class="col-topo">
+            <span class="etq">02_PRODUTOS</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></svg>
+          </div>
+          <h3>Produtos prontos</h3>
+          <p class="quando">Quando o problema é o mesmo de outras empresas do seu ramo.</p>
+          <p>Você começa por um produto da Neo que já está no ar: TalkerHub, Libralex, MoovLeads e mais 4.</p>
+          <div class="col-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <div class="prova"><div><span class="prova-r">Produtos no ar</span><span class="prova-v">7</span></div><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conhecer%20os%20produtos%20prontos%20da%20Neo." aria-label="Chamar a Neo no WhatsApp, sobre os produtos prontos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+        <article class="col rv d3" id="col-automacao">
+          <div class="col-topo">
+            <span class="etq">03_AGENTE_IA</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M6 8.5V15a3 3 0 0 0 3 3h6.5"/></svg>
+          </div>
+          <h3>Agente de IA no WhatsApp</h3>
+          <p class="quando">Quando o mesmo dado é digitado de novo, ou o WhatsApp lota.</p>
+          <p>Responde o que você aprovar e passa para a sua equipe o que precisa de gente. Se o seu sistema permitir, o dado entra uma vez só.</p>
+          <p class="col-link"><a href="/automacao-de-processos">Como funciona o agente de IA no WhatsApp</a></p>
+          <div class="col-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <div class="prova"><div><span class="prova-r">Respostas da IA · 13/09/2026</span><span class="prova-v">≈ 1.400</span></div><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20uma%20automa%C3%A7%C3%A3o%20com%20agente%20de%20IA." aria-label="Chamar a Neo no WhatsApp, sobre uma automação com agente de IA"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+        <article class="col rv d4" id="col-sites">
+          <div class="col-topo">
+            <span class="etq">04_SITES</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 8.5h17M6 6.5h1M8.5 6.5h1M7 12.5h7M7 15.5h4"/></svg>
+          </div>
+          <h3>Sites e landing pages</h3>
+          <p class="quando">Quando a empresa ainda não diz na internet o que faz e como falar com ela.</p>
+          <p>A página que diz isso e termina numa conversa no WhatsApp, como esta.</p>
+          <div class="col-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <div class="prova"><div><span class="prova-r">Cada página termina no</span><span class="prova-v">WhatsApp</span></div><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20site%20ou%20uma%20landing%20page." aria-label="Chamar a Neo no WhatsApp, sobre um site ou uma landing page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="roda" data-fundo="F02" data-gesto="a sala acende" id="ja-roda" aria-labelledby="roda-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Já roda</p>
+          <h2 id="roda-titulo" class="rv d1"><span class="l1">Sete produtos da Neo</span> <span class="l2">já estão no ar.</span></h2>
+        </div>
+        <dl class="roda-meta rv d3">
+          <div><dt>Status</dt><dd class="ok"><i aria-hidden="true"></i>7 no ar</dd></div>
+        </dl>
+      </div>
+
+      <div class="roda-grade">
+        <article class="rb rb-p rb-th rv d1" id="talkerhub" data-gesto="o site rola na moldura">
+          <div class="th-corpo">
+            <div class="th-txt">
+              <h3 class="th-nome"><span class="sr">TalkerHub</span><span aria-hidden="true"><span class="l1">Talker</span><span class="l2">Hub</span></span></h3>
+              <p class="lead">Atendimento com IA no WhatsApp e no chat do site.</p>
+              <ul class="linhas">
+                <li>Responde pela base da sua empresa.</li>
+                <li>Passa para a fila certa, com o motivo e o resumo.</li>
+                <li>A supervisão acompanha cada conversa ao vivo.</li>
+              </ul>
+              <div class="th-num">
+                <div><span class="prova-r">Respostas da IA em 13/09/2026</span><span class="prova-v"><span aria-hidden="true" data-conta="1400" data-pre="≈ ">≈ 1.400</span><span class="sr">cerca de 1.400</span></span></div>
+                <div><span class="prova-r">Pico em uma hora</span><span class="prova-v"><span aria-hidden="true" data-conta="397">397</span><span class="sr">397</span></span></div>
+                <p class="th-nota">no dia em que uma produtora abriu as vendas</p>
+              </div>
+            </div>
+            <div class="th-vis">
+              <div class="moldura">
+                <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i><span>talkerhub.com.br</span></div>
+                <div class="moldura-img rola"><img decoding="async" loading="lazy" src="img/produtos/talkerhub-inteira.jpg" srcset="img/produtos/talkerhub-inteira-600.jpg 600w, img/produtos/talkerhub-inteira.jpg 1200w" sizes="740px" width="1200" height="2195" style="aspect-ratio:1200/2195" alt="A página do TalkerHub, atendimento com IA no WhatsApp e no chat do site"></div>
+              </div>
+              <div class="chat">
+                <p class="chat-cab" id="chat-rotulo">Conversa de exemplo, com dados fictícios</p>
+                <div class="chat-log" role="log" aria-labelledby="chat-rotulo">
+                  <div class="msg cli"><span class="quem">Cliente</span><p>Vocês entregam no sábado?</p></div>
+                  <div class="msg ia"><span class="quem">IA</span><p>Entregamos, sim, das 8h às 12h.</p><span class="dig" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="msg cli"><span class="quem">Cliente</span><p>Paguei o mesmo pedido duas vezes.</p></div>
+                  <div class="msg ia"><span class="quem">IA</span><p>Vou passar para o financeiro, com o resumo da conversa.</p><span class="dig" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                  <div class="msg sis"><span>Transferido · Financeiro · com resumo</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rb-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <div class="pe-l">
+              
+              <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conhecer%20o%20TalkerHub.">Chamar a Neo no WhatsApp<span class="sr">, sobre o TalkerHub</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <ul class="prat">
+          <li class="setor rv d1">
+            <h3 class="setor-nome">Jurídico</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p" id="libralex">
+                <div class="tela rola"><img decoding="async" loading="lazy" src="img/produtos/libralex-inteira.jpg" srcset="img/produtos/libralex-inteira-400.jpg 400w, img/produtos/libralex-inteira.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="3600" style="aspect-ratio:1/3" alt="A página do Libralex, para escritórios de advocacia e departamentos jurídicos"></div>
+                <h4 class="pc-nome">Libralex</h4>
+                <p class="pc-linha">Para escritórios de advocacia e departamentos jurídicos.</p>
+                <ul class="linhas"><li>As publicações do Diário Oficial chegam sozinhas, todo dia.</li><li>A IA rascunha a peça, e você revisa.</li><li>O financeiro de cada processo fica num painel.</li></ul>
+                <div class="pc-pe"><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conhecer%20o%20Libralex." aria-label="Chamar a Neo no WhatsApp, sobre o Libralex"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+              </article></li>
+            </ul>
+          </li>
+          <li class="setor rv d2">
+            <h3 class="setor-nome">Vendas e atendimento</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p" id="moovleads">
+                <div class="tela clara rola"><img decoding="async" loading="lazy" src="img/produtos/moovleads-inteira.jpg" srcset="img/produtos/moovleads-inteira-400.jpg 400w, img/produtos/moovleads-inteira.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="3600" style="aspect-ratio:1/3" alt="A página do MoovLeads, CRM com agente de IA no WhatsApp"></div>
+                <h4 class="pc-nome">MoovLeads</h4>
+                <p class="pc-linha">CRM com agente de IA no WhatsApp.</p>
+                <ul class="linhas"><li>Só passa ao vendedor quem está pronto para conversar.</li><li>Para clínicas, imobiliárias, escritórios de advocacia, marketing e eventos.</li></ul>
+                <div class="pc-pe"><a class="col-seta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20conhecer%20o%20MoovLeads." aria-label="Chamar a Neo no WhatsApp, sobre o MoovLeads"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+              </article></li>
+            </ul>
+          </li>
+          <li class="setor rv d3" style="--n:2">
+            <h3 class="setor-nome">Gestão e documentos</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p">
+                <div class="tela"><img decoding="async" loading="lazy" src="img/produtos/visionsign.jpg" srcset="img/produtos/visionsign-300.jpg 300w, img/produtos/visionsign.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="750" alt="A página do VisionSign, assinatura eletrônica"></div>
+                <h4 class="pc-nome">VisionSign</h4>
+                <p class="pc-linha">Assinatura eletrônica com validade jurídica.</p>
+              </article></li>
+              <li><article class="pc rb-p">
+                <div class="tela"><img decoding="async" loading="lazy" src="img/produtos/neoforms.jpg" srcset="img/produtos/neoforms-300.jpg 300w, img/produtos/neoforms.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="750" alt="A página do NeoForms, formulários com modo totem"></div>
+                <h4 class="pc-nome"><a class="pc-a" href="https://forms.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">NeoForms</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></h4>
+                <p class="pc-linha">Formulários que viram decisão, com modo totem e coleta sem internet.</p>
+              </article></li>
+            </ul>
+          </li>
+          <li class="setor rv d4">
+            <h3 class="setor-nome">Eventos e ingressos</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p">
+                <div class="tela"><img decoding="async" loading="lazy" src="img/produtos/selectfotos.jpg" srcset="img/produtos/selectfotos-300.jpg 300w, img/produtos/selectfotos.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="750" alt="A página do SelectFotos, fotos de evento por reconhecimento facial"></div>
+                <h4 class="pc-nome"><a class="pc-a" href="https://selectfotos.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">SelectFotos</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></h4>
+                <p class="pc-linha">Fotos de evento por reconhecimento facial: a selfie acha as suas, e a compra é por Pix ou cartão.</p>
+              </article></li>
+            </ul>
+          </li>
+          <li class="setor rv d4">
+            <h3 class="setor-nome">Educação</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p">
+                <div class="tela"><img decoding="async" loading="lazy" src="img/produtos/academy.jpg" srcset="img/produtos/academy-300.jpg 300w, img/produtos/academy.jpg 1200w" sizes="(max-width:767px) 112px, 300px" width="1200" height="750" alt="A página do Academy, plataforma de cursos online"></div>
+                <h4 class="pc-nome"><a class="pc-a" href="https://academy.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">Academy</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></h4>
+                <p class="pc-linha">Plataforma de cursos online para escolas e empresas.</p>
+              </article></li>
+            </ul>
+          </li>
+          <li class="setor rv d4">
+            <h3 class="setor-nome">Saúde, Logística e Varejo</h3>
+            <ul class="setor-itens">
+              <li><article class="pc rb-p">
+                <div class="tela tela-planta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 9.5h17M9.5 9.5v10M9.5 14.5h11"/></svg></div>
+                <h4 class="pc-nome"><a class="pc-a" href="#col-sob-medida">Sistema sob medida</a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></h4>
+                <p class="pc-linha">Construímos o sistema da sua empresa sobre o jeito que ela já trabalha.</p>
+              </article></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fluxo" data-fundo="F02" id="como-funciona" aria-labelledby="fluxo-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Como funciona</p>
+          <h2 id="fluxo-titulo" class="rv d1"><span class="l1">Da primeira conversa</span> <span class="l2">ao sistema no seu nome.</span></h2>
+        </div>
+        <p class="fluxo-meta rv d2"><i aria-hidden="true"></i>4 passos</p>
+      </div>
+
+      <ol class="passos">
+        <li class="passo passo-1">
+          <span class="etq canto" aria-hidden="true">01_conversa</span>
+          <h3>Conversamos.</h3>
+          <p class="passo-txt">Você conta como a operação funciona hoje.</p>
+          <p class="traz-r">O que você traz:</p>
+          <ul class="traz">
+            <li><i aria-hidden="true"></i>A planilha</li>
+            <li><i aria-hidden="true"></i>O WhatsApp</li>
+            <li><i aria-hidden="true"></i>O sistema que você já usa</li>
+          </ul>
+          <div class="passo-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20saber%20como%20funciona%20a%20proposta.">Chamar a Neo no WhatsApp<span class="sr">, sobre como funciona a proposta</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </li>
+        <li class="passo passo-2">
+          <span class="etq canto" aria-hidden="true">02_proposta</span>
+          <div class="proposta">
+            <div class="motor" aria-hidden="true">
+              <span class="anel anel-1"><i class="orbita"></i></span>
+              <span class="anel anel-2"><i class="orbita"></i></span>
+              <span class="nucleo"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path fill="currentColor" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="currentColor" opacity=".5" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="currentColor" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></svg></span>
+            </div>
+            <h3>A proposta, por escrito.</h3>
+            <p class="passo-txt">Com o prazo, o valor e o caminho: um produto pronto, um sistema sob medida, uma automação ou um site.</p>
+          </div>
+          <div class="caminhos">
+            <ul>
+              <li><a href="#col-produtos"><span aria-hidden="true">→</span>Produto pronto</a></li>
+              <li><a href="#col-sob-medida"><span aria-hidden="true">→</span>Sistema sob medida</a></li>
+              <li><a href="#col-automacao"><span aria-hidden="true">→</span>Automação</a></li>
+              <li><a href="#col-sites"><span aria-hidden="true">→</span>Site</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="passo passo-3">
+          <span class="etq canto" aria-hidden="true">03_construção</span>
+          <h3>Construímos.</h3>
+          <p class="passo-txt">O prazo vem escrito na proposta, antes de começar.</p>
+        </li>
+        <li class="passo passo-4">
+          <span class="etq canto" aria-hidden="true">04_no_seu_nome</span>
+          <h3>No seu nome.</h3>
+          <ul class="dono">
+            <li><span>O código</span><span class="ok"><span aria-hidden="true">✓</span><span class="sr">, no seu nome</span></span><i class="barra" aria-hidden="true"></i></li>
+            <li><span>O domínio</span><span class="ok"><span aria-hidden="true">✓</span><span class="sr">, no seu nome</span></span><i class="barra" aria-hidden="true"></i></li>
+            <li><span>As contas</span><span class="ok"><span aria-hidden="true">✓</span><span class="sr">, no seu nome</span></span><i class="barra" aria-hidden="true"></i></li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section class="duvidas" data-fundo="F02" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="duvidas-grade">
+        <div class="duvidas-cab">
+          <p class="rotulo rv">Dúvidas</p>
+          <h2 id="duvidas-titulo" class="rv d1"><span class="l1">Perguntas de quem</span> <span class="l2">vai contratar.</span></h2>
+          <div class="duv-cta rv d3">
+            <p>Não achou a sua? Quem responde é a equipe da Neo, e a conversa não tem custo.</p>
+            <span class="fio" aria-hidden="true"></span>
+            <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida.">Chamar a Neo no WhatsApp<span class="sr">, com uma dúvida</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <div class="duvidas-lista rv d2">
+          <details class="duv" open><summary>Quanto custa?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>No que construímos, não há tabela: o valor sai das regras, das integrações com o que você já usa e do prazo. <a href="#como-funciona">A proposta chega por escrito</a>, com o valor e o prazo.</p></div></details>
+          <details class="duv"><summary>Quanto tempo leva?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>O prazo vem escrito na proposta, antes de começar.</p></div></details>
+          <details class="duv"><summary>E se vocês sumirem?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>No que construímos para a sua empresa, o código, o domínio e as contas ficam no nome dela e vão com você, se um dia quiser trocar de fornecedor.</p></div></details>
+          <details class="duv"><summary>O robô vai espantar o meu cliente?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p><a href="#talkerhub">O agente de IA</a> responde o que você aprovar e passa para a sua equipe o que precisa de gente, com o motivo e o resumo. Se a IA sair do ar, a conversa vai para a equipe.</p></div></details>
+          <details class="duv"><summary>Vocês fazem produto ou fazem o meu?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Os dois, da mesma casa: <a href="#ja-roda">produtos prontos no ar</a> e <a href="#col-sob-medida">o sistema construído para a sua empresa</a>. A proposta diz qual caminho o seu caso pede e, nos produtos prontos, como é a cobrança.</p></div></details>
+          <details class="duv"><summary>Não dá para fazer num construtor de IA, ou com um conhecido?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Para testar uma ideia, pode dar. A Neo entra quando o sistema precisa aguentar o dia de verdade, como <a href="#ja-roda">os 7 produtos que ela já roda</a>, e ficar no seu nome, com o código, o domínio e as contas.</p></div></details>
+          <details class="duv"><summary>Vocês atendem fora de Montes Claros?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Sim. A Neo fica em Montes Claros, MG, e a conversa e a proposta acontecem pelo WhatsApp e por escrito.</p></div></details>
+        </div>
+      </div>
+    </section>
+    <section class="fecho" id="fale" aria-labelledby="fecho-titulo">
+      <div class="fecho-halo" aria-hidden="true"><img decoding="async" src="img/fecho-cena.jpg" width="2560" height="795" loading="lazy" alt=""></div>
+      <div class="fecho-cont">
+        <p class="fecho-selo rv"><span class="ln" aria-hidden="true"></span><span class="cx"><i aria-hidden="true"></i>Montes Claros, MG</span><span class="ln" aria-hidden="true"></span></p>
+        <h2 id="fecho-titulo" class="rv d1"><span class="l1">Conte como a sua empresa</span> <span class="l2">funciona hoje.</span></h2>
+        <p class="fecho-txt rv d2"><span aria-hidden="true">//</span> A Neo responde com o que pode rodar por trás dela.</p>
+        <div class="btn-halo rv d3"><a class="btn btn-grande" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20contar%20como%20a%20minha%20empresa%20funciona%20hoje.">
+          <span class="btn-rot" aria-hidden="true">Abre o WhatsApp com a mensagem pronta</span>
+          <span class="btn-txt">Chamar a Neo no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="sr">, abre o WhatsApp com a mensagem pronta</span>
+          <i class="c c1" aria-hidden="true"></i><i class="c c2" aria-hidden="true"></i><i class="c c3" aria-hidden="true"></i><i class="c c4" aria-hidden="true"></i>
+        </a></div>
+        <dl class="fecho-info rv d4">
+          <div><dt>Quem responde</dt><dd>A equipe da Neo</dd></div>
+          <div><dt>Depois</dt><dd>A proposta, por escrito</dd></div>
+          <div><dt>Se o WhatsApp não abrir</dt><dd><span class="fecho-num">(38) 99895-7142</span></dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape" data-fundo="F02">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="logo" href="#topo" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+      <a class="rodape-status" href="#ja-roda"><span class="r">Status</span><span class="v"><i aria-hidden="true"></i>7 produtos no ar</span></a>
+      <ul class="rodape-linhas">
+        <li>Neo Software · estúdio de software e IA do Grupo Vision · Montes Claros, MG</li>
+        <li><a href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs.">WhatsApp (38) 99895-7142</a></li>
+      </ul>
+    </div>
+    <nav class="rodape-col" aria-label="A página">
+      <p class="rodape-tit">// A página</p>
+      <ul>
+        <li><a href="#o-que-construimos">O que construímos</a></li>
+        <li><a href="#ja-roda">Produtos no ar</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="/automacao-de-processos">Agente de IA no WhatsApp</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col rodape-prod" aria-label="Produtos no ar">
+      <p class="rodape-tit">// Produtos no ar</p>
+      <ul>
+            <li><span class="rodape-nome">TalkerHub</span></li>
+            <li><span class="rodape-nome">Libralex</span></li>
+            <li><span class="rodape-nome">MoovLeads</span></li>
+            <li><a href="https://selectfotos.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">SelectFotos</a></li>
+            <li><span class="rodape-nome">VisionSign</span></li>
+            <li><a href="https://forms.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">NeoForms</a></li>
+            <li><a href="https://academy.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">Academy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Neo Software é uma marca gerida pela Gestão Veloz GV Gestão Financeira LTDA · <span class="nw">CNPJ 63.141.646/0001-09</span></p>
+    <nav aria-label="Rodapé"><a href="/privacidade">Política de Privacidade</a><a href="/acessibilidade"><svg class="simb-a11y" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.3" fill="currentColor" stroke="none"/><path d="M7 9.5l5 1.2 5-1.2M12 10.7v3.3M12 14l-2.6 4.2M12 14l2.6 4.2"/></svg>Acessibilidade</a></nav>
+    <p>Design: Matheus Tolentino</p>
+  </div>
+</footer>
+<span id="aviso-nova-aba" hidden>Abre em nova aba</span>
+
+<script>
+(function(){
+"use strict";
+var mqReduz = window.matchMedia('(prefers-reduced-motion: reduce)');
+function reduz(){ return mqReduz.matches; }
+
+/* ───── o surgimento em cascata ───── */
+/* a 1ª dobra acende na carga; nas dobras de baixo, o cabeçalho e cada coluna acendem quando entram na tela */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){
+  document.querySelectorAll('.hero,.modulos').forEach(function(e){ e.classList.add('on'); });
+}); });
+(function(){
+  var dobras = document.querySelectorAll('.oferta-cab,.oferta .col,.roda .rb,.roda .setor,.duvidas-grade,.fecho-cont');
+  if (!('IntersectionObserver' in window)) { dobras.forEach(function(e){ e.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  dobras.forEach(function(e){ io.observe(e); });
+})();
+
+/* ───── a conversa gravada do TalkerHub: toca uma vez quando a janela entra na tela ───── */
+/* sem JS ou com menos movimento, a conversa já aparece inteira (o .arma só esconde com movimento) */
+(function(){
+  var chat = document.querySelector('.roda .chat');
+  if (!chat || reduz() || !('IntersectionObserver' in window)) return;
+  chat.classList.add('arma');
+  var io = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { chat.classList.add('toca'); io.disconnect(); }
+  }, { threshold: 0.6 });
+  io.observe(chat);
+})();
+
+/* ───── a faixa dos clientes: a cópia do laço (aria-hidden e inert, só para a fileira emendar) e o botão de pausa ───── */
+(function clientes(){
+  var s = document.getElementById('clientes'); if (!s) return;
+  var lista = s.querySelector('.clientes-lista'), fita = s.querySelector('.clientes-fita'), bt = s.querySelector('.clientes-pausa');
+  var copia = lista.cloneNode(true);
+  copia.setAttribute('aria-hidden', 'true'); copia.setAttribute('inert', ''); copia.inert = true;
+  copia.querySelectorAll('a').forEach(function(a){ a.removeAttribute('aria-describedby'); a.tabIndex = -1; });
+  fita.appendChild(copia);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ s.classList.toggle('fora', !es[0].isIntersecting); }).observe(s);
+  bt.addEventListener('click', function(){
+    var p = bt.getAttribute('aria-pressed') !== 'true';
+    bt.setAttribute('aria-pressed', String(p)); s.classList.toggle('parado', p);
+    bt.querySelector('.sr').textContent = p ? 'Tocar os logos dos clientes' : 'Pausar os logos dos clientes';
+  });
+})();
+
+/* ───── a 4ª dobra: o fio de luz passa uma vez pelos 4 passos; os anéis param quando a dobra sai da tela ───── */
+(function(){
+  var sec = document.querySelector('.fluxo');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  if (!reduz()) sec.classList.add('arma');
+  var io = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { sec.classList.add('passa'); io.disconnect(); }
+  }, { threshold: 0.3 });
+  io.observe(sec.querySelector('.passos'));
+  new IntersectionObserver(function(es){ sec.classList.toggle('fora', !es[0].isIntersecting); }).observe(sec.querySelector('.motor'));
+})();
+
+/* ───── o fecho: o halo respira só enquanto a dobra está na tela ───── */
+(function(){
+  var f = document.querySelector('.fecho');
+  if (!f || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){ f.classList.toggle('fora', !es[0].isIntersecting); }).observe(f);
+})();
+
+/* ───── a ilha: o descido, o fio de leitura, a luz na seção da vez e a gaveta do estreito ───── */
+document.documentElement.classList.replace('no-js','js');
+(function ilha(){
+  var I = document.querySelector('[data-ilha]'); if (!I) return;
+  var nav = I.querySelector('.ilha-nav'), luz = I.querySelector('.ilha-luz'), links = [].slice.call(nav.querySelectorAll('a'));
+  var bt = I.querySelector('.ilha-menu'), gav = document.getElementById('ilha-gaveta');
+  var pedido = false;
+  function rola(){
+    pedido = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    I.classList.toggle('descido', y > 40);
+    I.style.setProperty('--lido', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
+  }
+  addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(rola); } }, {passive:true});
+  rola();
+  function poe(a){
+    if (!a){ luz.style.opacity = 0; return; }
+    luz.style.width = a.offsetWidth + 'px'; luz.style.translate = a.offsetLeft + 'px 0'; luz.style.opacity = 1;
+  }
+  var atual = null;
+  function marca(a){ links.forEach(function(l){ l.setAttribute('aria-current', String(l === a)); }); atual = a; poe(a); }
+  if ('IntersectionObserver' in window){
+    var alvos = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ var k = alvos.indexOf(e.target); if (k > -1) marca(links[k]); } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    alvos.forEach(function(t){ if (t) io.observe(t); });
+    var hero = document.querySelector('.hero');
+    if (hero) new IntersectionObserver(function(es){ if (es[0].isIntersecting) marca(null); }, {rootMargin:'-45% 0px -50% 0px'}).observe(hero);
+  }
+  links.forEach(function(a){ a.addEventListener('mouseenter', function(){ poe(a); }); });
+  nav.addEventListener('mouseleave', function(){ poe(atual); });
+  addEventListener('resize', function(){ poe(atual); });
+  function fecha(){ gav.hidden = true; bt.setAttribute('aria-expanded','false'); bt.setAttribute('aria-label','Abrir o menu'); }
+  bt.addEventListener('click', function(){
+    var abre = gav.hidden; gav.hidden = !abre; bt.setAttribute('aria-expanded', String(abre)); bt.setAttribute('aria-label', abre ? 'Fechar o menu' : 'Abrir o menu');
+    if (abre){ var p = gav.querySelector('a'); if (p) p.focus(); }
+  });
+  gav.addEventListener('click', function(e){ if (e.target.closest('a')) fecha(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !gav.hidden){ fecha(); bt.focus(); } });
+  document.addEventListener('click', function(e){ if (!gav.hidden && !I.contains(e.target)) fecha(); });
+})();
+
+
+/* ───── o motion da marca: a sala acende e os números da prova chegam (uma vez; parado no reduzido e sem JS) ───── */
+(function salaAcende(){
+  var sala = document.getElementById('ja-roda'); if (!sala) return;
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nums = [].slice.call(sala.querySelectorAll('[data-conta]'));
+  var fmt = function(n){ return n.toLocaleString('pt-BR'); };
+  function conta(el){
+    var alvo = +el.getAttribute('data-conta'), pre = el.getAttribute('data-pre') || '', t0 = null, dur = 800;
+    function passo(t){
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = pre + fmt(Math.round(alvo * e));
+      if (k < 1) requestAnimationFrame(passo);
+    }
+    el.textContent = pre + '0'; requestAnimationFrame(passo);
+  }
+  if (reduz || !('IntersectionObserver' in window)) { sala.classList.add('acesa'); return; }
+  var io = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); sala.classList.add('acesa');
+    setTimeout(function(){ nums.forEach(conta); }, 350);
+  }, { rootMargin: '0px 0px -30% 0px' });
+  io.observe(sala);
+})();
+
+
+/* ───── o site rola na moldura: mede a foto e a janela; parado no reduzido ───── */
+(function rolaMoldura(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].slice.call(document.querySelectorAll('.rola')).forEach(function(box){
+    var img = box.querySelector('img'); if (!img) return;
+    function mede(){
+      var pan = box.clientHeight - img.offsetHeight; if (pan > 0) pan = 0;
+      box.style.setProperty('--pan', pan + 'px');
+      box.style.setProperty('--pan-dur', Math.max(3000, Math.min(9000, Math.round(-pan / 0.25))) + 'ms');
+    }
+    if (img.complete) mede(); else img.addEventListener('load', mede);
+    addEventListener('resize', mede);
+  });
+})();
+
+/* ═════════ a cena: o corredor de dados (o da versão A) ═════════ */
+function cena(){
+  const host = document.getElementById('cena'), cv = host.querySelector('canvas.gl'), hud = document.getElementById('hud');
+  if(!window.THREE){ host.classList.add('sem-gl'); return; }
+  let R;
+  const opc = {antialias:true, powerPreference:'high-performance'};
+  const ctx = cv.getContext('webgl2', opc) || cv.getContext('webgl', opc);
+  if (!ctx) { host.classList.add('so-poster'); return; }   // sem WebGL: o pôster, sem o erro do three.js no console
+  try { R = new THREE.WebGLRenderer({canvas:cv, context:ctx, antialias:true, powerPreference:'high-performance'}); }
+  catch(e){ host.classList.add('sem-gl'); return; }
+  const PR = Math.min(window.devicePixelRatio||1, 1.5);   // a cena agora cobre a hero inteira: 1,5 no máximo
+  R.setPixelRatio(PR);
+  const FOGC = new THREE.Color(0x050907);
+  R.setClearColor(FOGC, 1);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(54, 1, .05, 220);
+
+  const EM = new THREE.Color(0x00c46a), HOT = new THREE.Color(0xc9ffe1), MET = new THREE.Color(0x9fb0a6);
+  const TY = CY_ => CY_ - .8;   // centro do tubo de dados
+  const W = 3.0, FY = -2.2, CY = 2.9, RT = 2.15;     // meia largura, chão, teto, topo dos racks
+  const BLOCK = 40, WRAP = 80, Z0 = 14, Z1 = -178;
+  let sd = 7; const rnd = () => (sd = (sd*16807)%2147483647)/2147483647;
+
+  const U = { uT:{value:0}, uCamZ:{value:0}, uFog:{value:.027}, uFogC:{value:FOGC}, uPow:{value:reduz()?1:0}, uPx:{value:500}, uR:{value:WRAP} };
+  const FOG = `uniform float uFog; uniform vec3 uFogC; uniform float uPow; float fogF(float d){ return exp(-uFog*uFog*d*d); }`;
+  const add = { transparent:true, depthWrite:false, blending:THREE.AdditiveBlending };
+
+  /* superfícies: paredes, chão e teto escuros, com a luz dos painéis do teto batendo nelas */
+  const surfMat = new THREE.ShaderMaterial({ uniforms:U, side:THREE.DoubleSide,
+    vertexShader:`attribute float aShade; varying vec3 vW; varying float vD; varying float vS;
+      void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vS = aShade; vec4 mv = viewMatrix*w; vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`${FOG} varying vec3 vW; varying float vD; varying float vS;
+      void main(){
+        vec3 base = vec3(.017,.019,.018)*vS;
+        float rib = pow(.5+.5*cos(vW.z/4.*6.2831853), 8.);
+        float alto = smoothstep(-2.4, 2.9, vW.y);
+        float centro = exp(-vW.x*vW.x*.35);
+        vec3 c = base + vec3(.022,.05,.036)*rib*(.2+alto)*vS + vec3(.0,.03,.018)*centro*step(vW.y,-2.15);
+        c *= uPow;
+        gl_FragColor = vec4(mix(uFogC, c, fogF(vD)), 1.);
+      }` });
+  {
+    const p = [], sh = [], idx = []; let n = 0;
+    const plane = (a,b,c,d,s1,s2) => { p.push(...a,...b,...c,...d); sh.push(s1,s1,s2,s2); idx.push(n,n+1,n+2, n+2,n+1,n+3); n += 4; };
+    for(const s of [-1,1]){
+      plane([s*W,FY,Z0],[s*W,FY,Z1],[s*W,RT,Z0],[s*W,RT,Z1], .8, 1.1);                    // face dos racks
+      plane([s*W,RT,Z0],[s*W,RT,Z1],[s*(W+.9),CY,Z0],[s*(W+.9),CY,Z1], .55, .7);          // calha de cabos acima
+    }
+    plane([-W,FY,Z0],[W,FY,Z0],[-W,FY,Z1],[W,FY,Z1], .7, .7);                               // chão
+    plane([-W-.9,CY,Z0],[W+.9,CY,Z0],[-W-.9,CY,Z1],[W+.9,CY,Z1], .9, .9);                   // teto
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p,3));
+    g.setAttribute('aShade', new THREE.Float32BufferAttribute(sh,1));
+    g.setIndex(idx);
+    const m = new THREE.Mesh(g, surfMat); m.frustumCulled = false; scene.add(m);
+  }
+
+  /* o desenho dos racks: um bloco de 40 unidades repetido (para o laço não saltar) */
+  const L = [], LC = [];                // linhas
+  const P = [], PC = [], PS = [], PP = [], PR_ = [], PB = [];   // LEDs
+  const Q = [];                         // quadros de brilho
+  const line = (a,b,c,i) => { L.push(...a,...b); LC.push(c.r*i,c.g*i,c.b*i, c.r*i,c.g*i,c.b*i); };
+  const blocoRacks = [];
+  for(const s of [-1,1]){
+    for(let z=0; z>-BLOCK; z-=2){
+      const rack = { s, z, units:[], fita: rnd()<.3 };
+      let y = FY+.12;
+      while(y < RT-.25){ const h = [.16,.16,.16,.32,.32,.48][Math.floor(rnd()*6)]; rack.units.push({y, h, k:rnd(), seed:rnd()}); y += h; }
+      blocoRacks.push(rack);
+    }
+  }
+  for(let t=1; t>=-5; t--){
+    const off = t*BLOCK;
+    for(const r of blocoRacks){
+      const z0 = r.z + off; if(z0 > Z0 || z0 - 2 < Z1) continue;
+      const x = r.s*(W-.004), za = z0-.04, zb = z0-1.96;
+      line([x,FY,za],[x,RT,za], MET, .13); line([x,FY,zb],[x,RT,zb], MET, .08);
+      line([x,RT,za],[x,RT,zb], MET, .16);  line([x,FY+.05,za],[x,FY+.05,zb], MET, .07);
+      line([x,RT,za],[r.s*(W+.9),CY,za], MET, .03);
+      let sr = Math.floor(r.units.length*7 + r.z*13);
+      for(const u of r.units){
+        line([x,u.y,za-.06],[x,u.y,zb+.06], MET, .045);
+        const yc = u.y + u.h*.5;
+        const xi = r.s*(W-.012);
+        const led = (zz, yy, col, b, size, rate) => {
+          P.push(xi,yy,zz); PC.push(col.r,col.g,col.b); PS.push(size); PP.push(((u.seed*997 + zz*3.7) % 6.283)); PR_.push(rate); PB.push(b);
+          P.push(xi,2*FY-yy,zz); PC.push(col.r,col.g,col.b); PS.push(size*1.9); PP.push(((u.seed*997 + zz*3.7) % 6.283)); PR_.push(rate); PB.push(b*.16);   // reflexo no chão
+        };
+        if(u.k < .42){                       // servidor: luzes de estado à direita
+          const nn = 2 + Math.floor(u.seed*3);
+          for(let i=0;i<nn;i++){ const hot = ((u.seed*31+i*.37)%1) > .78; led(zb + .18 + i*.09, u.y + u.h*.62, hot?HOT:EM, hot?1.25:.95, hot?.16:.12, ((u.seed*53+i)%1)>.7 ? 7+((u.seed*17)%1)*6 : 1+((u.seed*7+i)%1)*2); }
+          line([x,yc-.03,za-.25],[x,yc-.03,za-.95], MET, .05);
+        } else if(u.k < .7){                 // gaveta de discos: fileira de luzes pequenas
+          const nn = 10 + Math.floor(u.seed*6); const step = 1.7/nn;
+          for(let i=0;i<nn;i++){ if(((u.seed*71+i*.613)%1) < .28) continue; led(za - .14 - i*step, u.y + u.h*.35, EM, .55 + ((u.seed*13+i*.31)%1)*.45, .09, ((u.seed*37+i*.29)%1)>.65 ? 9+((i*.7)%1)*8 : 1.5); }
+        } else if(u.k < .82){                // visor: barra de luz
+          const zc = (za+zb)/2;
+          Q.push({c:[xi, yc, zc], u:[0,.04,0], v:[0,0,.5], col:EM, i:.2, sh:[1.6,.4]});
+        }
+      }
+      if(r.fita){ Q.push({c:[r.s*(W-.02), (FY+RT)/2, za+.02], u:[0,0,.14], v:[0,(RT-FY)/2,0], col:EM, i:.85, sh:[3.2,0]}); }
+    }
+    // painéis de luz do teto a cada 4 unidades
+    for(let z=0; z>-BLOCK; z-=4){
+      const zz = z + off; if(zz > Z0 || zz < Z1) continue;
+      Q.push({c:[0,CY-.02,zz], u:[1.1,0,0], v:[0,0,.45], col:HOT, i:.45, sh:[1.4,1.6]});
+      Q.push({c:[0,CY-.03,zz], u:[2.4,0,0], v:[0,0,1.6], col:EM, i:.18, sh:[1.2,1.2]});
+    }
+  }
+  // trilhos de cabo no teto e faixas do chão (contínuos)
+  for(const s of [-1,1]){
+    Q.push({c:[s*1.9, CY-.03, (Z0+Z1)/2], u:[.12,0,0], v:[0,0,(Z0-Z1)/2], col:EM, i:.2, sh:[3,0]});
+    Q.push({c:[s*.62, FY+.006, (Z0+Z1)/2], u:[.08,0,0], v:[0,0,(Z0-Z1)/2], col:EM, i:.22, sh:[3,0]});
+  }
+  // a grade do chão
+  for(let x=-2.4; x<=2.41; x+=.6) line([x,FY+.004,Z0],[x,FY+.004,Z1], MET, .05);
+  for(let z=0; z>Z1; z-=2) line([-W,FY+.004,z],[W,FY+.004,z], MET, .035);
+  for(let z=2; z<=Z0; z+=2) line([-W,FY+.004,z],[W,FY+.004,z], MET, .035);
+  // o tubo de dados no teto: anéis a cada 1,2 unidade + 6 longarinas
+  { const ty = TY(CY), rr = .62;
+    for(let z=Z0; z>Z1; z-=1.2){ for(let k=0;k<20;k++){ const a0=k/20*6.2832, a1=(k+1)/20*6.2832; line([Math.cos(a0)*rr, ty+Math.sin(a0)*rr, z],[Math.cos(a1)*rr, ty+Math.sin(a1)*rr, z], MET, .16); }
+      line([-rr-.1,ty,z],[-W-.2,CY,z], MET, .025); line([rr+.1,ty,z],[W+.2,CY,z], MET, .025); }
+    for(let k=0;k<6;k++){ const a=k/6*6.2832+.26; line([Math.cos(a)*rr, ty+Math.sin(a)*rr, Z0],[Math.cos(a)*rr, ty+Math.sin(a)*rr, Z1], MET, .12); }
+    Q.push({c:[0, ty, (Z0+Z1)/2], u:[rr*.9,0,0], v:[0,0,(Z0-Z1)/2], col:EM, i:.2, sh:[1.3,0]});
+  }
+  // os trilhos de luz do chão (o corredor da Axion, em Esmeralda)
+  const TRILHOS = []; for(let x=-.9; x<=.901; x+=.075) TRILHOS.push(+x.toFixed(3));
+
+  // linhas
+  { const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(L,3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(LC,3));
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add,
+      vertexShader:`attribute vec3 aCol; varying vec3 vC; varying float vD; void main(){ vC = aCol; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`${FOG} varying vec3 vC; varying float vD; void main(){ gl_FragColor = vec4(vC*fogF(vD)*uPow, 1.); }` });
+    const o = new THREE.LineSegments(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // LEDs (núcleo + halo: o bloom por camada aditiva)
+  { const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P,3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(PC,3));
+    g.setAttribute('aSize', new THREE.Float32BufferAttribute(PS,1)); g.setAttribute('aPh', new THREE.Float32BufferAttribute(PP,1));
+    g.setAttribute('aRt', new THREE.Float32BufferAttribute(PR_,1)); g.setAttribute('aB', new THREE.Float32BufferAttribute(PB,1));
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add,
+      vertexShader:`attribute vec3 aCol; attribute float aSize, aPh, aRt, aB; uniform float uT, uPx, uFog, uPow; varying vec3 vC; varying float vA;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); float d = max(-mv.z,.1);
+          float s = sin(uT*aRt + aPh);
+          float tw = aRt > 5. ? (.2 + .8*step(-.35, s)) : (.72 + .28*s);
+          vA = aB*tw*exp(-uFog*uFog*d*d)*uPow; vC = aCol;
+          float px = aSize*uPx/d; vA *= clamp(px/2.2, .25, 1.);
+          gl_PointSize = clamp(px, 2.2, 64.); gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`varying vec3 vC; varying float vA;
+        void main(){ vec2 c = gl_PointCoord-.5; float r = length(c)*2.; if(r>1.) discard;
+          float core = smoothstep(.32,.0,r); float halo = exp(-r*r*7.)*.55;
+          vec3 col = mix(vC, vec3(1.), core*.55);
+          gl_FragColor = vec4(col, (core+halo)*vA); }` });
+    const o = new THREE.Points(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // quadros de brilho (fitas, painéis, visores)
+  { const p = [], uv = [], col = [], shp = [], idx = []; let n = 0;
+    for(const q of Q){
+      const [cx,cy,cz] = q.c, [ux,uy,uz] = q.u, [vx,vy,vz] = q.v;
+      p.push(cx-ux-vx,cy-uy-vy,cz-uz-vz, cx+ux-vx,cy+uy-vy,cz+uz-vz, cx-ux+vx,cy-uy+vy,cz-uz+vz, cx+ux+vx,cy+uy+vy,cz+uz+vz);
+      uv.push(0,0, 1,0, 0,1, 1,1);
+      for(let k=0;k<4;k++){ col.push(q.col.r*q.i, q.col.g*q.i, q.col.b*q.i); shp.push(q.sh[0], q.sh[1]); }
+      idx.push(n,n+1,n+2, n+2,n+1,n+3); n += 4;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p,3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv,2));
+    g.setAttribute('aCol', new THREE.Float32BufferAttribute(col,3)); g.setAttribute('aSh', new THREE.Float32BufferAttribute(shp,2));
+    g.setIndex(idx);
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add, side:THREE.DoubleSide,
+      vertexShader:`attribute vec3 aCol; attribute vec2 aSh; varying vec3 vC; varying vec2 vUv, vSh; varying float vD;
+        void main(){ vC = aCol; vUv = uv; vSh = aSh; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`${FOG} varying vec3 vC; varying vec2 vUv, vSh; varying float vD;
+        void main(){ vec2 a = abs(vUv-.5)*2.;
+          float core = exp(-pow(a.x*vSh.x*2.2,2.))*exp(-pow(a.y*vSh.y*1.4,2.));
+          float halo = exp(-pow(a.x*vSh.x,2.))*exp(-pow(a.y*vSh.y,2.))*.45;
+          float g = (core+halo)*(1.-smoothstep(.82,1.,a.x))*(1.-smoothstep(.9,1.,a.y));
+          gl_FragColor = vec4(mix(vC, vec3(length(vC)), core*.25), g*fogF(vD)*uPow); }` });
+    const o = new THREE.Mesh(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // os feixes de dados: correm pelo chão e pelo teto para o fundo
+  { const N = 170;
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-.5,0,0, .5,0,0, -.5,1,0, .5,1,0],3));
+    g.setIndex([0,2,1, 2,3,1]);
+    const lane = new Float32Array(N*2), mv = new Float32Array(N*4), br = new Float32Array(N);
+    for(let i=0;i<N;i++){
+      const teto = rnd() < .3;
+      let x, y;
+      if(teto){ x = (rnd()*2-1)*.42; y = TY(CY) + (rnd()*2-1)*.3; }
+      else if(rnd() < .75){ x = TRILHOS[Math.floor(rnd()*TRILHOS.length)]; y = FY+.012; }
+      else { x = Math.round(((rnd()*2-1)*(W-.35))/.15)*.15; y = FY+.012; }
+      lane[i*2] = x; lane[i*2+1] = y;
+      mv[i*4] = rnd()*WRAP; mv[i*4+1] = 4 + rnd()*13; mv[i*4+2] = 1.2 + rnd()*6.5; mv[i*4+3] = .22 + rnd()*.18;
+      br[i] = (teto ? 1.15 : .9) * (.35 + rnd()*.65) * (rnd() < .14 ? 1.9 : 1);
+    }
+    g.setAttribute('iLane', new THREE.InstancedBufferAttribute(lane,2));
+    g.setAttribute('iMv', new THREE.InstancedBufferAttribute(mv,4));
+    g.setAttribute('iB', new THREE.InstancedBufferAttribute(br,1));
+    g.instanceCount = N;
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add, side:THREE.DoubleSide,
+      vertexShader:`attribute vec2 iLane; attribute vec4 iMv; attribute float iB; uniform float uT, uCamZ, uR; varying vec2 vUV; varying float vD, vA;
+        void main(){
+          float rel = mod(uCamZ + 2. - (iMv.x - uT*iMv.y), uR);
+          float zh = uCamZ + 2. - rel;
+          vec3 p = vec3(iLane.x + position.x*iMv.w, iLane.y, zh + position.y*iMv.z);
+          vec4 mv = viewMatrix*vec4(p,1.); vD = -mv.z;
+          vA = iB*smoothstep(uR, uR-22., rel)*smoothstep(0., 2.5, rel)*(iLane.y > 0. ? smoothstep(4., 14., -mv.z) : 1.);
+          vUV = position.xy; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`${FOG} varying vec2 vUV; varying float vD, vA;
+        void main(){ float ax = abs(vUV.x)*2.;
+          float core = exp(-ax*ax*70.); float halo = exp(-ax*ax*7.)*.3;
+          float along = pow(1.-vUV.y, 2.4)*smoothstep(0.,.025,vUV.y);
+          vec3 col = mix(vec3(0.,.77,.42), vec3(.85,1.,.92), core*along*.9);
+          gl_FragColor = vec4(col, (core+halo)*along*vA*fogF(vD)*uPow*1.6); }` });
+    const o = new THREE.Mesh(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // trilhos: linhas finas contínuas no chão, que acendem com a distância (a luz vem do fundo)
+  { const p = [], uv = [], ib = [], idx = []; let n = 0;
+    for(const x of TRILHOS){ const w = .045, b = .5 + rnd()*.5;
+      p.push(x-w,FY+.008,Z0, x+w,FY+.008,Z0, x-w,FY+.008,Z1, x+w,FY+.008,Z1); uv.push(0,0, 1,0, 0,1, 1,1); ib.push(b,b,b,b); idx.push(n,n+1,n+2, n+2,n+1,n+3); n += 4; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p,3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('aB', new THREE.Float32BufferAttribute(ib,1)); g.setIndex(idx);
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add, side:THREE.DoubleSide,
+      vertexShader:`attribute float aB; varying vec2 vUv; varying float vD, vB; void main(){ vUv = uv; vB = aB; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`${FOG} varying vec2 vUv; varying float vD, vB;
+        void main(){ float ax = abs(vUv.x-.5)*2.; float core = exp(-ax*ax*30.), halo = exp(-ax*ax*4.)*.25;
+          float far = .3 + smoothstep(2., 30., vD)*.7;
+          vec3 col = mix(vec3(0.,.77,.42), vec3(.8,1.,.9), core*far*.5);
+          gl_FragColor = vec4(col, (core+halo)*far*vB*.62*fogF(vD*.8)*uPow); }` });
+    const o = new THREE.Mesh(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // poeira no ar, pegando a luz
+  { const N = 420, p = [], a = [];
+    for(let i=0;i<N;i++){ p.push((rnd()*2-1)*(W-.2), FY + rnd()*(CY-FY), rnd()*WRAP); a.push(rnd(), rnd()); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p,3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(a,2));
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add,
+      vertexShader:`attribute vec2 aR; uniform float uT, uCamZ, uR, uPx, uFog, uPow; varying float vA;
+        void main(){
+          float rel = mod(uCamZ + 2. - position.z, uR);
+          vec3 p = vec3(position.x + sin(uT*.21 + aR.x*30.)*.25, position.y + sin(uT*.13 + aR.y*40.)*.18, uCamZ + 2. - rel);
+          vec4 mv = viewMatrix*vec4(p,1.); float d = max(-mv.z,.1);
+          float luz = pow(.5+.5*cos(p.z/4.*6.2831853), 6.)*smoothstep(0., 2.9, p.y) + .25;
+          vA = (.25 + aR.x*.6)*luz*exp(-uFog*uFog*d*d)*uPow*smoothstep(uR, uR-15., rel)*smoothstep(.0,1.5,rel);
+          gl_PointSize = clamp((.035 + aR.y*.04)*uPx/d, 1.5, 18.); gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`varying float vA; void main(){ float r = length(gl_PointCoord-.5)*2.; gl_FragColor = vec4(vec3(.75,1.,.86), exp(-r*r*4.)*vA); }` });
+    const o = new THREE.Points(g, m); o.frustumCulled = false; scene.add(o); }
+
+  // a luz no fim do corredor + o reflexo dela no chão + o flare anamórfico
+  const tex = (fn, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); return t; };
+  const radial = tex((g,w,h) => { const gr = g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+    gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.08,'rgba(200,255,225,.85)'); gr.addColorStop(.22,'rgba(0,196,106,.45)'); gr.addColorStop(.5,'rgba(0,120,64,.12)'); gr.addColorStop(1,'rgba(0,60,30,0)');
+    g.fillStyle = gr; g.fillRect(0,0,w,h); }, 256, 256);
+  const flareT = tex((g,w,h) => { const gr = g.createLinearGradient(0,0,w,0);
+    gr.addColorStop(0,'rgba(0,196,106,0)'); gr.addColorStop(.35,'rgba(0,196,106,.25)'); gr.addColorStop(.5,'rgba(220,255,235,1)'); gr.addColorStop(.65,'rgba(0,196,106,.25)'); gr.addColorStop(1,'rgba(0,196,106,0)');
+    g.fillStyle = gr; g.fillRect(0,0,w,h);
+    g.globalCompositeOperation = 'destination-in'; const v = g.createLinearGradient(0,0,0,h); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(.5,'rgba(0,0,0,1)'); v.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(0,0,w,h); }, 512, 32);
+  const sprite = (map, color, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false, fog:false })); s.renderOrder = -1; scene.add(s); return s; };
+  const fim = sprite(radial, 0xffffff, .85), miolo = sprite(radial, 0xd8ffe8, .9), flare = sprite(flareT, 0xffffff, .5), reflexo = sprite(radial, 0x00c46a, .35);
+  const sheen = new THREE.Mesh(new THREE.PlaneGeometry(2*W, 70), new THREE.ShaderMaterial({ uniforms:U, ...add,
+    vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`uniform float uPow; varying vec2 vUv; void main(){ float ax = abs(vUv.x-.5)*2.; float a = pow(vUv.y, 2.6)*exp(-ax*ax*2.5)*(1.-smoothstep(.93,1.,vUv.y)); gl_FragColor = vec4(vec3(0.,.77,.42), a*.32*uPow); }` }));
+  sheen.rotation.x = -Math.PI/2; sheen.frustumCulled = false; scene.add(sheen);
+
+  // fachos de luz sob os painéis do teto (o volume no ar)
+  { const p = [], uv = [], idx = []; let n = 0;
+    for(let z=Z0-2; z>Z1; z-=4){ if(Math.abs(z % 4) > .01) continue;
+      const yt = CY-.05, yb = FY+.02, wt = .9, wb = 1.9;
+      p.push(-wt,yt,z, wt,yt,z, -wb,yb,z, wb,yb,z); uv.push(0,1, 1,1, 0,0, 1,0); idx.push(n,n+1,n+2, n+2,n+1,n+3); n += 4; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p,3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx);
+    const m = new THREE.ShaderMaterial({ uniforms:U, ...add, side:THREE.DoubleSide,
+      vertexShader:`varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader:`${FOG} varying vec2 vUv; varying float vD;
+        void main(){ float ax = abs(vUv.x-.5)*2.; float a = exp(-ax*ax*3.)*pow(vUv.y, 2.2)*.085;
+          a *= smoothstep(1.2, 6., vD)*fogF(vD)*uPow; gl_FragColor = vec4(vec3(.55,1.,.78), a); }` });
+    const o = new THREE.Mesh(g, m); o.frustumCulled = false; scene.add(o); }
+
+  /* o laço */
+  let w = 0, h = 0;
+  /* o enquadramento largo: a "janela" da C é o retângulo do .hud (a faixa 5 no computador, o bloco
+     do cartão no celular). A escala da lente sai dela (a mesma da C: 54° ou 60° na vertical) e o ponto
+     de fuga fica no centro dela; o resto do canvas é a mesma câmera vista mais aberta (setViewOffset),
+     sem distorcer o corredor nem mudar o tamanho dele na direita. */
+  function tamanho(){
+    const r = host.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+    R.setSize(w, h, false);
+    const j = hud.getBoundingClientRect();
+    const jw = Math.max(1, j.width), jh = Math.max(1, j.height);
+    const fovJ = jw/jh < .8 ? 60 : 54;
+    const f = jh / (2*Math.tan(fovJ*Math.PI/360));          // pixels por unidade a 1 de distância
+    const fx = Math.min(w, Math.max(0, j.left - r.left + jw/2)), fy = Math.min(h, Math.max(0, j.top - r.top + jh/2));
+    const FW = 2*Math.max(fx, w - fx), FH = 2*Math.max(fy, h - fy);
+    cam.aspect = FW/FH; cam.fov = 2*Math.atan(FH/(2*f))*180/Math.PI;
+    cam.setViewOffset(FW, FH, FW/2 - fx, FH/2 - fy, w, h);
+    cam.updateProjectionMatrix();
+    U.uPx.value = f*PR;
+  }
+  let t = 0, camZ = 0, boost = 0, alvo = 0, last = performance.now(), raf = 0, rodando = false, visivel = true, pausadaPelaPessoa = false;
+  function pose(){
+    cam.position.set(Math.sin(t*.21)*.14, -.12 + Math.cos(t*.17)*.06, camZ);
+    cam.lookAt(Math.sin(t*.21)*.05, .12, camZ - 30);
+    cam.rotation.z += Math.sin(t*.13)*.01;
+    const zf = camZ - 58;
+    fim.position.set(0, .15, zf); fim.scale.set(30, 30, 1);
+    miolo.position.set(0, .15, zf); miolo.scale.set(5.5, 5.5, 1);
+    flare.position.set(0, .15, zf); flare.scale.set(70, 1.3, 1);
+    reflexo.position.set(0, 2*FY - .15 + 1.2, zf + 6); reflexo.scale.set(26, 7, 1);
+    sheen.position.set(0, FY + .008, camZ - 38);
+    U.uCamZ.value = camZ; U.uT.value = t;
+  }
+  function render(){ pose(); R.render(scene, cam); }
+  function frame(now){
+    const dt = Math.min(.05, (now - last)/1000); last = now; t += dt;
+    alvo *= Math.pow(.25, dt); boost += (alvo - boost)*Math.min(1, dt*3);
+    camZ -= dt*(1.25 + boost*5.5); if(camZ < -WRAP) camZ += WRAP;
+    if(U.uPow.value < 1){ const k = Math.min(1, t/1.8); U.uPow.value = k < 1 ? k*k*(.86 + .14*Math.sin(t*47.)) : 1; }
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+  function liga(){ if(rodando || reduz() || pausadaPelaPessoa) return; rodando = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function desliga(){ rodando = false; cancelAnimationFrame(raf); }
+  function parado(){ desliga(); t = 9.3; camZ = -13.2; U.uPow.value = 1; render(); }   // o quadro parado (reduzir movimento)
+  tamanho();
+  let ly = window.scrollY;
+  window.addEventListener('scroll', () => { const y = window.scrollY; if(!reduz()) alvo = Math.min(1, alvo + Math.abs(y - ly)/380); ly = y; }, {passive:true});
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; visivel && !document.hidden ? liga() : desliga(); }).observe(host);
+  document.addEventListener('visibilitychange', () => { document.hidden ? desliga() : (visivel && liga()); });
+  mqReduz.addEventListener && mqReduz.addEventListener('change', () => { reduz() ? parado() : (visivel && !document.hidden && liga()); });
+  if(reduz()) parado(); else liga();
+  const ro = new ResizeObserver(() => { tamanho(); if(!rodando) render(); }); ro.observe(host); ro.observe(hud);
+  /* a pausa do fundo vivo: quem pausa, pausa de verdade, até soltar */
+  window.__cena = { pausa: () => { pausadaPelaPessoa = true; desliga(); }, toca: () => { pausadaPelaPessoa = false; visivel && !document.hidden && liga(); } };
+  if (window.__cenaPausadaAntes) window.__cena.pausa();
+}
+
+/* ───── o carregador da cena: só no computador, com WebGL, sem pedir menos movimento nem economia de dados, e depois da carga ───── */
+(function carregaCena(){
+  var host = document.getElementById('cena'); if (!host) return;
+  var sd = navigator.connection && navigator.connection.saveData;
+  var gl = ('WebGLRenderingContext' in window);
+  if (!matchMedia('(min-width:768px)').matches || sd || !gl || mqReduz.matches) { host.classList.add('so-poster'); return; }
+  var bp = document.querySelector('.cena-pausa');
+  if (bp) { bp.hidden = false; bp.addEventListener('click', function(){
+    var pausar = bp.getAttribute('aria-pressed') !== 'true';
+    bp.setAttribute('aria-pressed', String(pausar)); bp.querySelector('.sr').textContent = pausar ? 'Tocar a cena' : 'Pausar a cena';
+    if (window.__cena) { pausar ? window.__cena.pausa() : window.__cena.toca(); } else { window.__cenaPausadaAntes = pausar; } }); }
+  function vai(){
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = function(){ cena(); };
+    sc.onerror = function(){ host.classList.add('so-poster'); };
+    document.head.appendChild(sc);
+  }
+  var depois = function(){ ('requestIdleCallback' in window) ? requestIdleCallback(vai, {timeout: 1200}) : setTimeout(vai, 300); };
+  if (document.readyState === 'complete') depois(); else addEventListener('load', depois);
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de IA para WhatsApp e automação · Neo Software</title>
+<meta name="description" content="Agente de IA para WhatsApp e automação de processos, ligados ao seu sistema quando ele permite, da casa do TalkerHub: cerca de 1.400 respostas num dia.">
+<link rel="canonical" href="https://www.neosoftware.com.br/automacao-de-processos">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#050706">
+
+<!-- os ícones: os mesmos da home (PNG e ICO, nas URLs que o site no ar já usa) -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+
+<!-- a prévia do link: o og:title igual ao title, a imagem da casa (og-neo.jpg) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neo Software">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.neosoftware.com.br/automacao-de-processos">
+<meta property="og:title" content="Agente de IA para WhatsApp e automação · Neo Software">
+<meta property="og:description" content="Agente de IA para WhatsApp e automação de processos, ligados ao seu sistema quando ele permite, da casa do TalkerHub: cerca de 1.400 respostas num dia.">
+<meta property="og:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corredor de servidores em verde, com dados correndo pelo chão e pelo teto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agente de IA para WhatsApp e automação · Neo Software">
+<meta name="twitter:description" content="Agente de IA para WhatsApp e automação de processos, ligados ao seu sistema quando ele permite, da casa do TalkerHub: cerca de 1.400 respostas num dia.">
+<meta name="twitter:image" content="https://www.neosoftware.com.br/assets/og-neo.jpg">
+<!-- As letras: as da home (Archivo no display, JetBrains Mono nos rótulos, Manrope no texto), servidas pelo site. -->
+<link rel="preload" href="/assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url("/assets/fontes/archivo.woff2") format("woff2");font-weight:400 700;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/fontes/manrope.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/assets/fontes/jetbrains-mono.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+.no-js .ilha-menu{display:none}
+</style>
+<style>
+/* A página do agente de IA (/automacao-de-processos): o sistema da home (home.src.html), em escala de página de serviço.
+   Sem 3D: o único fundo vivo do site fica na home; aqui a cena é o pôster parado. */
+:root{
+  --neo-breu:#050706; --neo-grafite:#0b0f0c; --neo-grafite-2:#141a16;
+  --neo-osso:#edefec; --neo-nevoa:#b0b7b2; --neo-cinza:#7f8981; --neo-cinza-linha:#6b746d;
+  --neo-esmeralda:#00c46a; --neo-esmeralda-funda:#04220f;
+  --fio:rgb(237 239 236 / .08);
+  --fio-forte:rgb(237 239 236 / .16);
+  --apagado:#646c66;            /* 2ª linha do título: 3,6:1 sobre o breu (display grande) */
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-texto:"Manrope",system-ui,sans-serif;
+  --topo:88px;
+  --fundo-papel:var(--neo-breu);
+  --fundo-faixa:#080b09;          /* o degrau da faixa de console (PARTITURA-FUNDOS.md) */
+  --fundo-sala:var(--neo-esmeralda-funda);
+  --fundo-fecho:var(--neo-grafite);
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); --trilho:64px;
+  /* a 1ª dobra de página de serviço: menor que a da home, para a dobra 2 aparecer na 1ª tela */
+  --hero-h:clamp(600px, calc(100svh - 140px), 780px);
+  --sai:cubic-bezier(.16,1,.3,1);
+  /* os canais das cores que entram com alfa (o componente lê rgb(var(--rgb-*) / a)) e as cores da cena parada */
+  --rgb-osso:237 239 236; --rgb-breu:5 7 6; --rgb-grafite:11 15 12; --rgb-funda:4 34 15; --rgb-esmeralda:0 196 106; --rgb-sombra:0 0 0; --rgb-luz:255 255 255;
+  --cena-luz:#0b3a22; --cena-meio:#04140b; --cena-fundo:#020604;
+  --scan:linear-gradient(rgb(18 16 16 / 0) 50%,rgb(0 0 0 / .22) 50%),linear-gradient(90deg,rgb(255 0 0 / .05),rgb(0 255 0 / .02),rgb(0 0 255 / .05));
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--neo-breu);color:var(--neo-nevoa);font-family:var(--f-texto);min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{ /* a grade fixa do chassi, quase invisível */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgb(var(--rgb-osso) / .022) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--rgb-osso) / .022) 1px,transparent 1px);
+  background-size:64px 64px}
+::selection{background:var(--neo-esmeralda);color:var(--neo-breu)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pula:focus{position:fixed;z-index:60;left:16px;top:16px;width:auto;height:auto;clip:auto;overflow:visible;display:flex;align-items:center;min-height:44px;padding:0 18px;background:var(--neo-osso);color:var(--neo-breu);font:600 14px/1 var(--f-texto);outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+
+/* ───────── o chassi (o da home) ───────── */
+.chassi{position:relative;z-index:1;display:flex}
+.trilho{width:var(--trilho);flex:none;border-right:1px solid var(--fio);background:var(--neo-breu);display:flex;flex-direction:column;align-items:center;padding:128px 0 48px;gap:40px}
+.trilho span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 12px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-cinza);white-space:nowrap}
+.trilho span b{font-weight:400;color:var(--neo-esmeralda)}
+.trilho i{width:1px;height:96px;background:var(--fio-forte)}
+.conteudo{flex:1;min-width:0;display:flex;flex-direction:column}
+
+/* ───────── a 1ª dobra: o texto na faixa 7 e a cena parada por trás de tudo ───────── */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:7fr 5fr;grid-template-rows:minmax(var(--hero-h),auto);min-height:var(--hero-h);border-bottom:1px solid var(--fio);background:var(--neo-breu)}
+.hero-txt{grid-area:1/1;position:relative;z-index:1;background:transparent;padding:112px 64px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-width:0}
+.mira{position:absolute;width:16px;height:16px;pointer-events:none}
+.mira.tl{top:32px;left:32px;border-left:1px solid var(--neo-cinza-linha);border-top:1px solid var(--neo-cinza-linha)}
+.mira.br{bottom:32px;right:32px;border-right:1px solid var(--neo-cinza-linha);border-bottom:1px solid var(--neo-cinza-linha)}
+.rotulo{margin:0;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--neo-esmeralda)}
+.bloco{display:flex;flex-direction:column;gap:28px}
+.bloco .rotulo{margin-bottom:-8px}  /* o rótulo colado ao h1, logo acima (ESTRATEGIA §2) */
+h1{margin:0;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(40px,4vw,62px);line-height:.95;letter-spacing:-.026em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+h1 span{display:block}
+h1 .l2{color:var(--apagado)}
+.apoio{margin:0;max-width:34rem;padding-left:16px;border-left:2px solid var(--neo-esmeralda);font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.acao{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:16px;padding:18px 32px;background:var(--neo-osso);color:var(--neo-breu);font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s var(--sai),color .25s var(--sai)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:hover,.btn:focus-visible{background:var(--neo-esmeralda);color:var(--neo-breu)}
+.btn:focus-visible{outline-offset:10px}
+.btn .c{position:absolute;width:8px;height:8px;opacity:0;pointer-events:none;transition:opacity .2s var(--sai)}
+.btn .c1{top:-7px;left:-7px;border-top:1px solid var(--neo-esmeralda);border-left:1px solid var(--neo-esmeralda)}
+.btn .c2{top:-7px;right:-7px;border-top:1px solid var(--neo-esmeralda);border-right:1px solid var(--neo-esmeralda)}
+.btn .c3{bottom:-7px;left:-7px;border-bottom:1px solid var(--neo-esmeralda);border-left:1px solid var(--neo-esmeralda)}
+.btn .c4{bottom:-7px;right:-7px;border-bottom:1px solid var(--neo-esmeralda);border-right:1px solid var(--neo-esmeralda)}
+.btn:hover .c,.btn:focus-visible .c{opacity:1}
+.nota{margin:0;font:500 13px/1.4 var(--f-texto);color:var(--neo-cinza)}
+
+/* a trilha: "Início · Automação de processos" (o separador mora no CSS; o leitor de tela lê a lista) */
+.trilha ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:500 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-cinza)}
+.trilha li{display:flex;align-items:center;gap:10px}
+.trilha li+li::before{content:"·";color:var(--neo-cinza-linha)}
+.trilha a{position:relative;color:var(--neo-nevoa);text-decoration:underline;text-decoration-color:var(--fio-forte);text-underline-offset:5px;transition:color .2s var(--sai),text-decoration-color .2s var(--sai)}
+.trilha a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}
+.trilha a:hover{color:var(--neo-osso);text-decoration-color:var(--neo-esmeralda)}
+.trilha [aria-current]{color:var(--neo-osso)}
+
+/* a cena: o pôster da home, parado (no celular, o recorte em pé) */
+.cena{grid-area:1/1/2/3;position:relative;z-index:0;overflow:hidden;min-width:0;
+  background:radial-gradient(34% 45% at 79% 48%,var(--cena-luz) 0%,var(--cena-meio) 45%,var(--cena-fundo) 100%)}
+.cena-poster{position:absolute;inset:0;z-index:0}
+.cena-poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* o véu: vem do Breu na esquerda (forte atrás do texto) e se abre para a direita */
+.cena .veu{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(52% 62% at 28% 50%,rgb(var(--rgb-breu) / .85) 0%,rgb(var(--rgb-breu) / .85) 55%,rgb(var(--rgb-breu) / 0) 100%),
+    linear-gradient(90deg,rgb(var(--rgb-breu) / .8) 0%,rgb(var(--rgb-breu) / .74) 40%,rgb(var(--rgb-breu) / .66) 50%,rgb(var(--rgb-breu) / .42) 58%,rgb(var(--rgb-breu) / .14) 66%,rgb(var(--rgb-breu) / 0) 74%)}
+.cena .scan{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:var(--scan);
+  background-size:100% 2px,3px 100%}
+.cena .vinheta{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(70% 95% at 79% 50%,transparent 50%,rgb(var(--rgb-sombra) / .5) 100%)}
+.cena .grao{position:absolute;inset:-50%;pointer-events:none;z-index:2;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hud{grid-area:1/2;position:relative;z-index:2;min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.hud-pe{display:flex;justify-content:flex-end;align-items:flex-end;gap:16px}
+.tele{pointer-events:auto;width:288px;flex:none;background:var(--neo-breu);border:1px solid rgb(var(--rgb-osso) / .16);padding:16px;
+  box-shadow:0 1px 2px rgb(var(--rgb-sombra) / .5),0 18px 48px -12px rgb(var(--rgb-sombra) / .8)}
+.tele-cab{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--fio)}
+.tele-cab span{font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;color:var(--neo-osso)}
+.tele-cab i{width:6px;height:6px;background:var(--neo-esmeralda)}
+.tele-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 12px/1.3 var(--f-mono);color:var(--neo-cinza);text-transform:uppercase;letter-spacing:.02em}
+.tele-l + .tele-l{margin-top:10px}
+.tele-l b{font-weight:500;color:var(--neo-osso);white-space:nowrap}
+.tele a{position:relative;display:block;width:max-content;margin:16px 0 0 auto;font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--neo-esmeralda);text-decoration:underline;text-underline-offset:4px;transition:color .2s var(--sai)}
+.tele a:hover{color:var(--neo-osso)}
+.tele a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+
+/* ───────── a faixa de console (o cabeçalho de cada dobra) e as colunas (a 2ª dobra da home) ───────── */
+.oferta{position:relative;isolation:isolate;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.oferta-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:48px;border-top:1px solid var(--fio);
+  background:var(--grao) 0 0/240px 240px,var(--fundo-faixa)}
+.oferta-cab .rotulo{margin-bottom:24px}
+.oferta h2,.roda h2,.fluxo h2,.caminho h2,.duvidas h2{margin:0 0 16px;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(28px,2.7vw,40px);line-height:1;letter-spacing:-.022em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.oferta h2 span,.roda h2 span,.fluxo h2 span,.caminho h2 span,.duvidas h2 span{display:block}
+.oferta h2 .l2,.roda h2 .l2,.fluxo h2 .l2,.caminho h2 .l2,.duvidas h2 .l2{color:var(--apagado)}
+.cab-link{position:relative;flex:none;display:inline-flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--fio-forte);font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.14em;text-transform:uppercase;color:var(--neo-nevoa);transition:color .2s var(--sai),border-color .2s var(--sai)}
+.cab-link::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;transform:translateY(-50%)}
+.cab-link:hover{color:var(--neo-osso);border-color:var(--neo-esmeralda)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fio)}
+.col{position:relative;min-width:0;padding:32px;display:flex;flex-direction:column;border-right:1px solid var(--fio);transition:background-color .3s var(--sai);scroll-margin-top:calc(var(--topo) + 16px)}
+.col:last-child{border-right:0}
+.col-acao:hover{background:rgb(var(--rgb-grafite) / .7)}
+.col-topo{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.etq{align-self:flex-start;padding:5px 8px;border:1px solid var(--fio-forte);font:400 12px/1 var(--f-mono);letter-spacing:.06em;color:var(--neo-cinza)}
+.col-ico{width:20px;height:20px;flex:none;color:var(--neo-cinza);transition:color .3s var(--sai)}
+.col-acao:hover .col-ico{color:var(--neo-esmeralda)}
+.col h3{margin:0 0 14px;font:560 19px/1.15 var(--f-display);font-stretch:106%;letter-spacing:-.01em;text-transform:uppercase;color:var(--neo-osso)}
+.col p{margin:0;font:500 14px/1.5 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.col .quando{position:relative;margin:0;padding-left:12px;font:500 15px/1.6 var(--f-texto);color:var(--neo-osso)}
+.col .quando::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--neo-esmeralda);transform-origin:top}
+.col-pe{margin-top:auto;padding-top:32px}
+.fio{display:block;height:1px;background:var(--fio-forte);transform-origin:left;transition:background-color .5s var(--sai)}
+.col-pe .fio{margin-bottom:16px}
+.col-acao:hover .fio{background:var(--neo-esmeralda)}
+.col-n{display:block;font:500 12px/1 var(--f-mono);letter-spacing:.1em;color:var(--neo-cinza)}
+.col-n b{font-weight:500;color:var(--neo-osso)}
+/* o fio do alto: aceso no caminho B; no cartão com ação, acende com o mouse ou o foco */
+.col::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--neo-esmeralda);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--sai)}
+.col-acao:hover::before,.col-acao:focus-within::before{transform:scaleX(1)}
+.como .col{min-height:300px}
+
+/* ───────── a 3ª dobra: a sala verde (a prova, o clímax) ─────────
+   A sala da home: a Esmeralda funda, a luz de cima e o grão numa camada só (o ::before), a costura que chega antes
+   (o ::after da dobra de cima) e a que se desfaz depois (a faixa da 4ª dobra). Os tokens de cinza sobem para passar no verde. */
+.roda{position:relative;isolation:isolate;background:var(--fundo-sala);--neo-cinza:#a3aea6;--apagado:#7d8a80;--fio:rgb(var(--rgb-osso) / .1);--fio-forte:rgb(var(--rgb-osso) / .2);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.roda .oferta-cab{border-top:0;background:transparent}
+.oferta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgb(var(--rgb-funda) / 0) 0%,rgb(var(--rgb-funda) / .18) 35%,rgb(var(--rgb-funda) / .5) 75%,rgb(var(--rgb-funda) / .7) 100%)}
+.roda::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62% 46% at 50% 0%,rgb(var(--rgb-esmeralda) / .13),transparent 72%),var(--grao) 0 0/240px 240px}
+.roda-meta{flex:none;display:flex;align-items:flex-end;gap:32px;margin:0}
+.roda-meta div{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.roda-meta dt{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-cinza)}
+.roda-meta dd{margin:0;display:flex;align-items:center;gap:8px;min-height:28px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.roda-meta .caixa{padding:7px 9px;background:var(--neo-grafite);border:1px solid var(--fio-forte);color:var(--neo-osso);letter-spacing:.04em}
+.roda-meta .ok{color:var(--neo-esmeralda)}
+.roda-meta .ok i{width:6px;height:6px;flex:none;background:currentColor}
+
+/* a sala por dentro: à esquerda o placar do dia, à direita a página do TalkerHub e a conversa de exemplo */
+.pico{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-top:1px solid var(--fio)}
+.rb{position:relative;min-width:0;display:flex;flex-direction:column}
+.pico-a{isolation:isolate;padding:48px;border-right:1px solid var(--fio)}
+.pico-a::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--fio) 1px,transparent 1px),linear-gradient(90deg,var(--fio) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(70% 70% at 30% 35%,rgb(var(--rgb-sombra) / .6) 20%,transparent 100%);mask-image:radial-gradient(70% 70% at 30% 35%,rgb(var(--rgb-sombra) / .6) 20%,transparent 100%)}
+.pico-b{padding:48px;justify-content:center}
+.placar{margin:0;display:grid;gap:24px}
+.placar div{display:flex;flex-direction:column;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--fio)}
+.placar dt{font:500 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--neo-cinza)}
+.placar dd{margin:0;font-family:var(--f-display);font-weight:560;font-stretch:104%;font-size:clamp(64px,6.4vw,100px);line-height:.86;letter-spacing:-.035em;color:var(--neo-osso);font-variant-numeric:tabular-nums;white-space:nowrap}
+.placar .pre{color:var(--apagado)}
+.pico-txt{margin:32px 0 0;max-width:34rem;font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.pico-erro{margin:16px 0 0;max-width:34rem;padding-left:14px;border-left:2px solid var(--neo-esmeralda);font:500 16px/1.6 var(--f-texto);color:var(--neo-osso);text-wrap:pretty}
+.rb-pe{margin-top:auto;padding-top:40px}
+.rb-pe .fio{margin-bottom:8px}
+.rb-cta{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.14em;text-transform:uppercase;color:var(--neo-osso);transition:color .2s var(--sai)}
+.rb-cta svg{width:16px;height:16px;flex:none}
+.etq.up{text-transform:uppercase}
+
+/* a página do TalkerHub numa moldura de navegador, com a conversa aberta sobre o canto de baixo (a .th-vis da home) */
+.th-vis{display:flex;flex-direction:column;min-width:0}
+.moldura{min-width:0;background:var(--neo-grafite);border:1px solid var(--fio-forte)}
+.moldura-barra{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--fio-forte)}
+.moldura-barra i{width:6px;height:6px;flex:none;background:var(--fio-forte)}
+.moldura-barra span{min-width:0;margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1 var(--f-mono);letter-spacing:.02em;color:var(--neo-cinza)}
+.moldura-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.moldura-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.moldura-img::after{content:"";position:absolute;inset:0;background:var(--neo-breu);opacity:.22;pointer-events:none}
+.th-vis .chat{position:relative;z-index:1;align-self:flex-end;width:min(100%,330px);margin:-104px -20px 0 0}
+.th-vis .chat .chat-log{gap:10px;padding:14px 12px 16px}
+.th-vis .chat .msg p{font-size:12.5px;padding:7px 10px}
+.chat{min-width:0;background:var(--neo-breu);border:1px solid var(--fio-forte);box-shadow:0 1px 2px rgb(var(--rgb-sombra) / .4),0 24px 48px -24px rgb(var(--rgb-sombra) / .7)}
+.chat-cab{margin:0;display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--fio);font:500 12px/1.35 var(--f-mono);letter-spacing:.02em;text-transform:uppercase;color:var(--neo-cinza)}
+.chat-log{display:flex;flex-direction:column;gap:12px;padding:16px 14px 18px}
+.msg{position:relative;max-width:88%;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.msg .quem{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--neo-cinza)}
+.msg p{margin:0;padding:8px 11px;background:var(--neo-grafite-2);border:1px solid var(--fio);font:500 13px/1.45 var(--f-texto);color:var(--neo-osso)}
+.msg.ia{align-self:flex-end;align-items:flex-end}
+.msg.ia p{background:var(--neo-esmeralda-funda);border-color:color-mix(in srgb,var(--neo-esmeralda) 28%,transparent)}
+.msg.sis{align-self:center;max-width:none;margin-top:4px}
+.msg.sis span{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--neo-esmeralda) 28%,transparent);background:color-mix(in srgb,var(--neo-esmeralda) 6%,transparent);font:500 12px/1.25 var(--f-mono);letter-spacing:0;color:var(--neo-esmeralda);text-align:center}
+.dig{position:absolute;right:0;bottom:0;display:flex;gap:4px;padding:12px 11px;border:1px solid color-mix(in srgb,var(--neo-esmeralda) 28%,transparent);visibility:hidden;opacity:0;pointer-events:none}
+.dig i{width:4px;height:4px;background:var(--neo-esmeralda)}
+@media (hover:hover){.rb-cta:hover{color:var(--neo-esmeralda)}}
+
+/* ───────── a 4ª dobra: o dado entra uma vez ─────────
+   O papel com o grão; a faixa de console recebe o verde que se desfaz da sala (a costura de saída da home).
+   À esquerda o texto; à direita o mapa: 3 caixas sobre um trilho, e o fio de luz que passa uma vez por ele. */
+.fluxo{position:relative;isolation:isolate;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.fluxo .oferta-cab{border-top:0;background:linear-gradient(180deg,rgb(var(--rgb-funda) / .62) 0%,rgb(var(--rgb-funda) / .32) 30%,rgb(var(--rgb-funda) / .1) 62%,rgb(var(--rgb-funda) / 0) 92%),var(--grao) 0 0/240px 240px,var(--fundo-faixa)}
+.dado{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--fio)}
+.dado-txt{display:flex;flex-direction:column;gap:32px;padding:56px 48px;border-right:1px solid var(--fio)}
+.dado-p{margin:0;max-width:31rem;font:500 18px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.dado-p strong{font-weight:600;color:var(--neo-osso)}
+.dado-link{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;min-height:44px;max-width:100%;font:600 15px/1.4 var(--f-texto);color:var(--neo-esmeralda);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .2s var(--sai)}
+.dado-link em{font-style:normal}
+.dado-link span{flex:none}
+.dado-link:hover{color:var(--neo-osso)}
+.mapa{position:relative;isolation:isolate;margin:0;padding:72px 48px 96px;background:var(--neo-grafite);display:flex;align-items:center}
+.mapa::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--fio) 1px,transparent 1px),linear-gradient(90deg,var(--fio) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 50%,rgb(var(--rgb-sombra) / .7) 20%,transparent 100%);mask-image:radial-gradient(60% 70% at 50% 50%,rgb(var(--rgb-sombra) / .7) 20%,transparent 100%)}
+.nos{--vao:56px;--desce:36px;position:relative;list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,5fr);gap:var(--vao)}
+.no{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;min-height:180px;padding:48px 18px 18px;background:var(--neo-breu);border:1px solid var(--fio-forte);transition:border-color .5s var(--sai)}
+.no .etq.canto{position:absolute;top:0;left:0;padding:7px 10px;background:var(--neo-breu);border-width:0 1px 1px 0;text-transform:uppercase}
+.no svg{width:24px;height:24px;flex:none;color:var(--neo-esmeralda)}
+.no b{font:560 16px/1.2 var(--f-display);font-stretch:106%;letter-spacing:-.005em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.no small{margin-top:auto;font:500 15px/1.5 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+/* o trilho: cada caixa desce um toco até ele, e cada trecho vai do toco de uma caixa ao da seguinte */
+.no::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:var(--desce);margin-left:-1px;background:var(--fio-forte);transition:background-color .5s var(--sai)}
+.seg{position:absolute;left:50%;top:calc(100% + var(--desce) - 1px);width:calc(90% + var(--vao));height:2px;background:var(--fio-forte);overflow:hidden;transition:background-color .5s var(--sai)}
+.seg::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--neo-esmeralda) 75%,var(--neo-osso))}
+.no-2 .seg{width:calc(112.5% + var(--vao))}  /* as colunas 5 · 4 · 5: do centro da 1ª ao da 2ª, 0,9 da 1ª; da 2ª à 3ª, 1,125 da 2ª */
+.no-2,.no-2 .etq.canto{background:var(--neo-esmeralda-funda)}
+.no-2{border-color:color-mix(in srgb,var(--neo-esmeralda) 32%,transparent)}
+.no-3{border-color:color-mix(in srgb,var(--neo-esmeralda) 45%,transparent)}
+
+/* ───────── a 5ª dobra: os dois caminhos, lado a lado ───────── */
+.caminho{position:relative;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.dois{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--fio)}
+.dois .col{padding:40px 48px}
+.dois .col:first-child{border-right:1px solid var(--fio)}
+.dois .col h3{font-size:22px;margin-bottom:16px;text-wrap:balance}
+.dois .col p{font-size:16px;line-height:1.6;max-width:32rem}
+.dois .cam-b .etq{color:var(--neo-esmeralda);border-color:color-mix(in srgb,var(--neo-esmeralda) 40%,transparent)}
+.dois .cam-b::before{transform:scaleX(1)}
+.ou{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-50%);background:var(--neo-breu);border:1px solid var(--fio-forte);font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-nevoa)}
+.ficha{margin:28px 0 0;max-width:32rem}
+.ficha div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--fio)}
+.ficha div:last-child{border-bottom:1px solid var(--fio)}
+.ficha dt{font:500 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--neo-cinza)}
+.ficha dd{margin:0;font:500 13px/1.3 var(--f-mono);color:var(--neo-osso);text-align:right}
+.dois .col-pe{padding-top:28px}
+
+/* ───────── a 6ª dobra: dúvidas (o componente da home) ───────── */
+.duvidas{position:relative;background:var(--grao) 0 0/240px 240px,var(--fundo-papel);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.duvidas-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:72px;padding:96px 48px 112px}
+.duvidas-cab{align-self:start;position:sticky;top:calc(var(--topo) + 48px)}
+.duvidas-cab .rotulo{margin-bottom:24px}
+.duv-cta{max-width:22rem;margin-top:40px}
+.duv-cta p{margin:0 0 20px;font:500 15px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+.duv-cta .fio{margin-bottom:8px}
+.duv-r a{color:var(--neo-osso);text-decoration:underline;text-decoration-color:var(--fio-forte);text-underline-offset:4px;transition:color .2s var(--sai),text-decoration-color .2s var(--sai)}
+.duv-r a:hover,.duv-r a:focus-visible{color:var(--neo-esmeralda);text-decoration-color:var(--neo-esmeralda)}
+.duv{padding:4px 0;border-bottom:1px solid var(--fio-forte)}
+.duv:first-child{border-top:1px solid var(--fio-forte)}
+.duv summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;padding:18px 0;scroll-margin-top:calc(var(--topo) + 16px);scroll-margin-bottom:16px;cursor:pointer;list-style:none;font:600 17px/1.4 var(--f-texto);color:var(--neo-osso);text-wrap:pretty}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:4px}
+.duv-mais{position:relative;flex:none;width:14px;height:14px;color:var(--neo-cinza);transition:color .2s var(--sai)}
+.duv-mais::before,.duv-mais::after{content:"";position:absolute;background:currentColor}
+.duv-mais::before{left:0;right:0;top:6px;height:2px}
+.duv-mais::after{top:0;bottom:0;left:6px;width:2px}
+.duv[open] .duv-mais{color:var(--neo-esmeralda)}
+.duv[open] .duv-mais::after{transform:scaleY(0)}
+.duv-r{max-width:60ch;padding:0 56px 22px 0}
+.duv-r p{margin:0;font:500 15px/1.65 var(--f-texto);color:var(--neo-nevoa);text-wrap:pretty}
+@media (hover:hover){.duv summary:hover .duv-mais{color:var(--neo-esmeralda)}.duv summary{transition:color .2s var(--sai)}.duv summary:hover{color:var(--neo-esmeralda)}}
+@media (prefers-reduced-motion:no-preference){
+  .duv[open] .duv-r{transition:opacity .3s var(--sai),transform .3s var(--sai)}
+  @starting-style{.duv[open] .duv-r{opacity:0;transform:translateY(-8px)}}
+  .duv-mais::after{transition:transform .3s var(--sai)}
+}
+
+/* ───────── a 7ª dobra: o fecho (o da home, com a cena parada) ───────── */
+.fecho{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:128px 32px 112px;text-align:center;background:var(--neo-breu);border-bottom:1px solid var(--fio);scroll-margin-top:var(--topo)}
+.fecho-halo{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fecho-halo img{position:absolute;left:0;top:0;display:block;width:100%;height:142%;object-fit:cover;object-position:50% 50%;opacity:.62}
+.fecho-halo::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 40% at 50% 34%,rgb(var(--rgb-breu) / .86) 0%,rgb(var(--rgb-breu) / .55) 62%,rgb(var(--rgb-breu) / .2) 100%),
+  linear-gradient(180deg,var(--neo-breu) 0%,rgb(var(--rgb-breu) / 0) 18%,rgb(var(--rgb-breu) / 0) 72%,var(--neo-breu) 100%)}
+.fecho-cont{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.fecho-selo{display:flex;align-items:center;gap:16px;margin:0 0 44px}
+.fecho-selo .ln{width:48px;height:1px;background:var(--fio-forte)}
+.fecho-selo .cx{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:color-mix(in srgb,var(--neo-grafite) 85%,transparent);border:1px solid var(--fio-forte);font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-nevoa)}
+.fecho-selo .cx i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.fecho h2{margin:0 0 32px;max-width:15em;font-family:var(--f-display);font-weight:560;font-stretch:96%;font-size:clamp(44px,5.2vw,78px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase;color:var(--neo-osso);text-wrap:balance}
+.fecho h2 span{display:block}
+.fecho h2 .l2{color:var(--neo-cinza)} /* sobre a cena, o apagado sobe um tom para passar de 3:1 */
+.fecho-txt{margin:0 0 56px;max-width:34rem;font:500 17px/1.6 var(--f-texto);color:var(--neo-nevoa);text-wrap:balance}
+.fecho-txt span{font-family:var(--f-mono);color:var(--neo-esmeralda)}
+.btn-halo{position:relative;display:inline-flex}
+.btn-halo::before{content:"";position:absolute;inset:-36px -48px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--neo-esmeralda) 28%,transparent),transparent)}
+.btn.btn-grande{flex-direction:column;gap:12px;padding:22px 44px}
+.btn-grande .btn-rot{font:500 15px/1.2 var(--f-texto);letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--neo-breu) 72%,var(--neo-osso))}
+.btn-grande .btn-txt{display:inline-flex;align-items:center;gap:14px;font:600 20px/1 var(--f-display);font-stretch:106%;letter-spacing:.1em}
+.btn-grande .btn-txt svg{width:20px;height:20px}
+.btn-grande:focus-visible .btn-rot{color:var(--neo-breu)}
+@media (hover:hover){.btn-grande:hover .btn-rot{color:var(--neo-breu)}}
+.fecho-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:46rem;margin:72px 0 0;padding-top:28px;border-top:1px solid var(--fio)}
+.fecho-info div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.fecho-info div + div{border-left:1px solid var(--fio)}
+.fecho-info dt{font:500 12px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--neo-cinza)}
+.fecho-info dd{margin:0;font:500 13px/1.4 var(--f-mono);color:var(--neo-osso)}
+
+/* ───────── o rodapé (o da home) ───────── */
+.rodape{position:relative;z-index:1;padding-left:var(--trilho);background:var(--grao) 0 0/240px 240px,var(--fundo-fecho);font-family:var(--f-texto)}
+.rodape::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--trilho);border-right:1px solid var(--fio);pointer-events:none}
+.rodape-grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.6fr)}
+.rodape-prod ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.rodape-grade > *{min-width:0;padding:36px 32px 40px;border-right:1px solid var(--fio)}
+.rodape-grade > :last-child{border-right:0}
+.rodape-marca .logo{display:inline-flex;align-items:center;min-height:44px;margin-bottom:24px}
+.rodape-marca .logo svg{height:26px;width:auto;display:block}
+.rodape-status{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px 20px;background:var(--neo-breu);border:1px solid var(--fio-forte);transition:border-color .2s var(--sai)}
+.rodape-status::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--neo-esmeralda)}
+.rodape-status .r{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-status .v{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--f-mono);color:var(--neo-osso)}
+.rodape-status .v i{width:6px;height:6px;flex:none;background:var(--neo-esmeralda)}
+.rodape-linhas{list-style:none;margin:24px 0 0;padding:0}
+.rodape-linhas li{padding:10px 0;border-bottom:1px solid var(--fio);font:500 15px/1.6 var(--f-texto);color:var(--neo-nevoa)}
+.rodape-linhas li:last-child{border-bottom:0;padding-bottom:0}
+.rodape-linhas a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;color:var(--neo-osso)}
+.rodape-tit{margin:0 0 16px;font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--neo-cinza)}
+.rodape-col ul{list-style:none;margin:0;padding:0;display:grid;row-gap:8px}
+.rodape-col a{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-nevoa);transition:color .2s var(--sai),transform .25s var(--sai)}
+.rodape-col a[aria-current]{color:var(--neo-osso)}
+.rodape-col a[aria-current]::before{background:var(--neo-esmeralda)}
+.rodape-nome{display:flex;align-items:center;gap:10px;min-height:44px;font:500 15px/1.3 var(--f-texto);color:var(--neo-cinza)}
+.rodape-nome::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-col a::before{content:"";width:6px;height:1px;flex:none;background:var(--neo-cinza-linha)}
+.rodape-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 32px;background:var(--neo-breu);border-top:1px solid var(--fio);font:500 15px/1.5 var(--f-texto);color:var(--neo-cinza)}
+.rodape-base p{margin:0}
+.rodape-base .nw{white-space:nowrap;font-family:var(--f-mono);font-size:.93em;font-variant-numeric:slashed-zero}
+.fecho a,.rodape a{scroll-margin-top:calc(var(--topo) + 16px);scroll-margin-bottom:16px}
+.rodape-base nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.rodape-base a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--neo-nevoa);transition:color .2s var(--sai)}
+@media (hover:hover){
+  .rodape-status:hover{border-color:var(--neo-cinza-linha)}
+  .rodape-col a:hover,.rodape-linhas a:hover,.rodape-base a:hover{color:var(--neo-osso)}
+  .rodape-col a:hover{transform:translateX(4px)}
+}
+
+/* ───────── as larguras ───────── */
+@media (max-width:1199px){
+  .rodape-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodape-prod{grid-column:1/-1}
+  .rodape-grade > :nth-child(2n){border-right:0}
+  .rodape-grade > :nth-child(-n+2){border-bottom:1px solid var(--fio)}
+  .dado{grid-template-columns:minmax(0,1fr)}
+  .dado-txt{border-right:0;border-bottom:1px solid var(--fio)}
+}
+@media (max-width:1023px){
+  /* empilhada: o texto em cima, sobre o Breu; a cena aparece embaixo, com o cartão da prova */
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  .cena{grid-area:1/1/3/2;background:radial-gradient(70% 30% at 50% 78%,var(--cena-luz) 0%,var(--cena-meio) 45%,var(--cena-fundo) 100%)}
+  .cena .veu{background:none}
+  .cena .vinheta{background:radial-gradient(110% 60% at 50% 78%,transparent 50%,rgb(var(--rgb-sombra) / .5) 100%)}
+  .hero-txt{grid-area:1/1;background:linear-gradient(180deg,rgb(var(--rgb-breu) / .95) 0%,rgb(var(--rgb-breu) / .93) 80%,rgb(var(--rgb-breu) / .9) 100%)}
+  .hud{grid-area:2/1;height:420px;background:linear-gradient(180deg,rgb(var(--rgb-breu) / .9) 0%,rgb(var(--rgb-breu) / .55) 14%,rgb(var(--rgb-breu) / .15) 32%,rgb(var(--rgb-breu) / 0) 46%)}
+  .oferta-cab{flex-direction:column;align-items:flex-start;padding:40px 32px}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .col{border-bottom:1px solid var(--fio)}
+  .col:nth-child(2n){border-right:0}
+  .col:nth-last-child(-n+2){border-bottom:0}
+  .como .col{min-height:0}
+  .roda-meta div{align-items:flex-start}
+  .pico{grid-template-columns:minmax(0,1fr)}
+  .pico-a{border-right:0;border-bottom:1px solid var(--fio);padding:40px 32px}
+  .pico-b{padding:40px 32px}
+  .th-vis .chat{margin-right:-12px}
+  .duvidas-grade{column-gap:40px;padding:72px 32px 88px}
+  .duvidas-cab{position:static}
+  .dado-txt{padding:40px 32px}
+  .mapa{padding:56px 32px 80px}
+  .dois .col{padding:36px 32px}
+}
+@media (max-width:767px){
+  .trilho{display:none}
+  .hero-txt{padding:96px 16px 36px;gap:32px}
+  .mira.tl{top:16px;left:16px}.mira.br{bottom:16px;right:16px}
+  .rotulo{font-size:12px;letter-spacing:.12em}
+  h1{font-size:40px;line-height:.98}
+  .bloco{gap:22px}
+  .bloco .rotulo{margin-bottom:-6px}
+  .apoio{font-size:16px}
+  .btn{width:100%;justify-content:space-between;padding:18px 20px}
+  .hud{height:340px;padding:16px}
+  .hud-pe{flex-direction:column;align-items:stretch;gap:12px}
+  .tele{width:auto}
+  .oferta-cab,.roda .oferta-cab,.fluxo .oferta-cab{padding:32px 16px;gap:20px}
+  .oferta-cab .rotulo{margin-bottom:16px}
+  .oferta h2,.roda h2,.fluxo h2,.caminho h2,.duvidas h2{font-size:28px}
+  .cols{grid-template-columns:1fr}
+  .col{padding:28px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .col:nth-last-child(-n+2){border-bottom:1px solid var(--fio)}
+  .col:last-child{border-bottom:0}
+  .col-topo{margin-bottom:20px}
+  .col .quando{font-size:15px}
+  .como .col{padding:24px 16px}
+  .como .col-pe{display:none}
+  .como .col-topo{margin-bottom:16px}
+  .como .col h3{margin-bottom:12px}
+  .roda-meta{gap:28px}
+  .pico-a,.pico-b{padding:28px 16px}
+  .placar dd{font-size:clamp(52px,15vw,64px)}
+  .pico-txt{font-size:16px;margin-top:28px}
+  .rb-pe{padding-top:28px}
+  .th-vis .moldura{display:none}
+  .th-vis .chat{width:100%;margin:0}
+  .th-vis .chat .msg p{font-size:14px}
+  .dado-txt{padding:28px 16px}
+  .dado-p{font-size:16px}
+  .mapa{padding:36px 16px 40px}
+  /* o mapa em pé: as caixas uma embaixo da outra, o trilho à esquerda */
+  .nos{--vao:24px;--desce:0px;grid-template-columns:minmax(0,1fr);padding-left:28px}
+  .no{min-height:0;padding:44px 16px 16px}
+  .no::after{left:-22px;top:28px;width:22px;height:2px;margin:0}
+  .seg,.no-2 .seg{left:-22px;top:28px;width:2px;height:calc(100% + var(--vao))}
+  .seg::before{left:0;right:0;top:0;bottom:auto;width:auto;height:55%;background:linear-gradient(180deg,transparent,var(--neo-esmeralda) 75%,var(--neo-osso))}
+  .dois{grid-template-columns:minmax(0,1fr)}
+  .dois .col{padding:32px 16px}
+  .dois .col:first-child{border-right:0;border-bottom:1px solid var(--fio)}
+  .dois .col h3{font-size:20px}
+  .ou{position:relative;left:auto;top:auto;transform:none;justify-self:center;margin:-22px 0}
+  .duvidas-grade{grid-template-columns:minmax(0,1fr);row-gap:0;padding:48px 16px 56px}
+  .duvidas-cab .rotulo{margin-bottom:16px}
+  .duvidas-cab{display:contents}
+  .duvidas-lista{order:1;margin-top:12px}
+  .duv-cta{order:2;max-width:none;margin-top:32px}
+  .duv summary{gap:16px;padding:14px 0}
+  .duv-r{padding:0 0 18px}
+  .fecho{padding:56px 16px 48px}
+  .fecho-halo img{height:150%}
+  .fecho-selo{margin-bottom:24px}
+  .fecho-selo .ln{width:24px}
+  .fecho h2{margin-bottom:24px;font-size:clamp(36px,10.4vw,44px)}
+  .fecho-txt{margin-bottom:32px}
+  .btn-halo{width:100%}
+  .btn.btn-grande{width:100%;justify-content:center;padding:20px 16px}
+  .btn-grande .btn-txt{font-size:clamp(14px,3.9vw,15px);letter-spacing:.06em;gap:10px}
+  .btn-grande .btn-txt svg{width:16px;height:16px}
+  .btn-grande .btn-rot{letter-spacing:0}
+  .fecho-info{grid-template-columns:minmax(0,1fr);margin-top:36px;padding-top:4px}
+  .fecho-info div{flex-direction:row;justify-content:space-between;gap:16px;padding:12px 0;text-align:left}
+  .fecho-info div + div{border-left:0;border-top:1px solid var(--fio)}
+  .fecho-info dd{text-align:right}
+  .rodape{padding-left:0}
+  .rodape::before{display:none}
+  .rodape-grade{grid-template-columns:minmax(0,1fr)}
+  .rodape-grade > *{padding:20px 16px;border-right:0;border-bottom:1px solid var(--fio)}
+  .rodape-tit{margin-bottom:6px}
+  .rodape-marca .logo{margin-bottom:12px}
+  .rodape-linhas{margin-top:12px}
+  .rodape-grade > :last-child{border-bottom:0}
+  .rodape-col ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .rodape-base{flex-direction:column;align-items:flex-start;padding:12px 16px 20px}
+}
+@media (prefers-reduced-motion:reduce){.col::before{transition:none}}
+
+/* ───────── a ilha flutuante (a da home: pílula, vidro, descolada) ───────── */
+.ilha{--h:64px;position:fixed;z-index:50;top:16px;left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);
+  display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);min-height:var(--h);padding:8px 8px 8px 24px;border-radius:999px;
+  background:rgb(var(--rgb-breu) / .84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgb(var(--rgb-osso) / .1);box-shadow:inset 0 1px 0 rgb(var(--rgb-osso) / .06),0 20px 50px -20px rgb(var(--rgb-sombra) / .7);
+  transition:background-color .5s var(--sai)}
+.ilha.descido{--h:56px;top:12px;padding:6px 6px 6px 20px;background:rgb(var(--rgb-breu) / .9)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.ilha,.ilha.descido{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--neo-grafite)}}
+.ilha::after{content:"";position:absolute;left:calc(var(--h) / 2);right:calc(var(--h) / 2);bottom:-1px;height:2px;pointer-events:none;
+  background:var(--neo-esmeralda);transform-origin:left;transform:scaleX(var(--lido,0));opacity:.9}
+.ilha-marca{display:flex;align-items:center;flex:none;min-height:44px}
+.ilha-marca svg{display:block;height:26px;width:auto;transition:opacity .3s var(--sai)}
+.ilha.descido .ilha-marca svg{height:23px}
+.ilha-nav{position:relative;display:flex;align-items:center;gap:2px}
+.ilha-nav a{position:relative;z-index:1;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font:500 14px/1 var(--f-texto);color:var(--neo-nevoa);white-space:nowrap;transition:color .3s var(--sai)}
+.ilha-nav a:hover{color:var(--neo-osso)}
+.ilha-nav a:focus-visible,.ilha-cta:focus-visible,.ilha-menu:focus-visible,.ilha-gaveta a:focus-visible,.ilha-marca:focus-visible{outline:2px solid var(--neo-esmeralda);outline-offset:2px}
+.ilha-luz{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:999px;background:rgb(var(--rgb-osso) / .08);box-shadow:inset 0 1px 0 rgb(var(--rgb-osso) / .06);
+  opacity:0;transition:translate .5s var(--sai),opacity .3s var(--sai)}
+.ilha-fio{flex:none;width:1px;height:22px;background:rgb(var(--rgb-osso) / .14)}
+.ilha-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 6px 0 20px;border-radius:999px;background:var(--neo-osso);color:var(--neo-breu);
+  font:600 12px/1 var(--f-display);font-stretch:106%;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:transform .3s var(--sai)}
+.ilha.descido .ilha-cta{min-height:44px}
+.ilha-cta i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--neo-breu);color:var(--neo-esmeralda);transition:transform .4s var(--sai)}
+.ilha.descido .ilha-cta i{width:30px;height:30px}
+.ilha-cta svg{width:18px;height:18px}
+.ilha-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgb(var(--rgb-luz) / .55) 50%,transparent 70%);translate:-120% 0;transition:translate .7s var(--sai)}
+.ilha-cta > *{position:relative}
+@media (hover:hover){.ilha-cta:hover{transform:translateY(-1px)}.ilha-cta:hover::before{translate:120% 0}.ilha-cta:hover i{transform:scale(1.1)}}
+.ilha-menu{display:none;position:relative;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgb(var(--rgb-osso) / .1);background:rgb(var(--rgb-osso) / .06);cursor:pointer}
+.ilha-menu i{position:absolute;left:14px;right:14px;height:2px;border-radius:2px;background:var(--neo-osso);transition:transform .4s var(--sai)}
+.ilha-menu i:first-child{top:18px}.ilha-menu i:last-child{top:26px}
+.ilha-menu[aria-expanded="true"] i:first-child{top:22px;transform:rotate(45deg)}
+.ilha-menu[aria-expanded="true"] i:last-child{top:22px;transform:rotate(-45deg)}
+.ilha-gaveta{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;padding:10px;border-radius:28px;
+  background:var(--neo-grafite);border:1px solid rgb(var(--rgb-osso) / .12);box-shadow:0 1px 2px rgb(var(--rgb-sombra) / .5),0 30px 60px -20px rgb(var(--rgb-sombra) / .8)}
+.ilha-gaveta[hidden]{display:none}
+.ilha-gaveta a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:18px;font:560 18px/1.2 var(--f-display);letter-spacing:-.01em;color:var(--neo-osso)}
+.ilha-gaveta a:hover,.ilha-gaveta a:focus-visible{background:rgb(var(--rgb-osso) / .07)}
+.ilha-gaveta a[aria-current]{color:var(--neo-esmeralda)}
+.ilha-gaveta-zap{justify-content:space-between;margin-top:6px;border-top:1px solid rgb(var(--rgb-osso) / .08);border-radius:0 0 18px 18px!important;color:var(--neo-esmeralda)!important;font:600 16px/1.2 var(--f-texto)!important}
+.ilha-gaveta-zap svg{width:22px;height:22px}
+@media (max-width:1100px){
+  .ilha{width:calc(100% - 24px);justify-content:space-between;padding:7px 7px 7px 18px}
+  .ilha-nav,.ilha-fio{display:none}
+  .ilha-menu{display:block}
+  .ilha-cta{margin-left:auto}
+}
+@media (max-width:767px){.ilha{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(var(--rgb-breu) / .92)}}
+@media (max-width:520px){
+  .ilha{top:10px;--h:58px}
+  .ilha-marca svg{height:22px}
+  .cta-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ilha-cta{min-height:44px;padding:0 5px 0 14px;gap:8px}
+  .ilha-cta i{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .ilha{animation:ilha-abre .8s var(--sai) .1s backwards}
+  .js .ilha-marca,.js .ilha-nav a,.js .ilha-fio,.js .ilha-cta{animation:ilha-item .7s var(--sai) backwards}
+  .js .ilha-marca{animation-delay:.55s}
+  .js .ilha-nav a:nth-of-type(1){animation-delay:.6s}.js .ilha-nav a:nth-of-type(2){animation-delay:.65s}.js .ilha-nav a:nth-of-type(3){animation-delay:.7s}.js .ilha-nav a:nth-of-type(4){animation-delay:.75s}.js .ilha-nav a:nth-of-type(5){animation-delay:.8s}
+  .js .ilha-fio{animation-delay:.86s}.js .ilha-cta{animation-delay:.92s}
+  .ilha-gaveta:not([hidden]){animation:ilha-gaveta .4s var(--sai) both;transform-origin:top center}
+}
+@keyframes ilha-abre{from{clip-path:inset(0 calc(50% - 32px) round 999px);opacity:0}40%{opacity:1}}
+@keyframes ilha-item{from{opacity:0;translate:0 8px}}
+@keyframes ilha-gaveta{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.ilha,.ilha-luz,.ilha-cta,.ilha-cta i,.ilha-menu i{transition:none}}
+html{scroll-padding-top:calc(var(--topo) + 8px);scroll-padding-bottom:16px}
+.rotulo::before{content:"// "}
+
+/* ───────── o movimento (o MOTION.md da home, em escala de página de serviço) ─────────
+   Sem fundo vivo: a 1ª dobra chega em cascata e o h1 está pintado desde o 1º quadro. A assinatura ACENDE fica com a sala.
+   Uma técnica por dobra: o filete do "Quando" (2), a sala que acende e os números que contam (3), o fio que passa (4),
+   o fio de cima que acende (5), a resposta que entra (6), a câmera que avança pela rolagem (7). */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--sai),transform .7s var(--sai)}
+  .rv.d1{transition-delay:100ms}.rv.d2{transition-delay:200ms}.rv.d3{transition-delay:300ms}.rv.d4{transition-delay:400ms}.rv.d5{transition-delay:500ms}
+  .js .rv-r{opacity:0;transform:translateX(20px);transition:opacity .7s var(--sai) .5s,transform .7s var(--sai) .5s}
+  .on .rv,.on .rv-r,.rv.on{opacity:1;transform:none}
+  @keyframes acende{0%{opacity:.08}20%{opacity:1}40%{opacity:.2}60%{opacity:1}100%{opacity:1}}
+  @keyframes acende-0{0%{opacity:0}20%{opacity:1}40%{opacity:.2}60%{opacity:1}100%{opacity:1}}
+  .btn .c{transition:opacity .2s var(--sai),transform .25s var(--sai)}
+  .btn .c1{transform:translate(-4px,-4px)}.btn .c2{transform:translate(4px,-4px)}.btn .c3{transform:translate(-4px,4px)}.btn .c4{transform:translate(4px,4px)}
+  .btn:hover .c,.btn:focus-visible .c{transform:none}
+  .btn svg,.rb-cta svg{transition:transform .25s var(--sai)}
+  .btn:hover svg,.rb-cta:hover svg{transform:translateX(4px)}
+  html{scroll-behavior:smooth}
+
+  /* (2) as colunas só esmaecem; a etiqueta acende uma vez; o filete se desenha de cima para baixo */
+  .js .cols .col.rv,.js .dois .col.rv{transform:none}
+  .js .col .etq{opacity:0}
+  .col.on .etq{animation:acende .6s linear .45s both}
+  .col.on.d2 .etq{animation-delay:.55s}.col.on.d3 .etq{animation-delay:.65s}.col.on.d4 .etq{animation-delay:.75s}
+  .js .col .quando::before{transform:scaleY(0)}
+  .js .col.on .quando::before{transform:scaleY(1);transition:transform .5s var(--sai) .35s}
+
+  /* (3) a sala acende: o véu de Breu sobre o verde pisca e sai, uma vez, quando 30% da sala entra; a luz de cima firma junto */
+  .js .roda::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fundo-papel);opacity:1}
+  .js .roda.acesa::after{animation:sala-liga .6s linear both}
+  .js .roda::before{opacity:0}
+  .js .roda.acesa::before{animation:sala-luz .6s linear both}
+  @keyframes sala-liga{0%{opacity:1}18%{opacity:.25}30%{opacity:.85}46%{opacity:.1}62%{opacity:.55}100%{opacity:0}}
+  @keyframes sala-luz{0%{opacity:0}18%{opacity:.8}30%{opacity:.2}46%{opacity:.95}62%{opacity:.5}100%{opacity:1}}
+  .js .rb .etq{opacity:0}
+  .rb.on .etq{animation:acende .6s linear .45s both}
+  /* a conversa de exemplo toca uma vez (o .arma e o .toca vêm do JS) */
+  @keyframes bolha{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes digita{0%{opacity:0;visibility:visible}12%{opacity:1}88%{opacity:1}100%{opacity:0;visibility:hidden}}
+  @keyframes ponto{0%,100%{opacity:.3}50%{opacity:1}}
+  .dig i:nth-child(2){--k:.13s}.dig i:nth-child(3){--k:.26s}
+  .chat.arma .msg p,.chat.arma .msg .quem,.chat.arma .msg.sis span{opacity:0}
+  .chat.toca .msg p,.chat.toca .msg .quem{animation:bolha .5s var(--sai) both}
+  .chat.toca .msg:nth-child(1) p,.chat.toca .msg:nth-child(1) .quem{animation-delay:.3s}
+  .chat.toca .msg:nth-child(2) p,.chat.toca .msg:nth-child(2) .quem{animation-delay:1.45s}
+  .chat.toca .msg:nth-child(3) p,.chat.toca .msg:nth-child(3) .quem{animation-delay:2.4s}
+  .chat.toca .msg:nth-child(4) p,.chat.toca .msg:nth-child(4) .quem{animation-delay:3.5s}
+  .chat.toca .msg:nth-child(2) .dig{--t0:.7s;animation:digita .8s linear var(--t0) forwards}
+  .chat.toca .msg:nth-child(4) .dig{--t0:2.75s;animation:digita .8s linear var(--t0) forwards}
+  .chat.toca .dig i{animation:ponto .4s linear calc(var(--t0) + var(--k,0s)) 2}
+  .chat.toca .msg.sis span{animation:acende-0 .6s linear 4.2s both}
+
+  /* (4) o fio de luz passa uma vez pelo trilho (01 → 02 → 03, em uns 2 s); cada etiqueta acende quando ele chega,
+     e o trilho fica aceso. Com menos movimento ou sem JS, tudo aceso e parado. */
+  @keyframes corre{0%{transform:translateX(-100%);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(190%);opacity:0}}
+  @keyframes corre-v{0%{transform:translateY(-100%);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(190%);opacity:0}}
+  .fluxo.arma .no .etq.canto{opacity:0}
+  .fluxo.arma .no::after,.fluxo.arma .seg{background:var(--fio-forte)}
+  .fluxo.arma .no-3{border-color:var(--fio-forte)}
+  .fluxo.passa .no .etq.canto{animation:acende-0 .6s linear .2s both}
+  .fluxo.passa .no-2 .etq.canto{animation-delay:1.05s}
+  .fluxo.passa .no-3 .etq.canto{animation-delay:1.9s}
+  .fluxo.passa .seg::before{animation:corre .8s linear .35s both}
+  .fluxo.passa .no-2 .seg::before{animation-delay:1.2s}
+  .fluxo.passa .no::after,.fluxo.passa .seg{background:color-mix(in srgb,var(--neo-esmeralda) 45%,transparent);transition-delay:.4s}
+  .fluxo.passa .no-2::after,.fluxo.passa .no-2 .seg{transition-delay:1.25s}
+  .fluxo.passa .no-3::after{transition-delay:2s}
+  .fluxo.passa .no-3{border-color:color-mix(in srgb,var(--neo-esmeralda) 45%,transparent);transition-delay:2s}
+  @media (max-width:767px){.fluxo.passa .seg::before{animation-name:corre-v}}
+
+  /* (6) as Dúvidas entram sem animação (o silêncio valoriza o resto) */
+  .js .duvidas .rv{opacity:1;transform:none;transition:none}
+
+  /* (7) o fecho: a câmera avança pela cena enquanto a dobra entra (o scrub pela rolagem; sem suporte, fica parada) */
+  @supports (animation-timeline:view()){
+    .fecho-halo img{transform-origin:50% 35%;animation:fecho-avanca linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    @keyframes fecho-avanca{from{transform:scale(1.16)}to{transform:scale(1)}}
+  }
+}
+/* sem o movimento (ou sem JS): o trilho e as etiquetas já acesos */
+.no::after,.seg{background:color-mix(in srgb,var(--neo-esmeralda) 45%,transparent)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.neosoftware.com.br/automacao-de-processos#webpage",
+   "url": "https://www.neosoftware.com.br/automacao-de-processos",
+   "name": "Agente de IA para WhatsApp e automação · Neo Software",
+   "description": "Agente de IA para WhatsApp e automação de processos, ligados ao seu sistema quando ele permite, da casa do TalkerHub: cerca de 1.400 respostas num dia.",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://www.neosoftware.com.br/#website"
+   },
+   "about": {
+    "@id": "https://www.neosoftware.com.br/#organization"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://www.neosoftware.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Automação de processos",
+     "item": "https://www.neosoftware.com.br/automacao-de-processos"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sr pula" href="#titulo">Pular para o conteúdo</a>
+
+<header class="ilha" data-ilha>
+  <a class="ilha-marca" href="/" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+  <nav class="ilha-nav" aria-label="Principal">
+    <span class="ilha-luz" aria-hidden="true"></span>
+    <a href="/">Início</a>
+    <a href="/#o-que-construimos">O que construímos</a>
+    <a href="/#ja-roda">Produtos no ar</a>
+    <a href="/#como-funciona">Como funciona</a>
+    <a href="/#duvidas">Dúvidas</a>
+  </nav>
+  <span class="ilha-fio" aria-hidden="true"></span>
+  <a class="ilha-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp."><span><span class="cta-l">Chamar a Neo no </span>WhatsApp</span><i><svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></i></a>
+  <button class="ilha-menu" type="button" aria-expanded="false" aria-controls="ilha-gaveta" aria-label="Abrir o menu"><i></i><i></i></button>
+  <nav class="ilha-gaveta" id="ilha-gaveta" aria-label="Menu" hidden>
+    <a href="/">Início</a>
+    <a href="/#o-que-construimos">O que construímos</a>
+    <a href="/#ja-roda">Produtos no ar</a>
+    <a href="/#como-funciona">Como funciona</a>
+    <a href="/#duvidas">Dúvidas</a>
+    <a class="ilha-gaveta-zap" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">Chamar a Neo no WhatsApp<svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg></a>
+  </nav>
+</header>
+
+<main class="chassi" id="topo">
+  <aside class="trilho" aria-hidden="true">
+    <span>Sistema: <b>no ar</b></span>
+    <i></i>
+    <span>Montes Claros · MG</span>
+  </aside>
+
+  <div class="conteudo">
+    <!-- 1 · a 1ª dobra: a trilha, o rótulo com a busca, o h1 em 2 tons (pintado desde o 1º quadro), o pedido e a prova -->
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-txt">
+        <span class="mira tl" aria-hidden="true"></span><span class="mira br" aria-hidden="true"></span>
+        <nav class="trilha rv" aria-label="Trilha">
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><span aria-current="page">Automação de processos</span></li>
+          </ol>
+        </nav>
+        <div class="bloco">
+          <p class="rotulo rv d1">Automação de processos</p>
+          <h1 id="titulo"><span class="l1">Agente de IA para WhatsApp,</span> <span class="l2">da casa do TalkerHub.</span></h1>
+          <p class="apoio rv d2">Responde pela base da empresa e passa à equipe, com resumo.</p>
+        </div>
+        <div class="acao">
+          <a class="btn rv d3" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">
+            Chamar a Neo no WhatsApp
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            <i class="c c1" aria-hidden="true"></i><i class="c c2" aria-hidden="true"></i><i class="c c3" aria-hidden="true"></i><i class="c c4" aria-hidden="true"></i>
+          </a>
+          <p class="nota rv d4">No WhatsApp, quem responde é a equipe da Neo. A conversa não tem custo.</p>
+        </div>
+      </div>
+
+      <div class="cena" role="img" aria-label="Corredor de servidores em verde, com dados correndo pelo chão e pelo teto">
+        <picture class="cena-poster" aria-hidden="true"><source media="(max-width:767px)" srcset="img/cena-poster-cel.jpg"><img src="img/cena-poster-pc.jpg" width="1376" height="663" alt="" fetchpriority="high" decoding="async"></picture>
+        <div class="veu" aria-hidden="true"></div>
+        <div class="scan" aria-hidden="true"></div>
+        <div class="vinheta" aria-hidden="true"></div>
+        <div class="grao" aria-hidden="true"></div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pe">
+          <div class="tele rv-r">
+            <div class="tele-cab"><span>TalkerHub · no ar</span><i aria-hidden="true"></i></div>
+            <div class="tele-l"><span>Respostas da IA em um dia</span><b>≈ 1.400</b></div>
+            <div class="tele-l"><span>Pico em uma hora</span><b>397</b></div>
+            <a href="#o-dia-de-pico" aria-label="Dados de 13/09/2026: ver o dia de pico">13/09/2026 -&gt;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · como funciona: as 4 frases em 4 colunas, no papel com grão, com o filete que se desenha -->
+    <section class="oferta como" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">O agente</p>
+          <h2 id="como-titulo" class="rv d1"><span class="l1">Como funciona um agente</span> <span class="l2">de IA no WhatsApp.</span></h2>
+        </div>
+      </div>
+      <div class="cols">
+        <article class="col rv d1">
+          <div class="col-topo">
+            <span class="etq">01_BASE</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+          </div>
+          <h3>A base</h3>
+          <p class="quando">Responde pela base da sua empresa, com o que você aprovar.</p>
+          <div class="col-pe"><span class="fio" aria-hidden="true"></span><span class="col-n" aria-hidden="true"><b>01</b> / 04</span></div>
+        </article>
+        <article class="col rv d2">
+          <div class="col-topo">
+            <span class="etq">02_FILA_CERTA</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 12h6l4.5-5.5h6.5M9.5 12l4.5 5.5h6.5M17.5 4l3 2.5-3 2.5M17.5 15l3 2.5-3 2.5"/></svg>
+          </div>
+          <h3>A fila certa</h3>
+          <p class="quando">Quando a conversa precisa de gente, passa para a fila certa, com o motivo e o resumo.</p>
+          <div class="col-pe"><span class="fio" aria-hidden="true"></span><span class="col-n" aria-hidden="true"><b>02</b> / 04</span></div>
+        </article>
+        <article class="col rv d3">
+          <div class="col-topo">
+            <span class="etq">03_FORA_DO_AR</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15.5 5.5a3 3 0 0 1 0 5.5M17.5 14.8c1.7.7 2.7 2.4 3 4.7"/></svg>
+          </div>
+          <h3>A equipe</h3>
+          <p class="quando">Se a IA sair do ar, a conversa vai para a equipe.</p>
+          <div class="col-pe"><span class="fio" aria-hidden="true"></span><span class="col-n" aria-hidden="true"><b>03</b> / 04</span></div>
+        </article>
+        <article class="col rv d4">
+          <div class="col-topo">
+            <span class="etq">04_SIMULADOR</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 8.5h17M10 11.5l5 2.5-5 2.5Z"/></svg>
+          </div>
+          <h3>O simulador</h3>
+          <p class="quando">Cada versão do fluxo é testada num simulador antes de ir ao ar.</p>
+          <div class="col-pe"><span class="fio" aria-hidden="true"></span><span class="col-n" aria-hidden="true"><b>04</b> / 04</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · a prova, o clímax: a sala verde que acende, os números que contam, a conversa de exemplo e o erro corrigido -->
+    <section class="roda" id="o-dia-de-pico" aria-labelledby="pico-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Já roda</p>
+          <h2 id="pico-titulo" class="rv d1"><span class="l1">O dia em que uma produtora</span> <span class="l2">abriu as vendas.</span></h2>
+        </div>
+        <dl class="roda-meta rv d3">
+          <div><dt>Status</dt><dd class="ok"><i aria-hidden="true"></i>TalkerHub no ar</dd></div>
+          <div><dt>Data</dt><dd class="caixa">13/09/2026</dd></div>
+        </dl>
+      </div>
+
+      <div class="pico">
+        <div class="rb pico-a rv d1">
+          <dl class="placar">
+            <div><dt>Respostas da IA em 13/09/2026</dt><dd><span class="pre" aria-hidden="true">≈ </span><span aria-hidden="true" data-conta="1400">1.400</span><span class="sr">cerca de 1.400</span></dd></div>
+            <div><dt>Pico em uma hora</dt><dd><span aria-hidden="true" data-conta="397">397</span><span class="sr">397</span></dd></div>
+          </dl>
+          <p class="pico-txt">Em 13/09/2026, a IA do TalkerHub deu cerca de 1.400 respostas, com pico de 397 em uma hora.</p>
+          <p class="pico-erro">Uma resposta saiu errada, e a base foi corrigida no mesmo dia.</p>
+          <div class="rb-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">Chamar a Neo no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <div class="rb pico-b rv d2">
+          <div class="th-vis">
+            <div class="moldura">
+              <div class="moldura-barra" aria-hidden="true"><i></i><i></i><i></i><span>talkerhub.com.br</span></div>
+              <div class="moldura-img"><img decoding="async" loading="lazy" src="img/produtos/talkerhub-inteira.jpg" srcset="img/produtos/talkerhub-inteira-600.jpg 600w, img/produtos/talkerhub-inteira.jpg 1200w" sizes="(max-width:1023px) 90vw, 660px" width="1200" height="2195" style="aspect-ratio:1200/2195" alt="A página do TalkerHub, atendimento com IA no WhatsApp e no chat do site"></div>
+            </div>
+            <div class="chat">
+              <p class="chat-cab" id="chat-rotulo">Conversa de exemplo, com dados fictícios</p>
+              <div class="chat-log" role="log" aria-labelledby="chat-rotulo">
+                <div class="msg cli"><span class="quem">Cliente</span><p>Vocês entregam no sábado?</p></div>
+                <div class="msg ia"><span class="quem">IA</span><p>Entregamos, sim, das 8h às 12h.</p><span class="dig" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <div class="msg cli"><span class="quem">Cliente</span><p>Paguei o mesmo pedido duas vezes.</p></div>
+                <div class="msg ia"><span class="quem">IA</span><p>Vou passar para o financeiro, com o resumo da conversa.</p><span class="dig" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <div class="msg sis"><span>Transferido · Financeiro · com resumo</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · automação de processos: o texto e o mapa do dado (sem nome de sistema), com o fio de luz que passa uma vez -->
+    <section class="fluxo" id="o-dado-entra-uma-vez" aria-labelledby="dado-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Ligado ao seu sistema</p>
+          <h2 id="dado-titulo" class="rv d1"><span class="l1">Automação de processos:</span> <span class="l2">o dado entra uma vez.</span></h2>
+        </div>
+      </div>
+      <div class="dado">
+        <div class="dado-txt rv d1">
+          <p class="dado-p"><strong>Quando o sistema que a sua empresa já usa permite, ligamos o agente a ele:</strong> o dado entra uma vez e corre entre os sistemas, sem ninguém copiar de uma tela para outra.</p>
+          <a class="dado-link" href="#dois-caminhos"><em>Agente pronto ou ligado ao seu sistema?</em><span aria-hidden="true">-&gt;</span></a>
+        </div>
+        <figure class="mapa" aria-label="O dado sai da conversa no WhatsApp, passa pelo agente de IA e chega ao sistema que a sua empresa já usa">
+          <ol class="nos">
+            <li class="no no-1">
+              <span class="etq canto" aria-hidden="true">01_entrada</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z"/><path d="M9.1 7.9c-.4 0-.9.4-.9 1.3 0 2.9 3.6 6.6 6.6 6.6.9 0 1.3-.6 1.3-1l-.1-.6-1.9-.9-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-.9-1.9-.6-.1Z"/></svg>
+              <b>A conversa no WhatsApp</b>
+              <small>O dado entra uma vez.</small>
+              <span class="seg" aria-hidden="true"></span>
+            </li>
+            <li class="no no-2">
+              <span class="etq canto" aria-hidden="true">02_agente</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M6 8.5V15a3 3 0 0 0 3 3h6.5"/></svg>
+              <b>O agente de IA</b>
+              <small>O dado corre entre os sistemas.</small>
+              <span class="seg" aria-hidden="true"></span>
+            </li>
+            <li class="no no-3">
+              <span class="etq canto" aria-hidden="true">03_seu_sistema</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15"/><path d="M3.5 9.5h17M9.5 9.5v10M9.5 14.5h11"/></svg>
+              <b>O sistema que a sua empresa já usa</b>
+              <small>Sem ninguém copiar de uma tela para outra.</small>
+            </li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 · os dois caminhos, lado a lado -->
+    <section class="caminho" id="dois-caminhos" aria-labelledby="caminho-titulo">
+      <div class="oferta-cab">
+        <div>
+          <p class="rotulo rv">Dois caminhos</p>
+          <h2 id="caminho-titulo" class="rv d1"><span class="l1">Agente pronto do WhatsApp Business</span> <span class="l2">ou agente ligado ao seu sistema?</span></h2>
+        </div>
+      </div>
+      <div class="dois">
+        <article class="col cam-a rv d1">
+          <div class="col-topo">
+            <span class="etq">A · O APP</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19"/><path d="M10.5 18.5h3M6.5 5.5h11"/></svg>
+          </div>
+          <h3>Agente pronto do WhatsApp Business</h3>
+          <p>Para responder às dúvidas de sempre, o agente do próprio app WhatsApp Business, onde estiver disponível, pode bastar, sem programar.</p>
+          <dl class="ficha">
+            <div><dt>API oficial da Meta</dt><dd>Não precisa</dd></div>
+            <div><dt>Programar</dt><dd>Não precisa</dd></div>
+          </dl>
+        </article>
+        <span class="ou" aria-hidden="true">ou</span>
+        <article class="col col-acao cam-b rv d2">
+          <div class="col-topo">
+            <span class="etq">B · A NEO</span>
+            <svg class="col-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M6 8.5V15a3 3 0 0 0 3 3h6.5"/></svg>
+          </div>
+          <h3>Agente ligado ao seu sistema</h3>
+          <p>Quando a conversa precisa consultar o seu sistema ou cair na fila certa com o resumo, a Neo constrói o agente ligado a ele.</p>
+          <dl class="ficha">
+            <div><dt>API oficial da Meta</dt><dd>Precisa</dd></div>
+            <div><dt>Programar</dt><dd>A Neo constrói</dd></div>
+          </dl>
+          <div class="col-pe">
+            <span class="fio" aria-hidden="true"></span>
+            <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">Chamar a Neo no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 · as Dúvidas: o componente da home, com a 1ª aberta -->
+    <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="duvidas-grade">
+        <div class="duvidas-cab">
+          <p class="rotulo rv">Dúvidas</p>
+          <h2 id="duvidas-titulo" class="rv d1"><span class="l1">Perguntas sobre</span> <span class="l2">o agente de IA.</span></h2>
+          <div class="duv-cta rv d3">
+            <p>Não achou a sua? Quem responde é a equipe da Neo, e a conversa não tem custo.</p>
+            <span class="fio" aria-hidden="true"></span>
+            <a class="rb-cta" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">Chamar a Neo no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <div class="duvidas-lista rv d2">
+          <details class="duv" open><summary>Quanto custa?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>No agente feito para você, não há tabela: o valor sai das regras e da <a href="#o-dado-entra-uma-vez">ligação com o seu sistema</a>. O do TalkerHub pronto vem na proposta, que chega por escrito depois da conversa, com o valor e o prazo, e diz qual dos dois o seu caso pede.</p></div></details>
+          <details class="duv"><summary>Ele passa a conversa para uma pessoa?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Passa. Quando precisa de gente, a conversa vai para a fila certa, com o motivo e o resumo, e a sua equipe continua dali.</p></div></details>
+          <details class="duv"><summary>Preciso da API oficial do WhatsApp?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Para o agente do próprio app WhatsApp Business, não. Para um agente ligado ao seu sistema, sim: o TalkerHub roda no WhatsApp oficial, a API da Meta para empresas.</p></div></details>
+          <details class="duv"><summary>A IA pode errar?<span class="duv-mais" aria-hidden="true"></span></summary><div class="duv-r"><p>Pode. Ela responde pela base que você aprova, e cada versão do fluxo é testada antes de ir ao ar. Quando erra, a base é corrigida, como <a href="#o-dia-de-pico">no dia de pico</a>.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · o fecho: o da home, com a cena parada, o título deste fecho e o botão -->
+    <section class="fecho" id="fale" aria-labelledby="fecho-titulo">
+      <div class="fecho-halo" aria-hidden="true"><img decoding="async" src="img/fecho-cena.jpg" width="2560" height="795" loading="lazy" alt=""></div>
+      <div class="fecho-cont">
+        <p class="fecho-selo rv"><span class="ln" aria-hidden="true"></span><span class="cx"><i aria-hidden="true"></i>Montes Claros, MG</span><span class="ln" aria-hidden="true"></span></p>
+        <h2 id="fecho-titulo" class="rv d1"><span class="l1">Conte como o WhatsApp da sua empresa</span> <span class="l2">funciona hoje.</span></h2>
+        <p class="fecho-txt rv d2"><span aria-hidden="true">//</span> A Neo responde com o que o agente pode fazer por trás dele.</p>
+        <div class="btn-halo rv d3"><a class="btn btn-grande" href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pela%20p%C3%A1gina%20de%20automa%C3%A7%C3%A3o%20e%20quero%20conversar%20sobre%20um%20agente%20de%20IA%20para%20o%20WhatsApp.">
+          <span class="btn-rot" aria-hidden="true">Abre o WhatsApp com a mensagem pronta</span>
+          <span class="btn-txt">Chamar a Neo no WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span><span class="sr">, abre o WhatsApp com a mensagem pronta</span>
+          <i class="c c1" aria-hidden="true"></i><i class="c c2" aria-hidden="true"></i><i class="c c3" aria-hidden="true"></i><i class="c c4" aria-hidden="true"></i>
+        </a></div>
+        <dl class="fecho-info rv d4">
+          <div><dt>Quem responde</dt><dd>A equipe da Neo</dd></div>
+          <div><dt>Depois</dt><dd>A proposta, por escrito</dd></div>
+          <div><dt>Se o WhatsApp não abrir</dt><dd><span class="sr">o número é </span>(38) 99895-7142</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div class="rodape-marca">
+      <a class="logo" href="/" aria-label="Neo Software, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 316 104" aria-hidden="true" focusable="false"><path fill="#edefec" d="M0 100V0H21V8.08A47.5 47.5 0 0 1 95 47.5V100H74V47.5A26.5 26.5 0 0 0 21 47.5V100ZM193.78 84.46A51.5 51.5 0 1 1 207 50L186 50A30.5 30.5 0 1 0 178.17 70.41ZM114.5 39.5H207V60.5H114.5Z"/><g transform="translate(216 -2) scale(.87)"><g class="redemoinho"><path fill="#00c46a" d="M58.74 48.75C59.11 48.54 60.21 47.89 60.96 47.5C61.71 47.12 62.43 46.74 63.23 46.45C64.03 46.17 64.88 45.95 65.77 45.81C66.65 45.68 67.58 45.62 68.53 45.66C69.47 45.7 70.45 45.83 71.42 46.06C72.39 46.29 73.39 46.62 74.35 47.05C75.31 47.48 76.28 48.01 77.2 48.64C78.11 49.28 79.01 50.01 79.84 50.84C80.66 51.67 81.45 52.6 82.15 53.61C82.85 54.61 83.49 55.72 84.02 56.88C84.55 58.05 85 59.3 85.34 60.59C85.67 61.88 85.91 63.25 86.02 64.63C86.13 66.01 86.13 67.45 86 68.88C85.87 70.31 85.61 71.78 85.23 73.21C84.84 74.65 84.32 76.1 83.68 77.49C83.04 78.88 82.26 80.26 81.37 81.57C80.47 82.87 79.45 84.14 78.32 85.3C77.19 86.47 75.93 87.57 74.59 88.56C73.25 89.55 71.8 90.45 70.28 91.22C68.76 91.99 67.13 92.66 65.47 93.18C63.81 93.69 62.06 94.09 60.3 94.34C58.54 94.58 56.72 94.69 54.91 94.64C53.1 94.59 51.25 94.39 49.44 94.04C47.63 93.69 45.8 93.19 44.05 92.54C42.29 91.89 40.55 91.08 38.9 90.14C37.24 89.2 35.63 88.1 34.14 86.89C32.64 85.67 31.21 84.31 29.91 82.86C28.61 81.4 27.41 79.81 26.35 78.14C25.29 76.47 24.35 74.69 23.57 72.85C22.79 71.01 22.14 69.08 21.66 67.13C21.18 65.17 20.85 63.14 20.68 61.12C20.52 59.09 20.52 57.02 20.69 54.98C20.86 52.94 21.19 50.88 21.69 48.88C22.18 46.88 22.85 44.89 23.66 42.98C24.48 41.08 25.46 39.21 26.57 37.45C27.69 35.69 28.96 34 30.35 32.43C31.73 30.87 33.27 29.39 34.89 28.06C36.51 26.73 38.27 25.52 40.09 24.46C41.91 23.41 43.84 22.48 45.81 21.73C47.78 20.98 49.84 20.37 51.9 19.94C53.97 19.51 56.1 19.24 58.21 19.14C60.32 19.05 62.47 19.12 64.57 19.36C66.67 19.6 68.78 20.01 70.81 20.58C72.85 21.15 74.86 21.89 76.78 22.77C78.7 23.65 80.57 24.7 82.32 25.88C84.07 27.05 85.75 28.38 87.29 29.81C88.84 31.25 90.28 32.82 91.58 34.48C92.88 36.13 94.49 38.87 95.08 39.75L111.53 30.25C110.63 28.98 108.15 25.03 106.18 22.65C104.2 20.28 102.02 18.03 99.7 16C97.38 13.96 94.88 12.09 92.27 10.46C89.67 8.82 86.9 7.37 84.08 6.17C81.26 4.97 78.3 3.98 75.33 3.24C72.36 2.51 69.3 2 66.26 1.75C63.22 1.49 60.13 1.48 57.1 1.71C54.07 1.95 51.02 2.43 48.08 3.13C45.14 3.84 42.22 4.8 39.45 5.96C36.67 7.12 33.95 8.52 31.41 10.11C28.87 11.69 26.43 13.5 24.18 15.45C21.93 17.41 19.83 19.58 17.94 21.85C16.05 24.13 14.33 26.59 12.83 29.12C11.34 31.66 10.05 34.34 8.99 37.06C7.94 39.78 7.1 42.61 6.5 45.44C5.9 48.27 5.53 51.18 5.39 54.04C5.26 56.91 5.36 59.81 5.68 62.63C6.01 65.45 6.57 68.27 7.34 70.97C8.11 73.68 9.12 76.34 10.3 78.85C11.48 81.37 12.89 83.8 14.45 86.07C16 88.33 17.76 90.48 19.64 92.43C21.52 94.38 23.58 96.19 25.73 97.79C27.87 99.39 30.17 100.81 32.51 102.02C34.85 103.23 37.31 104.25 39.78 105.04C42.24 105.84 44.8 106.43 47.32 106.8C49.84 107.17 52.41 107.33 54.91 107.28C57.42 107.24 59.93 106.97 62.35 106.52C64.76 106.07 67.15 105.4 69.41 104.57C71.67 103.74 73.86 102.71 75.9 101.53C77.95 100.36 79.89 99.01 81.67 97.55C83.45 96.08 85.1 94.46 86.57 92.76C88.04 91.06 89.35 89.22 90.48 87.35C91.61 85.47 92.57 83.5 93.33 81.51C94.1 79.53 94.69 77.47 95.09 75.45C95.49 73.42 95.71 71.36 95.75 69.36C95.79 67.36 95.65 65.36 95.35 63.45C95.05 61.54 94.56 59.66 93.95 57.9C93.34 56.14 92.55 54.44 91.67 52.88C90.78 51.32 89.74 49.85 88.63 48.54C87.52 47.22 86.28 46.02 84.99 44.99C83.71 43.95 82.33 43.05 80.94 42.31C79.55 41.57 78.09 40.99 76.65 40.56C75.22 40.14 73.75 39.87 72.33 39.75C70.92 39.63 69.5 39.67 68.17 39.84C66.84 40.02 65.55 40.35 64.36 40.78C63.18 41.22 62.06 41.8 61.09 42.47C60.12 43.13 59.2 43.9 58.54 44.76C57.87 45.61 57.33 47.14 57.09 47.61Z"/><path fill="#edefec" d="M61.26 71.25C60.89 71.46 59.79 72.11 59.04 72.5C58.29 72.88 57.57 73.26 56.77 73.55C55.97 73.83 55.12 74.05 54.23 74.19C53.35 74.32 52.42 74.38 51.47 74.34C50.53 74.3 49.55 74.17 48.58 73.94C47.61 73.71 46.61 73.38 45.65 72.95C44.69 72.52 43.72 71.99 42.8 71.36C41.89 70.72 40.99 69.99 40.16 69.16C39.34 68.33 38.55 67.4 37.85 66.39C37.15 65.39 36.51 64.28 35.98 63.12C35.45 61.95 35 60.7 34.66 59.41C34.33 58.12 34.09 56.75 33.98 55.37C33.87 53.99 33.87 52.55 34 51.12C34.13 49.69 34.39 48.22 34.77 46.79C35.16 45.35 35.68 43.9 36.32 42.51C36.96 41.12 37.74 39.74 38.63 38.43C39.53 37.13 40.55 35.86 41.68 34.7C42.81 33.53 44.07 32.43 45.41 31.44C46.75 30.45 48.2 29.55 49.72 28.78C51.24 28.01 52.87 27.34 54.53 26.82C56.19 26.31 57.94 25.91 59.7 25.66C61.46 25.42 63.28 25.31 65.09 25.36C66.9 25.41 68.75 25.61 70.56 25.96C72.37 26.31 74.2 26.81 75.95 27.46C77.71 28.11 79.45 28.92 81.1 29.86C82.76 30.8 84.37 31.9 85.86 33.11C87.36 34.33 88.79 35.69 90.09 37.14C91.39 38.6 92.59 40.19 93.65 41.86C94.71 43.53 95.65 45.31 96.43 47.15C97.21 48.99 97.86 50.92 98.34 52.87C98.82 54.83 99.15 56.86 99.32 58.88C99.48 60.91 99.48 62.98 99.31 65.02C99.14 67.06 98.81 69.12 98.31 71.12C97.82 73.12 97.15 75.11 96.34 77.02C95.52 78.92 94.54 80.79 93.43 82.55C92.31 84.31 91.04 86 89.65 87.57C88.27 89.13 86.73 90.61 85.11 91.94C83.49 93.27 81.73 94.48 79.91 95.54C78.09 96.59 76.16 97.52 74.19 98.27C72.22 99.02 70.16 99.63 68.1 100.06C66.03 100.49 63.9 100.76 61.79 100.86C59.68 100.95 57.53 100.88 55.43 100.64C53.33 100.4 51.22 99.99 49.19 99.42C47.15 98.85 45.14 98.11 43.22 97.23C41.3 96.35 39.43 95.3 37.68 94.12C35.93 92.95 34.25 91.62 32.71 90.19C31.16 88.75 29.72 87.18 28.42 85.52C27.12 83.87 25.51 81.13 24.92 80.25L8.47 89.75C9.37 91.02 11.85 94.97 13.82 97.35C15.8 99.72 17.98 101.97 20.3 104C22.62 106.04 25.12 107.91 27.73 109.54C30.33 111.18 33.1 112.63 35.92 113.83C38.74 115.03 41.7 116.02 44.67 116.76C47.64 117.49 50.7 118 53.74 118.25C56.78 118.51 59.87 118.52 62.9 118.29C65.93 118.05 68.98 117.57 71.92 116.87C74.86 116.16 77.78 115.2 80.55 114.04C83.33 112.88 86.05 111.48 88.59 109.89C91.13 108.31 93.57 106.5 95.82 104.55C98.07 102.59 100.17 100.42 102.06 98.15C103.95 95.87 105.67 93.41 107.17 90.88C108.66 88.34 109.95 85.66 111.01 82.94C112.06 80.22 112.9 77.39 113.5 74.56C114.1 71.73 114.47 68.82 114.61 65.96C114.74 63.09 114.64 60.19 114.32 57.37C113.99 54.55 113.43 51.73 112.66 49.03C111.89 46.32 110.88 43.66 109.7 41.15C108.52 38.63 107.11 36.2 105.55 33.93C104 31.67 102.24 29.52 100.36 27.57C98.48 25.62 96.42 23.81 94.27 22.21C92.13 20.61 89.83 19.19 87.49 17.98C85.15 16.77 82.69 15.75 80.22 14.96C77.76 14.16 75.2 13.57 72.68 13.2C70.16 12.83 67.59 12.67 65.09 12.72C62.58 12.76 60.07 13.03 57.65 13.48C55.24 13.93 52.85 14.6 50.59 15.43C48.33 16.26 46.14 17.29 44.1 18.47C42.05 19.64 40.11 20.99 38.33 22.45C36.55 23.92 34.9 25.54 33.43 27.24C31.96 28.94 30.65 30.78 29.52 32.65C28.39 34.53 27.43 36.5 26.67 38.49C25.9 40.47 25.31 42.53 24.91 44.55C24.51 46.58 24.29 48.64 24.25 50.64C24.21 52.64 24.35 54.64 24.65 56.55C24.95 58.46 25.44 60.34 26.05 62.1C26.66 63.86 27.45 65.56 28.33 67.12C29.22 68.68 30.26 70.15 31.37 71.46C32.48 72.78 33.72 73.98 35.01 75.01C36.29 76.05 37.67 76.95 39.06 77.69C40.45 78.43 41.91 79.01 43.35 79.44C44.78 79.86 46.25 80.13 47.67 80.25C49.08 80.37 50.5 80.33 51.83 80.16C53.16 79.98 54.45 79.65 55.64 79.22C56.82 78.78 57.94 78.2 58.91 77.53C59.88 76.87 60.8 76.1 61.46 75.24C62.13 74.39 62.67 72.86 62.91 72.39Z"/><path fill="#00c46a" d="M50 60A10 10 0 1 1 70 60A10 10 0 1 1 50 60Z"/></g></g></svg></a>
+      <a class="rodape-status" href="/#ja-roda"><span class="r">Status</span><span class="v"><i aria-hidden="true"></i>7 produtos no ar</span></a>
+      <ul class="rodape-linhas">
+        <li>Neo Software · estúdio de software e IA do Grupo Vision · Montes Claros, MG</li>
+        <li><a href="https://wa.me/5538998957142?text=Ol%C3%A1%2C%20Neo!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20voc%C3%AAs.">WhatsApp (38) 99895-7142</a></li>
+      </ul>
+    </div>
+    <nav class="rodape-col" aria-label="O site">
+      <p class="rodape-tit">// O site</p>
+      <ul>
+        <li><a href="/#o-que-construimos">O que construímos</a></li>
+        <li><a href="/#ja-roda">Produtos no ar</a></li>
+        <li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/#duvidas">Dúvidas</a></li>
+        <li><a href="/automacao-de-processos" aria-current="page">Agente de IA no WhatsApp</a></li>
+      </ul>
+    </nav>
+    <nav class="rodape-col rodape-prod" aria-label="Produtos no ar">
+      <p class="rodape-tit">// Produtos no ar</p>
+      <ul>
+        <li><span class="rodape-nome">TalkerHub</span></li>
+        <li><span class="rodape-nome">Libralex</span></li>
+        <li><span class="rodape-nome">MoovLeads</span></li>
+        <li><a href="https://selectfotos.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">SelectFotos</a></li>
+        <li><span class="rodape-nome">VisionSign</span></li>
+        <li><a href="https://forms.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">NeoForms</a></li>
+        <li><a href="https://academy.neosoftware.com.br" target="_blank" rel="noopener" aria-describedby="aviso-nova-aba">Academy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="rodape-base">
+    <p>Neo Software é uma marca gerida pela Gestão Veloz GV Gestão Financeira LTDA · <span class="nw">CNPJ 63.141.646/0001-09</span></p>
+    <nav aria-label="Rodapé"><a href="/privacidade">Política de Privacidade</a><a href="/acessibilidade"><svg class="simb-a11y" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.3" fill="currentColor" stroke="none"/><path d="M7 9.5l5 1.2 5-1.2M12 10.7v3.3M12 14l-2.6 4.2M12 14l2.6 4.2"/></svg>Acessibilidade</a></nav>
+    <p>Design: Matheus Tolentino</p>
+  </div>
+</footer>
+<span id="aviso-nova-aba" hidden>Abre em nova aba</span>
+
+<script>
+(function(){
+"use strict";
+var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var temIO = 'IntersectionObserver' in window;
+
+/* ───── a cascata: a 1ª dobra acende na carga; nas de baixo, cada cabeçalho e cada bloco quando entram na tela ───── */
+requestAnimationFrame(function(){ requestAnimationFrame(function(){
+  document.querySelectorAll('.hero').forEach(function(e){ e.classList.add('on'); });
+}); });
+(function(){
+  var dobras = document.querySelectorAll('.oferta-cab,.cols .col,.roda .rb,.dado-txt,.dois .col,.duvidas-grade,.fecho-cont');
+  if (!temIO) { dobras.forEach(function(e){ e.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  dobras.forEach(function(e){ io.observe(e); });
+})();
+
+/* ───── a sala acende e os números chegam contando (uma vez; no reduzido e sem JS, acesa e no valor final) ───── */
+(function(){
+  var sala = document.getElementById('o-dia-de-pico'); if (!sala) return;
+  var nums = [].slice.call(sala.querySelectorAll('[data-conta]'));
+  function conta(el){
+    var alvo = +el.getAttribute('data-conta'), t0 = null, dur = 800;
+    function passo(t){
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = Math.round(alvo * e).toLocaleString('pt-BR');
+      if (k < 1) requestAnimationFrame(passo);
+    }
+    el.textContent = '0'; requestAnimationFrame(passo);
+  }
+  if (reduz || !temIO) { sala.classList.add('acesa'); return; }
+  var io = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); sala.classList.add('acesa');
+    setTimeout(function(){ nums.forEach(conta); }, 350);
+  }, { threshold: 0.3 });
+  io.observe(sala);
+})();
+
+/* ───── a conversa de exemplo toca uma vez quando a janela entra na tela (sem JS ou no reduzido, ela já está inteira) ───── */
+(function(){
+  var chat = document.querySelector('.roda .chat');
+  if (!chat || reduz || !temIO) return;
+  chat.classList.add('arma');
+  var io = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { chat.classList.add('toca'); io.disconnect(); }
+  }, { threshold: 0.6 });
+  io.observe(chat);
+})();
+
+/* ───── a 4ª dobra: o fio de luz passa uma vez pelo trilho do mapa ───── */
+(function(){
+  var sec = document.querySelector('.fluxo'), mapa = sec && sec.querySelector('.mapa');
+  if (!mapa || reduz || !temIO) return;
+  sec.classList.add('arma');
+  var io = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting) { sec.classList.add('passa'); io.disconnect(); }
+  }, { threshold: 0.45 });
+  io.observe(mapa);
+})();
+
+/* ───── a ilha: o descido, o fio de leitura, a luz que segue o mouse e a gaveta do estreito ───── */
+(function(){
+  var I = document.querySelector('[data-ilha]'); if (!I) return;
+  var nav = I.querySelector('.ilha-nav'), luz = I.querySelector('.ilha-luz'), links = [].slice.call(nav.querySelectorAll('a'));
+  var bt = I.querySelector('.ilha-menu'), gav = document.getElementById('ilha-gaveta');
+  var pedido = false;
+  function rola(){
+    pedido = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    I.classList.toggle('descido', y > 40);
+    I.style.setProperty('--lido', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
+  }
+  addEventListener('scroll', function(){ if (!pedido){ pedido = true; requestAnimationFrame(rola); } }, {passive:true});
+  rola();
+  function poe(a){
+    if (!a){ luz.style.opacity = 0; return; }
+    luz.style.width = a.offsetWidth + 'px'; luz.style.translate = a.offsetLeft + 'px 0'; luz.style.opacity = 1;
+  }
+  links.forEach(function(a){ a.addEventListener('mouseenter', function(){ poe(a); }); a.addEventListener('focus', function(){ poe(a); }); });
+  nav.addEventListener('mouseleave', function(){ poe(null); });
+  nav.addEventListener('focusout', function(e){ if (!nav.contains(e.relatedTarget)) poe(null); });
+  function fecha(){ gav.hidden = true; bt.setAttribute('aria-expanded','false'); bt.setAttribute('aria-label','Abrir o menu'); }
+  bt.addEventListener('click', function(){
+    var abre = gav.hidden; gav.hidden = !abre; bt.setAttribute('aria-expanded', String(abre)); bt.setAttribute('aria-label', abre ? 'Fechar o menu' : 'Abrir o menu');
+    if (abre){ var p = gav.querySelector('a'); if (p) p.focus(); }
+  });
+  gav.addEventListener('click', function(e){ if (e.target.closest('a')) fecha(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !gav.hidden){ fecha(); bt.focus(); } });
+  document.addEventListener('click', function(e){ if (!gav.hidden && !I.contains(e.target)) fecha(); });
+})();
+})();
+</script>
+</body>
+</html>
